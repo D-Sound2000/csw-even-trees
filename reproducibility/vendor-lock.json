@@ -1,0 +1,51 @@
+{
+  "archive_sha256": "330c8993900a322385bdc873be3fde1e99b8d71a71359fdea0e5a903c04ed437",
+  "lean_sources": 558,
+  "packages": {
+    "LeanSearchClient": {
+      "commit": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+      "repository": "leanprover-community/LeanSearchClient",
+      "tree": "00b733cc771248fa3b96811dbcd408afd279159c"
+    },
+    "Qq": {
+      "commit": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+      "repository": "leanprover-community/quote4",
+      "tree": "e0965c3bbcfdeca1230da786000fda4eae740a6a"
+    },
+    "aesop": {
+      "commit": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+      "repository": "leanprover-community/aesop",
+      "tree": "657ad4d5654de7de26c46f15fcb80b98fc5f0c6f"
+    },
+    "batteries": {
+      "commit": "f5d04a9c4973d401c8c92500711518f7c656f034",
+      "repository": "leanprover-community/batteries",
+      "tree": "c60f46d36502c93ed47d6a265551a5ee78374e0e"
+    },
+    "importGraph": {
+      "commit": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+      "repository": "leanprover-community/import-graph",
+      "tree": "e6308cd2309d7badbe4a12d89f310e277be74ab8"
+    },
+    "mathlib": {
+      "commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "repository": "leanprover-community/mathlib4",
+      "tree": "fdf252e589fb338709bf537ba48ce79a78cbe5e9"
+    },
+    "plausible": {
+      "commit": "77e08eddc486491d7b9e470926b3dbe50319451a",
+      "repository": "leanprover-community/plausible",
+      "tree": "33f27619392fbdf74a85cf115b883147fff50a56"
+    },
+    "proofwidgets": {
+      "commit": "c4919189477c3221e6a204008998b0d724f49904",
+      "repository": "leanprover-community/ProofWidgets4",
+      "tree": "c87451594cc8e5830bac9d77df50a274df9eef4c"
+    }
+  },
+  "widget_resources_sha256": {
+    "src/.lake/build/js/interactiveExpr.js": "8af1e7cfaed9fdd2f572a611feffe7f8073e636e5120c970e6c24ae57c78e1c4",
+    "src/.lake/build/js/makeEditLink.js": "a10c29c804efe48064f73542421b1a73079bfb7ccd56870d7141e348fce97ce0",
+    "src/.lake/build/js/ofRpcMethod.js": "fc05ac7c09add82dd6d3172fb8cafd8b0fc35bf466876b7b3a36e559e8f430d6"
+  }
+}

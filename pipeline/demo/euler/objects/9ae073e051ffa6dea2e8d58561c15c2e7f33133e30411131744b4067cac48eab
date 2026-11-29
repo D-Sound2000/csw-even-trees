@@ -1,0 +1,10 @@
+{
+  "verdict": "accept",
+  "kind": "finite-counterexample",
+  "computational": true,
+  "argument": "v1/review.md",
+  "assumptions": "v1/review.md",
+  "adversarial": "v1/review.md",
+  "checker": "v1/check.py",
+  "reproduction": "v1/output.json"
+}

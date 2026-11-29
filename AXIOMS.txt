@@ -1,0 +1,16 @@
+'CSW.finite_even_tree_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSW.balanced_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSW.MathlibInterface.successfulLeafSets_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSW.MathlibInterface.finiteHostMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CSW.Certificate.witness_step' does not depend on any axioms
+'CSW.Certificate.witness_gap' does not depend on any axioms
+
+project declaration records 2636; unsafe/partial records 1637
+unsafe axiom records outside proof kernel [List.mapTR.loop._at.CSW.restrictions._spec_1, List.flatMapTR.go._at.CSW.restrictions._spec_2, List.countP.go._at.CSW.copies._spec_1, List.mapTR.loop._at.CSW.Subsets.positions._spec_2, List.flatMapTR.go._at.CSW.Subsets.allMasks._spec_2, List.countP.go._at.CSW.Subsets.subsetCard._spec_1, List.filterTR.loop._at.CSW.Subsets.copySubsets._spec_1, List.mapTR.loop._at.CSW.Subsets.allMasks._spec_1, List.mapTR.loop._at.CSW.Subsets.positions._spec_1, List.mapTR.loop._at.CSW.LeafOps.deletions._spec_2, List.mapTR.loop._at.CSW.LeafOps.deletions._spec_1]
+all 783 project theorem records; axioms [propext, Classical.choice, Quot.sound]
+theorem CSW.finite_even_tree_extremality; axioms [propext, Classical.choice, Quot.sound]; reachable constants 2460
+theorem CSW.balanced_extremality; axioms [propext, Classical.choice, Quot.sound]; reachable constants 2461
+theorem CSW.MathlibInterface.successfulLeafSets_card_le; axioms [propext, Classical.choice, Quot.sound]; reachable constants 3080
+theorem CSW.MathlibInterface.finiteHostMaximum; axioms [propext, Classical.choice, Quot.sound]; reachable constants 2774
+TRUST CHECK PASSED

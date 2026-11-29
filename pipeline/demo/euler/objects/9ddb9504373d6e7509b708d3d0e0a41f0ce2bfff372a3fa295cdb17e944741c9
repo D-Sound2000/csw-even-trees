@@ -1,0 +1,29 @@
+# Verdict: accept
+
+The submitted JSON has integer exponent 5, four positive integer summand bases (27, 84, 110, 133) and positive integer target base 144. The exponent is greater than 2. The four terms form a nontrivial sum, and four is strictly less than five. Ordering and primitivity do not enter the frozen predicate.
+
+| Base | Exact fifth power |
+| ---: | ---: |
+| 27 | 14,348,907 |
+| 84 | 4,182,119,424 |
+| 110 | 16,105,100,000 |
+| 133 | 41,615,795,893 |
+| 144 | 61,917,364,224 |
+
+The first four powers total 61,917,364,224, equal to the last. This exhibits an instance of the negation and disproves the universal lower bound. The independently written checker validates types, domains, equality, and the strict count condition using exact integers. The runner completed with empty stderr.
+
+The [1966 primary source, p. 1079](https://www.ams.org/bull/1966-72-06/S0002-9904-1966-11654-3/S0002-9904-1966-11654-3.pdf) displays the historical example. Positivity and exclusion of one-term identities are conventions made explicit in interpretation.md. Correctness is established for the submitted witness. Novelty is absent. Minimality was not investigated. This is an independent computational audit by the verifier agent. Personal review by the user and external review of this audit are unrecorded.
+
+## Adversarial checks
+
+All inputs and actual results appear in controls.json. Eight copies of 1 cubed sum to 2 cubed. An equality-only checker would accept this admissible identity, even though eight exceeds three. The checker rejected it specifically because the lower bound holds. Three further controls rejected padding the historical example with zero, the single-term identity at base 144, and changing the target to 145. A JSON boolean in the list of summands was rejected as malformed.
+
+## Reproduction
+
+From the repository root, run:
+
+```sh
+python3 execute.py demo/euler/v1/check.py --run-dir demo/euler --seconds 10 < demo/euler/v1/candidate.json > demo/euler/v1/output.json 2> demo/euler/v1/stderr.txt
+```
+
+For any control, supply its input object to the same command on stdin and compare stdout to its output object. The candidate output contains the machine-readable verdict.

@@ -1,0 +1,24 @@
+# Independent review of the cubic candidate
+
+**Verdict: reject.** The submitted tuple gives a genuine equality of positive integer powers. Its three summands meet the conjectured minimum of three.
+
+| Frozen condition | Candidate | Result |
+|---|---|---|
+| Integer exponent greater than two | n = 3 | Pass |
+| At least two positive integer summand bases and a positive integer target base | 3, 4, 5 and target 6 | Pass |
+| Same exponent throughout and exact equality | 3³ + 4³ + 5³ = 27 + 64 + 125 = 216 = 6³ | Pass |
+| Fewer summands than the exponent | m = 3 and n = 3 | Fail |
+
+Lander and Parkin record Euler’s proposed lower bound for a sum of like powers. The frozen interpretation adopts the nontrivial positive-integer convention implicit in their formulation. The candidate satisfies the mathematical hypotheses and the conclusion of the implication. This example decides nothing about whether the implication holds universally. [Lander and Parkin, *Bull. AMS* 72 (1966), p. 1079](https://www.ams.org/bull/1966-72-06/S0002-9904-1966-11654-3/S0002-9904-1966-11654-3.pdf)
+
+**Controls.** Eight copies of 1³ sum to 2³. An equality-only checker would accept this example, while the independent checker correctly reports that eight summands meet the lower bound. Conversely, the proposal 1³ + 1³ = 1³ has two summands but fails the equality since 2 differs from 1. The bounded runner reproduced both outcomes in equality-control-output.json and control-output.json.
+
+**Reproduction.** From the repository root while the run is active:
+
+```sh
+python3 execute.py demo/euler/v2/check.py --run-dir demo/euler --seconds 10 < demo/euler/v2/candidate.json
+```
+
+The archived stdout is output.json and the successful run produced empty stderr in stderr.txt. Substituting equality-control.json or control.json reproduces the controls. The independent checker validates the input shape and primitive types, checks positivity and nontriviality, and evaluates the powers with exact integer arithmetic.
+
+**Review scope.** Correctness of this submitted counterexample fails on the term count. Novelty was not assessed. No personal or external review was performed. The primary note itself had already disclosed a different example.

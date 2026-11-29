@@ -1,0 +1,177 @@
+{
+  "all_modules_recompiled_from_source": true,
+  "axioms_of_final_theorems": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checks": {
+    "Native-compile": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "Native-trust": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "Lean.ofReduceBool"
+      ]
+    },
+    "Placeholder-compile": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "Placeholder-trust": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "sorryAx"
+      ]
+    },
+    "Unused-compile": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "Unused-trust": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "Unused.unused"
+      ]
+    },
+    "Valid-compile": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "Valid-trust": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": [
+        "TRUST CHECK PASSED"
+      ]
+    },
+    "Wrapped-compile": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "Wrapped-trust": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "Wrapped.assumed"
+      ]
+    },
+    "altered-seed-compiles-as-data": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "altered-seed-rejected-by-proof": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "decide",
+        "false"
+      ]
+    },
+    "expanded-statements": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": []
+    },
+    "kernel-axiom-closure": {
+      "actual_exit": 0,
+      "expected_to_succeed": true,
+      "passed": true,
+      "required_messages": [
+        "TRUST CHECK PASSED",
+        "CSW.finite_even_tree_extremality",
+        "CSW.balanced_extremality",
+        "CSW.MathlibInterface.successfulLeafSets_card_le",
+        "CSW.MathlibInterface.finiteHostMaximum"
+      ]
+    },
+    "missing-name": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "missing theorem declaration"
+      ]
+    },
+    "placeholder-warnings-fatal": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "sorry"
+      ]
+    },
+    "resealed-source": {
+      "diagnostic": "Pinned source mismatch aesop/Aesop.lean",
+      "passed": true
+    },
+    "weakened-statement": {
+      "actual_exit": 1,
+      "expected_to_succeed": false,
+      "passed": true,
+      "required_messages": [
+        "type mismatch"
+      ]
+    }
+  },
+  "commit": "281d99386e38dfd0215e9aa281e3e02f008d739b",
+  "compiler_sha256": "96d1dfcc8a4e0332863dc67fb5a649bec8ca36dbb8d08064c4fc6f2dabb64c8d",
+  "initial_git_status_empty": true,
+  "lean": "Lean (version 4.19.0, arm64-apple-darwin25.4.0, Release)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "private_raw_audit_receipt_sha256": "990438dd5b710a48135413b0604bf4ade967fb22f1a654d5e31ddfb31e87febe",
+  "private_raw_build_manifest_sha256": "7bc9605d8552a2e865860cc5553be829fbafaffe06b2882834bee8c03fca5c39",
+  "project_modules": 20,
+  "project_theorem_records_checked": 783,
+  "scope": "Clean local Git checkout of the frozen unrestricted Lean proof and Mathlib interface",
+  "source_sha256": {
+    "CSW": "176508f7617d78964fa9ba67a61036e0ff1c75198d0cb6e49fd7166c3f0905ae",
+    "CSW.Assembly": "72153062bb30cc9df32f7c5b7d1793d6f23945659453cfb40615d3b92282bb6d",
+    "CSW.Certificate": "d26ad32d13339692b1ff4b320b289bc8e8461e003baecb42edc104b7cd104e20",
+    "CSW.CloneGrowth": "0e34f8f98a507fa214216c9b9c30613f8c3780298d510d5d01bfbe09112dbaeb",
+    "CSW.Conformance": "cf693c40e87ed0f836e4f84d7c3c2b1d47d4fa024c836e3d8f334e2bb3e8d44a",
+    "CSW.Counting": "9fd548888ffd51bfc08d770309d39720e63f69c802d79513b52b436fdd3a0a90",
+    "CSW.Counts": "f8573f76e2ec4c527aee55d41f20be214985b2835243a795d12770f6d28a1480",
+    "CSW.Exchange": "509303aa2be369aeab1a8b52b48591441cfd415f9c626d5e0a8361fb6bce594f",
+    "CSW.GapBounds": "e5a041279f298f1b8283c142cd571e53997c24ed8d8cb771e148e6970c5bd896",
+    "CSW.Growth": "6f0eef0723668cab5492da1e5a75131993450ef2d3c9b171e3f9d5e5cb64f490",
+    "CSW.HostInduction": "f3ccec47936084998caf9564b7308de00b829dfa34aa2424c17f676f52b6ffa2",
+    "CSW.LeafOperations": "014cf512044674a84d10b7ebbb7c627fa2270b19e66a30a4595f03493a0ddb48",
+    "CSW.MathlibInterface": "9b9ca026f2279a8a76ead6bb90a8266ebb35193cd4609d9c27002a448075be84",
+    "CSW.Minors": "951adea94b3d06bdaa398c555d5a6d07de180fa7c95abc66f1edec93977d67fd",
+    "CSW.RatioErrors": "2b49b0859464a8de91596367210ee9243d93d3a0a41eb5e7061f959c98554382",
+    "CSW.SeedData": "9cf1706045e02dc1ba870fbbc6a99d6d1b05250637f5aabc26bbce8cb4c33b3f",
+    "CSW.TableFacts": "4aa378990732efea32521d73cdac10a1748a20d6b4e94a43714b1faaef71e485",
+    "CSW.TargetInduction": "c9732ac8013ec82348bf614e8d9d7066ad55976febe0ae06a32ca93a059d5899",
+    "CSW.Theorem": "892cbd057f6718261d98f76972a3446aeeb25633ddc203751a19a17da1098f2d",
+    "CSW.Tree": "c59a0cb489eb5f4c878bccb00e12a637e40e30cabd4dfc39ba7a380862086aba"
+  },
+  "status": "passed",
+  "upstream_modules": 558,
+  "using_compiler_supplied_standard_library": true,
+  "vendor_source_archive_sha256": "330c8993900a322385bdc873be3fde1e99b8d71a71359fdea0e5a903c04ed437"
+}

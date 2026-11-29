@@ -1,0 +1,108 @@
+{
+  "events": [
+    {
+      "sequence": 8,
+      "actor": "v1",
+      "kind": "formalization-frozen"
+    },
+    {
+      "sequence": 9,
+      "actor": "v2",
+      "kind": "formalization-frozen"
+    },
+    {
+      "sequence": 10,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "v1"
+    },
+    {
+      "sequence": 11,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "v2"
+    }
+  ],
+  "verifiers": {
+    "v1": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "v1/interpretation.md",
+        "sha256": "4d9b517828ed3aabfabc451c25c37ba9e16c6ab6810ca08f8e85cc3c7c4f5c08"
+      },
+      "candidate": {
+        "path": "v1/candidate.json",
+        "sha256": "c45aa6ab289f1afc7fcc1a8cf47259be5d986dc9d814910dffd721e56a1e223c"
+      },
+      "verdict": "accept",
+      "kind": "finite-counterexample",
+      "manifest": {
+        "path": "v1/manifest.json",
+        "sha256": "9ae073e051ffa6dea2e8d58561c15c2e7f33133e30411131744b4067cac48eab"
+      },
+      "evidence": {
+        "argument": {
+          "path": "v1/review.md",
+          "sha256": "9ddb9504373d6e7509b708d3d0e0a41f0ce2bfff372a3fa295cdb17e944741c9"
+        },
+        "assumptions": {
+          "path": "v1/review.md",
+          "sha256": "9ddb9504373d6e7509b708d3d0e0a41f0ce2bfff372a3fa295cdb17e944741c9"
+        },
+        "adversarial": {
+          "path": "v1/review.md",
+          "sha256": "9ddb9504373d6e7509b708d3d0e0a41f0ce2bfff372a3fa295cdb17e944741c9"
+        },
+        "checker": {
+          "path": "v1/check.py",
+          "sha256": "3734776d4baef1bc7997969003af6e953edeef18b98f0882e48870789be660c0"
+        },
+        "reproduction": {
+          "path": "v1/output.json",
+          "sha256": "8680dbde13d2218a8bf354ba0fafa006c2ec84d75d914fe79620756e59ba2ece"
+        }
+      }
+    },
+    "v2": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "v2/interpretation.md",
+        "sha256": "819f3e2d7eb1aad66be16e49faccd588f1e50713052b727eda5c9a6726be2eaf"
+      },
+      "candidate": {
+        "path": "v2/candidate.json",
+        "sha256": "8bad8292a20bf732a56ba08cbf46e7a68533f02e5cd2f8d3c263dda815f6306d"
+      },
+      "verdict": "reject",
+      "kind": "finite-counterexample",
+      "manifest": {
+        "path": "v2/manifest.json",
+        "sha256": "e395c683e080a48412b12a48ab35b782ce33351566207e79aa5f0d1d91b38f68"
+      },
+      "evidence": {
+        "argument": {
+          "path": "v2/review.md",
+          "sha256": "812ab5a52dc09bc3959e53546c00e77d35c5c40648b6fc38ccbae3f811650f88"
+        },
+        "assumptions": {
+          "path": "v2/review.md",
+          "sha256": "812ab5a52dc09bc3959e53546c00e77d35c5c40648b6fc38ccbae3f811650f88"
+        },
+        "adversarial": {
+          "path": "v2/review.md",
+          "sha256": "812ab5a52dc09bc3959e53546c00e77d35c5c40648b6fc38ccbae3f811650f88"
+        },
+        "checker": {
+          "path": "v2/check.py",
+          "sha256": "640316f16f90fa0f44218cf9dcb7ed3cd3bb0b84b05c769a11c284401c640956"
+        },
+        "reproduction": {
+          "path": "v2/output.json",
+          "sha256": "f1a23ef4692b2ac385bdf26346b6f3a97b1dc04e0e261eb6f710864a3e08f613"
+        }
+      }
+    }
+  },
+  "outcome": "verified",
+  "novelty": "prior-result-found"
+}

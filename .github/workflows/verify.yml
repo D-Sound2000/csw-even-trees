@@ -1,0 +1,46 @@
+name: Lean verification
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.19.0'
+          archive="$RUNNER_TEMP/lean-4.19.0-linux.tar.zst"
+          curl --fail --location --retry 3 --proto '=https' \
+            -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          test "$(stat -c %s "$archive")" = 343842845
+          sha256sum "$archive" | tee "$RUNNER_TEMP/compiler.sha256"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          test "$("$lean" --short-version)" = '4.19.0'
+          test "$("$lean" --githash)" = '6caaee842e9495688c1567e78c0e68dbb96942aa'
+      - name: Rebuild from source and audit the unrestricted theorem
+        run: |
+          bash ci/verify.sh "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" "$RUNNER_TEMP/csw-evidence"
+      - name: Preserve compiler, kernel and numerical evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-verification-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/compiler.sha256
+            ${{ runner.temp }}/csw-evidence/*.log
+            ${{ runner.temp }}/csw-evidence/*.txt
+            ${{ runner.temp }}/csw-evidence/build/*.json
+            ${{ runner.temp }}/csw-evidence/build/logs/
+            ${{ runner.temp }}/csw-evidence/build/independent-audit/audit.json
+            ${{ runner.temp }}/csw-evidence/build/independent-audit/logs/

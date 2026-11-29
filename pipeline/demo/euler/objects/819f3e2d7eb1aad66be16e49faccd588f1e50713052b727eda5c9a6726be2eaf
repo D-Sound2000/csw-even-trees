@@ -1,0 +1,9 @@
+# Verifier 2 • independent interpretation
+
+L. J. Lander and T. R. Parkin, “Counterexample to Euler’s conjecture on sums of like powers,” *Bulletin of the American Mathematical Society* 72 (1966), p. 1079. The sentence after the displayed equation attributes to Euler a lower bound on the number of summands for exponents greater than two. [Primary source, p. 1079](https://www.ams.org/bull/1966-72-06/S0002-9904-1966-11654-3/S0002-9904-1966-11654-3.pdf)
+
+**Claim.** For every integer exponent n > 2, every integer m ≥ 2, and all positive integers a₁,…,aₘ,b, if a₁ⁿ + ⋯ + aₘⁿ = bⁿ, then m ≥ n. The note uses the customary nontrivial positive-integer reading without explicitly spelling out these conventions. With a genuine sum of at least two positive terms, equality already forces every aᵢ < b. Allowing the one-term identity bⁿ = bⁿ would trivialize the question. Summands are counted with multiplicity. Distinctness, coprimality and an ordering of the terms play no part in the stated lower bound.
+
+**Negation.** There exist integers n > 2 and 2 ≤ m < n and positive integers a₁,…,aₘ,b such that the sum of these m exact nth powers equals bⁿ. One such tuple suffices. The authors also call their instance the smallest, but establishing a minimum is a separate problem and is unnecessary to refute the lower bound.
+
+**Source exposure.** The note presents a four-term fifth-power solution itself, so a verifier reading the source is already aware of an answer before the candidate packet. The AMS indexed text supplied the conjecture and accompanying description directly. Its OCR distorts the displayed equation. This interpretation relies on the statement in prose and makes no independent arithmetic finding.
