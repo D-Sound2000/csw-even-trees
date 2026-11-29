@@ -1,0 +1,12 @@
+name = "csw"
+version = "0.1.0"
+defaultTargets = ["CSW"]
+
+[[lean_lib]]
+name = "CSW"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
