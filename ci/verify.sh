@@ -6,7 +6,6 @@ lean=${1:?Supply the path to Lean 4.19.0}
 evidence=${2:?Supply a new evidence directory}
 mkdir "$evidence"
 evidence=$(cd "$evidence" && pwd)
-exec > >(tee "$evidence/verification.log") 2>&1
 export PYTHONDONTWRITEBYTECODE=1
 "$lean" --version
 python3 --version

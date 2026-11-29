@@ -29,7 +29,8 @@ jobs:
           test "$("$lean" --githash)" = '6caaee842e9495688c1567e78c0e68dbb96942aa'
       - name: Rebuild from source and audit the unrestricted theorem
         run: |
-          bash ci/verify.sh "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" "$RUNNER_TEMP/csw-evidence"
+          set -euo pipefail
+          bash ci/verify.sh "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" "$RUNNER_TEMP/csw-evidence" 2>&1 | tee "$RUNNER_TEMP/verification.log"
       - name: Preserve compiler, kernel and numerical evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -38,7 +39,7 @@ jobs:
           if-no-files-found: error
           path: |
             ${{ runner.temp }}/compiler.sha256
-            ${{ runner.temp }}/csw-evidence/*.log
+            ${{ runner.temp }}/verification.log
             ${{ runner.temp }}/csw-evidence/*.txt
             ${{ runner.temp }}/csw-evidence/build/*.json
             ${{ runner.temp }}/csw-evidence/build/logs/
