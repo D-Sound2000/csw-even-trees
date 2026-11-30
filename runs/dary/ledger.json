@@ -2,9 +2,9 @@
   "format": 1,
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
-  "phase": "checkpoint",
-  "active_seconds": 1800,
-  "limit_seconds": 1800,
+  "phase": "active",
+  "active_seconds": 2216.7227641874924,
+  "limit_seconds": 7200,
   "worker_limit": 3,
   "workers": {
     "A": {
@@ -66,6 +66,33 @@
       "end_reason": "checkpoint",
       "ended": 1796056777.533866,
       "ended_at_active_seconds": 1800
+    },
+    "S2": {
+      "started": 1796056810.651124,
+      "started_at_active_seconds": 1800.131668774411,
+      "active": true,
+      "instructions": {
+        "path": "orders/S2.txt",
+        "sha256": "55014fb111f02b7f8dd46f959fb6fb9c3b639955e5b9fb9a2b31d3cc20239ec3"
+      }
+    },
+    "E2": {
+      "started": 1796056810.717064,
+      "started_at_active_seconds": 1800.1976092741825,
+      "active": true,
+      "instructions": {
+        "path": "orders/E2.txt",
+        "sha256": "8320e36c30a1781d3b4beb165025824ea135a37d11dcd1e82594e7bd164508e7"
+      }
+    },
+    "I2": {
+      "started": 1796056810.7823098,
+      "started_at_active_seconds": 1800.2628557332791,
+      "active": true,
+      "instructions": {
+        "path": "orders/I2.txt",
+        "sha256": "7b74938c3227582da0d3663fae245b99dd23ea1373367f1a217b53711db38dce"
+      }
     }
   },
   "verifiers": {
@@ -161,12 +188,56 @@
           "sha256": "16bd5d558821085b8f5a1049d0df92ff1f5dee8cc085b7ad77a43ae1448db3f0"
         }
       }
+    },
+    "R2": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/R2/source.md",
+        "sha256": "30966c769bee5a22e0de7aef3f4cbc0c4d7b6eaf87341cf657dea7092eda0cd7"
+      },
+      "candidate": {
+        "path": "reviews/R2/candidate.md",
+        "sha256": "bba814e88e804a9648afc00c82120008a3df55deca3744ed6c34a1e3c1ee8171"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/R2/manifest.json",
+        "sha256": "4445f2af912fb19f99a5c2afc046df1ef8c520b19e0ef66c2035be035951d825"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/R2/verdict.md",
+          "sha256": "8712eea68655c54dc0dc69dabf55990d5ca6eb598bdc823f3561dd92e0bfe5a7"
+        },
+        "assumptions": {
+          "path": "reviews/R2/verdict.md",
+          "sha256": "8712eea68655c54dc0dc69dabf55990d5ca6eb598bdc823f3561dd92e0bfe5a7"
+        },
+        "adversarial": {
+          "path": "reviews/R2/verdict.md",
+          "sha256": "8712eea68655c54dc0dc69dabf55990d5ca6eb598bdc823f3561dd92e0bfe5a7"
+        },
+        "checker": {
+          "path": "reviews/R2/check-v1.py",
+          "sha256": "2121455e12cea075f41e24d0f16dba0bf05577ce47afbeffb91838f63ea97265"
+        },
+        "reproduction": {
+          "path": "reviews/R2/output-v1.json",
+          "sha256": "dd598741fce23aa3a3cdbed6b8107aa5e5619d28ccf71de610779744d5c58b15"
+        },
+        "input": {
+          "path": "reviews/R2/input-v1.json",
+          "sha256": "fdc0413653222ca23620d05c59a3bb26c85c91311d06811f306070d3e81e77bd"
+        }
+      }
     }
   },
   "candidates": {
     "91203645fe7be0492eb72dc6397db87aa419b6356ff57e486405514d2c9a5ba9": "internally_verified",
     "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619": "internally_verified",
-    "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38": "internally_verified"
+    "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38": "internally_verified",
+    "bba814e88e804a9648afc00c82120008a3df55deca3744ed6c34a1e3c1ee8171": "internally_verified"
   },
   "events": [
     {
@@ -438,12 +509,125 @@
         "path": "checkpoint-30.md",
         "sha256": "96475774cbd4a02becacdbc8c04cfddd4f0af73ea283502ed862bdf3c62a0ab3"
       }
+    },
+    {
+      "sequence": 24,
+      "epoch": 1796056810.519456,
+      "actor": "coordinator",
+      "kind": "continuation-approval-recorded",
+      "evidence": {
+        "path": "authorization-2.md",
+        "sha256": "e4fd2513c0944854eab00a293f7f1e0beaee1bacbb32b5c53c9ab4a436904828"
+      },
+      "limit_seconds": 7200
+    },
+    {
+      "sequence": 25,
+      "epoch": 1796056810.651124,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "S2",
+      "instructions": {
+        "path": "orders/S2.txt",
+        "sha256": "55014fb111f02b7f8dd46f959fb6fb9c3b639955e5b9fb9a2b31d3cc20239ec3"
+      }
+    },
+    {
+      "sequence": 26,
+      "epoch": 1796056810.717064,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "E2",
+      "instructions": {
+        "path": "orders/E2.txt",
+        "sha256": "8320e36c30a1781d3b4beb165025824ea135a37d11dcd1e82594e7bd164508e7"
+      }
+    },
+    {
+      "sequence": 27,
+      "epoch": 1796056810.7823098,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "I2",
+      "instructions": {
+        "path": "orders/I2.txt",
+        "sha256": "7b74938c3227582da0d3663fae245b99dd23ea1373367f1a217b53711db38dce"
+      }
+    },
+    {
+      "sequence": 28,
+      "epoch": 1796056901.6264992,
+      "actor": "R2",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/R2/source.md",
+        "sha256": "30966c769bee5a22e0de7aef3f4cbc0c4d7b6eaf87341cf657dea7092eda0cd7"
+      }
+    },
+    {
+      "sequence": 29,
+      "epoch": 1796056901.7233799,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "R2",
+      "candidate": {
+        "path": "reviews/R2/candidate.md",
+        "sha256": "bba814e88e804a9648afc00c82120008a3df55deca3744ed6c34a1e3c1ee8171"
+      }
+    },
+    {
+      "sequence": 30,
+      "epoch": 1796056901.79176,
+      "actor": "coordinator",
+      "kind": "dispatch",
+      "text": "S2 /root/structure, E2 /root/oracle, I2 and source-first verifier R2 /root/reviewsecond; three workers in total. Target and second-window focus chosen by Dhruv."
+    },
+    {
+      "sequence": 31,
+      "epoch": 1796057227.241187,
+      "actor": "R2",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/R2/manifest.json",
+        "sha256": "4445f2af912fb19f99a5c2afc046df1ef8c520b19e0ef66c2035be035951d825"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/R2/verdict.md",
+          "sha256": "8712eea68655c54dc0dc69dabf55990d5ca6eb598bdc823f3561dd92e0bfe5a7"
+        },
+        "assumptions": {
+          "path": "reviews/R2/verdict.md",
+          "sha256": "8712eea68655c54dc0dc69dabf55990d5ca6eb598bdc823f3561dd92e0bfe5a7"
+        },
+        "adversarial": {
+          "path": "reviews/R2/verdict.md",
+          "sha256": "8712eea68655c54dc0dc69dabf55990d5ca6eb598bdc823f3561dd92e0bfe5a7"
+        },
+        "checker": {
+          "path": "reviews/R2/check-v1.py",
+          "sha256": "2121455e12cea075f41e24d0f16dba0bf05577ce47afbeffb91838f63ea97265"
+        },
+        "reproduction": {
+          "path": "reviews/R2/output-v1.json",
+          "sha256": "dd598741fce23aa3a3cdbed6b8107aa5e5619d28ccf71de610779744d5c58b15"
+        },
+        "input": {
+          "path": "reviews/R2/input-v1.json",
+          "sha256": "fdc0413653222ca23620d05c59a3bb26c85c91311d06811f306070d3e81e77bd"
+        }
+      }
     }
   ],
   "approvals": [
     {
       "path": "authorization.md",
       "sha256": "7193af3b7b04f7ea36c5ea8928f2936dcb3e37c3add26b46c51c3f3cc91e7809"
+    },
+    {
+      "path": "authorization-2.md",
+      "sha256": "e4fd2513c0944854eab00a293f7f1e0beaee1bacbb32b5c53c9ab4a436904828"
     }
   ],
   "correctness": "internally_verified",
@@ -455,9 +639,9 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796056777.533866,
-  "steady_start": 2177156.89115,
-  "window_serial": 1,
+  "wall_start": 1796057227.241187,
+  "steady_start": 2177606.599325583,
+  "window_serial": 2,
   "report": {
     "path": "checkpoint-30.md",
     "sha256": "96475774cbd4a02becacdbc8c04cfddd4f0af73ea283502ed862bdf3c62a0ab3"
