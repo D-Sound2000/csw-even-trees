@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 2685.4119044747204,
+  "active_seconds": 3320.587900217157,
   "limit_seconds": 7200,
   "worker_limit": 3,
   "workers": {
@@ -99,6 +99,24 @@
       "end_reason": "R2 accepted previous candidates; I2 provides independent constructive cutoff and new all-d third block, plus 57 exact jobs.",
       "ended": 1796057695.863553,
       "ended_at_active_seconds": 2685.3460489748977
+    },
+    "T2b": {
+      "started": 1796057989.9959092,
+      "started_at_active_seconds": 2979.479080012068,
+      "active": true,
+      "instructions": {
+        "path": "orders/T2b.txt",
+        "sha256": "7c65fb1564bf97a74fe1d5b255593dd900f33b9227ace27a8f1dd15aef502ce1"
+      }
+    },
+    "E3": {
+      "started": 1796058203.551789,
+      "started_at_active_seconds": 3193.035465840716,
+      "active": true,
+      "instructions": {
+        "path": "orders/E3.txt",
+        "sha256": "0dbde585813d9c440547683acf859f81516122f35a387b138455b3e1c60e3e45"
+      }
     }
   },
   "verifiers": {
@@ -239,7 +257,7 @@
       }
     },
     "Z2": {
-      "stage": "presented",
+      "stage": "complete",
       "interpretation": {
         "path": "reviews/Z2/source.md",
         "sha256": "07a792ae7a4498df15eb11d10742744e98805cd7bc251730c805a3dcd2c9395a"
@@ -247,6 +265,81 @@
       "candidate": {
         "path": "reviews/Z2/packet.md",
         "sha256": "13b181ff32b1c9b904d357b2b1f1f7f8296bfa5bac52ad52e429e65943400dd7"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/Z2/manifest.json",
+        "sha256": "e2e47d00da313a7cec56367c89cb606bd5f3d8c3f85a8867140affdf2f5bd527"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/Z2/argument.md",
+          "sha256": "f7f2d0fcfc71b3559f3d9adebeafd5ab9467265826cb2d39c59ba2f76c2966db"
+        },
+        "assumptions": {
+          "path": "reviews/Z2/assumptions.md",
+          "sha256": "0a978ffd3d65f21fbd20e6dc512f7609d91f717f6bd7326784ce7242790d0ae5"
+        },
+        "adversarial": {
+          "path": "reviews/Z2/adversarial.md",
+          "sha256": "a704bbb791d1690b5a146258c3fa995d65eea2c2e4ce5be9285eed17e0f87de7"
+        },
+        "checker": {
+          "path": "reviews/Z2/finite.py",
+          "sha256": "f73c033d8ed18c229060a65ecb63d08ac04249730ae1b3dc25e3f300bc9d7af9"
+        },
+        "reproduction": {
+          "path": "reviews/Z2/base-out-v1.json",
+          "sha256": "367c362aa0b20f66e1aa2b5a64dd6f31fcd573111c5d485a174d60b799823678"
+        },
+        "input": {
+          "path": "reviews/Z2/base-in-v1.json",
+          "sha256": "69f7348361aa8679a1b67828cf8d28cd02f476b60fef03a01eb353dc8de271e6"
+        }
+      }
+    },
+    "T2": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/T2/source.md",
+        "sha256": "e39c4186ecb2884f217144016f4db8f3acc7563f45c383a0f4586e1aab8957fb"
+      },
+      "candidate": {
+        "path": "reviews/T2/candidate.md",
+        "sha256": "9d15df5f828f87067ee4ce9a3140011b015a9369788ec9ed9a1021445401f7d9"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/T2/manifest.json",
+        "sha256": "1b6d601e5d4b147bbb2a5a2e5434cb5ff4977b6e82627814e5109b1e26c4b257"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/T2/verdict.md",
+          "sha256": "e0838608f28b6632212587b4dfe1562b02bcb73ba0d59619ba52b5bd83ee276e"
+        },
+        "assumptions": {
+          "path": "reviews/T2/source.md",
+          "sha256": "e39c4186ecb2884f217144016f4db8f3acc7563f45c383a0f4586e1aab8957fb"
+        },
+        "adversarial": {
+          "path": "reviews/T2/verdict.md",
+          "sha256": "e0838608f28b6632212587b4dfe1562b02bcb73ba0d59619ba52b5bd83ee276e"
+        },
+        "checker": {
+          "path": "reviews/T2/check-v1.py",
+          "sha256": "87b85e4d53acd8d6e79d12953d6c03b5408b3e8df11964ceca72697f20fb86d6"
+        },
+        "reproduction": {
+          "path": "reviews/T2/outputs/d4-v1.out",
+          "sha256": "38685c7658bb0642a0dd2dd802cd2870b3c6c7f10bb97bafc70703774075f764"
+        },
+        "input": {
+          "path": "reviews/T2/outputs/input-4-v1.json",
+          "sha256": "2e034a11373cb218c122eb72255c7730729027d403c1c595e3580d01f3aa6ad3"
+        }
       }
     }
   },
@@ -255,7 +348,8 @@
     "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619": "internally_verified",
     "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38": "internally_verified",
     "bba814e88e804a9648afc00c82120008a3df55deca3744ed6c34a1e3c1ee8171": "internally_verified",
-    "13b181ff32b1c9b904d357b2b1f1f7f8296bfa5bac52ad52e429e65943400dd7": "candidate"
+    "13b181ff32b1c9b904d357b2b1f1f7f8296bfa5bac52ad52e429e65943400dd7": "internally_verified",
+    "9d15df5f828f87067ee4ce9a3140011b015a9369788ec9ed9a1021445401f7d9": "internally_verified"
   },
   "events": [
     {
@@ -680,6 +774,137 @@
       "kind": "retired",
       "worker": "I2",
       "outcome": "R2 accepted previous candidates; I2 provides independent constructive cutoff and new all-d third block, plus 57 exact jobs."
+    },
+    {
+      "sequence": 37,
+      "epoch": 1796057780.07791,
+      "actor": "T2",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/T2/source.md",
+        "sha256": "e39c4186ecb2884f217144016f4db8f3acc7563f45c383a0f4586e1aab8957fb"
+      }
+    },
+    {
+      "sequence": 38,
+      "epoch": 1796057780.2017732,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "T2",
+      "candidate": {
+        "path": "reviews/T2/candidate.md",
+        "sha256": "9d15df5f828f87067ee4ce9a3140011b015a9369788ec9ed9a1021445401f7d9"
+      }
+    },
+    {
+      "sequence": 39,
+      "epoch": 1796057780.2678468,
+      "actor": "coordinator",
+      "kind": "dispatch",
+      "text": "T2 /root/blockaudit in the released I2 slot; source-first two packets for uniform third block."
+    },
+    {
+      "sequence": 40,
+      "epoch": 1796057989.9959092,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "T2b",
+      "instructions": {
+        "path": "orders/T2b.txt",
+        "sha256": "7c65fb1564bf97a74fe1d5b255593dd900f33b9227ace27a8f1dd15aef502ce1"
+      }
+    },
+    {
+      "sequence": 41,
+      "epoch": 1796057990.059932,
+      "actor": "coordinator",
+      "kind": "dispatch",
+      "text": "T2b /root/blockaudit, after completing mathematical review T2; S2, Z2 and T2b are the three live agents."
+    },
+    {
+      "sequence": 42,
+      "epoch": 1796058056.253023,
+      "actor": "T2",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/T2/manifest.json",
+        "sha256": "1b6d601e5d4b147bbb2a5a2e5434cb5ff4977b6e82627814e5109b1e26c4b257"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/T2/verdict.md",
+          "sha256": "e0838608f28b6632212587b4dfe1562b02bcb73ba0d59619ba52b5bd83ee276e"
+        },
+        "assumptions": {
+          "path": "reviews/T2/source.md",
+          "sha256": "e39c4186ecb2884f217144016f4db8f3acc7563f45c383a0f4586e1aab8957fb"
+        },
+        "adversarial": {
+          "path": "reviews/T2/verdict.md",
+          "sha256": "e0838608f28b6632212587b4dfe1562b02bcb73ba0d59619ba52b5bd83ee276e"
+        },
+        "checker": {
+          "path": "reviews/T2/check-v1.py",
+          "sha256": "87b85e4d53acd8d6e79d12953d6c03b5408b3e8df11964ceca72697f20fb86d6"
+        },
+        "reproduction": {
+          "path": "reviews/T2/outputs/d4-v1.out",
+          "sha256": "38685c7658bb0642a0dd2dd802cd2870b3c6c7f10bb97bafc70703774075f764"
+        },
+        "input": {
+          "path": "reviews/T2/outputs/input-4-v1.json",
+          "sha256": "2e034a11373cb218c122eb72255c7730729027d403c1c595e3580d01f3aa6ad3"
+        }
+      }
+    },
+    {
+      "sequence": 43,
+      "epoch": 1796058203.4155142,
+      "actor": "Z2",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/Z2/manifest.json",
+        "sha256": "e2e47d00da313a7cec56367c89cb606bd5f3d8c3f85a8867140affdf2f5bd527"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/Z2/argument.md",
+          "sha256": "f7f2d0fcfc71b3559f3d9adebeafd5ab9467265826cb2d39c59ba2f76c2966db"
+        },
+        "assumptions": {
+          "path": "reviews/Z2/assumptions.md",
+          "sha256": "0a978ffd3d65f21fbd20e6dc512f7609d91f717f6bd7326784ce7242790d0ae5"
+        },
+        "adversarial": {
+          "path": "reviews/Z2/adversarial.md",
+          "sha256": "a704bbb791d1690b5a146258c3fa995d65eea2c2e4ce5be9285eed17e0f87de7"
+        },
+        "checker": {
+          "path": "reviews/Z2/finite.py",
+          "sha256": "f73c033d8ed18c229060a65ecb63d08ac04249730ae1b3dc25e3f300bc9d7af9"
+        },
+        "reproduction": {
+          "path": "reviews/Z2/base-out-v1.json",
+          "sha256": "367c362aa0b20f66e1aa2b5a64dd6f31fcd573111c5d485a174d60b799823678"
+        },
+        "input": {
+          "path": "reviews/Z2/base-in-v1.json",
+          "sha256": "69f7348361aa8679a1b67828cf8d28cd02f476b60fef03a01eb353dc8de271e6"
+        }
+      }
+    },
+    {
+      "sequence": 44,
+      "epoch": 1796058203.551789,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "E3",
+      "instructions": {
+        "path": "orders/E3.txt",
+        "sha256": "0dbde585813d9c440547683acf859f81516122f35a387b138455b3e1c60e3e45"
+      }
     }
   ],
   "approvals": [
@@ -701,8 +926,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796057695.929408,
-  "steady_start": 2178075.288436541,
+  "wall_start": 1796058331.10381,
+  "steady_start": 2178710.454564208,
   "window_serial": 2,
   "report": {
     "path": "checkpoint-30.md",

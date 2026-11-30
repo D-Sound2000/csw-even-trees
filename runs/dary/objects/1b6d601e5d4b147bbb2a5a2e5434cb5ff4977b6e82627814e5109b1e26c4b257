@@ -1,0 +1,13 @@
+{
+  "verdict": "accept",
+  "kind": "general-proof",
+  "computational": true,
+  "argument": "reviews/T2/verdict.md",
+  "assumptions": "reviews/T2/source.md",
+  "adversarial": "reviews/T2/verdict.md",
+  "checker": "reviews/T2/check-v1.py",
+  "input": "reviews/T2/outputs/input-4-v1.json",
+  "reproduction": "reviews/T2/outputs/d4-v1.out",
+  "all_57_runs_manifest": "reviews/T2/manifest-v1.sha256",
+  "scope": "All d >= 4, 2d < k <= 3d, n >= k and admissible n-leaf hosts"
+}
