@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 2216.7227641874924,
+  "active_seconds": 2495.4800303089432,
   "limit_seconds": 7200,
   "worker_limit": 3,
   "workers": {
@@ -79,11 +79,14 @@
     "E2": {
       "started": 1796056810.717064,
       "started_at_active_seconds": 1800.1976092741825,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/E2.txt",
         "sha256": "8320e36c30a1781d3b4beb165025824ea135a37d11dcd1e82594e7bd164508e7"
-      }
+      },
+      "end_reason": "Frozen joint k=10..12 argument, effective conditional column algorithm and 700 exact jobs. Worker finished.",
+      "ended": 1796057505.933253,
+      "ended_at_active_seconds": 2495.415388099849
     },
     "I2": {
       "started": 1796056810.7823098,
@@ -618,6 +621,14 @@
           "sha256": "fdc0413653222ca23620d05c59a3bb26c85c91311d06811f306070d3e81e77bd"
         }
       }
+    },
+    {
+      "sequence": 32,
+      "epoch": 1796057505.933253,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "E2",
+      "outcome": "Frozen joint k=10..12 argument, effective conditional column algorithm and 700 exact jobs. Worker finished."
     }
   ],
   "approvals": [
@@ -639,8 +650,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796057227.241187,
-  "steady_start": 2177606.599325583,
+  "wall_start": 1796057505.997895,
+  "steady_start": 2177885.356562375,
   "window_serial": 2,
   "report": {
     "path": "checkpoint-30.md",
