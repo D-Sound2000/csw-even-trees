@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 8793.130312468857,
+  "active_seconds": 8912.453744510654,
   "limit_seconds": 9000,
   "worker_limit": 3,
   "workers": {
@@ -2439,6 +2439,13 @@
           "sha256": "23a1852ddfd2c9d8e2d373b3d4d3e58079018980f97fd6387a351fe69b6e7bf2"
         }
       }
+    },
+    {
+      "sequence": 105,
+      "epoch": 1796065286.840943,
+      "actor": "coordinator",
+      "kind": "decision",
+      "text": "Stop threshold discovery: all three full scope receipts accepted and clean replay succeeded. Third-window 30-minute report and formalization transition are recorded in W3/checkpoint-30.md."
     }
   ],
   "approvals": [
@@ -2464,8 +2471,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796065167.518066,
-  "steady_start": 2185306.838285291,
+  "wall_start": 1796065286.840943,
+  "steady_start": 2185426.161717333,
   "window_serial": 3,
   "report": {
     "path": "checkpoint-120.md",
