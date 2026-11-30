@@ -1,0 +1,7 @@
+{
+  "maxHost": 256,
+  "maxPositiveWidth": 258,
+  "positiveWidthComparisons": 66306,
+  "beyondHost": 33410,
+  "distinctZeroWidthConventions": 257
+}
