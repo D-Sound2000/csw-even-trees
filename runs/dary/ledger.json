@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "target": "Finite even d-ary tree extremality, Conjecture 1.1",
+  "source": "AJC 81 (2021), p. 5",
+  "phase": "active",
+  "active_seconds": 0.41076163994148374,
+  "limit_seconds": 1800,
+  "worker_limit": 3,
+  "workers": {
+    "A": {
+      "started": 1796054170.167441,
+      "started_at_active_seconds": 0.1363320415839553,
+      "active": true,
+      "instructions": {
+        "path": "orders/A.txt",
+        "sha256": "dd9d778bd0d06f742cde75e0756359a95a4f8e4b70189eb9c122c2fb9b22a6b2"
+      }
+    },
+    "B": {
+      "started": 1796054170.3039548,
+      "started_at_active_seconds": 0.2728466261178255,
+      "active": true,
+      "instructions": {
+        "path": "orders/B.txt",
+        "sha256": "c189b9db5863b8bb9483f0fbea05cf64001b17567db3e606aba72e79135f4d90"
+      }
+    },
+    "C": {
+      "started": 1796054170.441869,
+      "started_at_active_seconds": 0.41076163994148374,
+      "active": true,
+      "instructions": {
+        "path": "orders/C.txt",
+        "sha256": "0aae1537351972a60cdebcd7eddf94f67aaaac91458195d0e5013e396266a7a1"
+      }
+    }
+  },
+  "verifiers": {},
+  "candidates": {},
+  "events": [
+    {
+      "sequence": 1,
+      "epoch": 1796054169.965386,
+      "actor": "coordinator",
+      "kind": "target-proposed",
+      "target": "Finite even d-ary tree extremality, Conjecture 1.1",
+      "source": "AJC 81 (2021), p. 5"
+    },
+    {
+      "sequence": 2,
+      "epoch": 1796054170.0311098,
+      "actor": "coordinator",
+      "kind": "target-approval-recorded",
+      "evidence": {
+        "path": "authorization.md",
+        "sha256": "7193af3b7b04f7ea36c5ea8928f2936dcb3e37c3add26b46c51c3f3cc91e7809"
+      },
+      "interpretation": {
+        "path": "target.md",
+        "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
+      }
+    },
+    {
+      "sequence": 3,
+      "epoch": 1796054170.167441,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "A",
+      "instructions": {
+        "path": "orders/A.txt",
+        "sha256": "dd9d778bd0d06f742cde75e0756359a95a4f8e4b70189eb9c122c2fb9b22a6b2"
+      }
+    },
+    {
+      "sequence": 4,
+      "epoch": 1796054170.3039548,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "B",
+      "instructions": {
+        "path": "orders/B.txt",
+        "sha256": "c189b9db5863b8bb9483f0fbea05cf64001b17567db3e606aba72e79135f4d90"
+      }
+    },
+    {
+      "sequence": 5,
+      "epoch": 1796054170.441869,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "C",
+      "instructions": {
+        "path": "orders/C.txt",
+        "sha256": "0aae1537351972a60cdebcd7eddf94f67aaaac91458195d0e5013e396266a7a1"
+      }
+    }
+  ],
+  "approvals": [
+    {
+      "path": "authorization.md",
+      "sha256": "7193af3b7b04f7ea36c5ea8928f2936dcb3e37c3add26b46c51c3f3cc91e7809"
+    }
+  ],
+  "correctness": "unassessed",
+  "novelty": "unchecked",
+  "human_review": "pending",
+  "external_validation": "none",
+  "outcome": null,
+  "interpretation": {
+    "path": "target.md",
+    "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
+  },
+  "wall_start": 1796054170.441869,
+  "steady_start": 2175171.87086725,
+  "window_serial": 1
+}
