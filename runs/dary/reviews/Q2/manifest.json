@@ -1,0 +1,21 @@
+{
+  "kind": "general-proof",
+  "verdict": "accept",
+  "computational": true,
+  "argument": "reviews/Q2/argument.md",
+  "assumptions": "reviews/Q2/assumptions.md",
+  "adversarial": "reviews/Q2/adversarial.md",
+  "checker": "reviews/Q2/bounded.v2.py",
+  "input": "reviews/Q2/input.v1.json",
+  "reproduction": "reviews/Q2/bounded.v2.out",
+  "full_direct_checker": "reviews/Q2/finite_direct.py",
+  "full_direct_result": "reviews/Q2/finite_direct.v1.out",
+  "archive_cover_checker": "reviews/Q2/archive_controls.v1.py",
+  "archive_cover_result": "reviews/Q2/archive_controls.v1.out",
+  "attenuation_checker": "reviews/Q2/attenuation_controls.v1.py",
+  "attenuation_result": "reviews/Q2/attenuation_controls.v1.out",
+  "scope": "Three partial results including linear ternary localization, ternary widths 13\u201315, and quadratic-scale growing arity. No universal resolution.",
+  "novelty": "unchecked",
+  "human_review": "pending",
+  "external_validation": "none"
+}
