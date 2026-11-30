@@ -3,8 +3,8 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 8912.453744510654,
-  "limit_seconds": 9000,
+  "active_seconds": 9000.412754774094,
+  "limit_seconds": 14400,
   "worker_limit": 3,
   "workers": {
     "A": {
@@ -174,6 +174,33 @@
       "end_reason": "Uniform finite base for every residual degree passed; freeze and hand off to full-target reviewers",
       "ended": 1796064266.400553,
       "ended_at_active_seconds": 7892.008332584519
+    },
+    "FormalTrees": {
+      "started": 1796065375.247099,
+      "started_at_active_seconds": 9000.136023759842,
+      "active": true,
+      "instructions": {
+        "path": "orders/FormalTrees.md",
+        "sha256": "dde7889119f44a512b84a830f07eac8323f17bb6a0b1e62d4ec7eb8cfbeb252e"
+      }
+    },
+    "FormalRoots": {
+      "started": 1796065375.383412,
+      "started_at_active_seconds": 9000.27233672142,
+      "active": true,
+      "instructions": {
+        "path": "orders/FormalRoots.md",
+        "sha256": "dbe21581fdd33a33f40308f0754011343ef2b881baed65429be0cd4489a68991"
+      }
+    },
+    "FormalCarry": {
+      "started": 1796065375.52383,
+      "started_at_active_seconds": 9000.412754774094,
+      "active": true,
+      "instructions": {
+        "path": "orders/FormalCarry.md",
+        "sha256": "26abe6b72eac9479a99df0e36de9078e041c072762fcac6bf22bbf99d97cdf84"
+      }
     }
   },
   "verifiers": {
@@ -2446,6 +2473,67 @@
       "actor": "coordinator",
       "kind": "decision",
       "text": "Stop threshold discovery: all three full scope receipts accepted and clean replay succeeded. Third-window 30-minute report and formalization transition are recorded in W3/checkpoint-30.md."
+    },
+    {
+      "sequence": 106,
+      "epoch": 1796065374.97542,
+      "actor": "ledger",
+      "kind": "checkpoint-due",
+      "limit_seconds": 9000
+    },
+    {
+      "sequence": 107,
+      "epoch": 1796065375.042049,
+      "actor": "coordinator",
+      "kind": "checkpoint-report",
+      "report": {
+        "path": "W3/checkpoint-30.md",
+        "sha256": "5b1d84bbbf5f4033faa1bf3a837994d1ec9d667af55e563f054c625b65ec7d0c"
+      }
+    },
+    {
+      "sequence": 108,
+      "epoch": 1796065375.1110752,
+      "actor": "coordinator",
+      "kind": "continuation-approval-recorded",
+      "evidence": {
+        "path": "W3/remaining-authorization.md",
+        "sha256": "a7eb337f91a2a1c3a4a3bc9dcdd1ce4eaa257bbdc0eb5dbe8ee89453b22e5070"
+      },
+      "limit_seconds": 14400
+    },
+    {
+      "sequence": 109,
+      "epoch": 1796065375.247099,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "FormalTrees",
+      "instructions": {
+        "path": "orders/FormalTrees.md",
+        "sha256": "dde7889119f44a512b84a830f07eac8323f17bb6a0b1e62d4ec7eb8cfbeb252e"
+      }
+    },
+    {
+      "sequence": 110,
+      "epoch": 1796065375.383412,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "FormalRoots",
+      "instructions": {
+        "path": "orders/FormalRoots.md",
+        "sha256": "dbe21581fdd33a33f40308f0754011343ef2b881baed65429be0cd4489a68991"
+      }
+    },
+    {
+      "sequence": 111,
+      "epoch": 1796065375.52383,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "FormalCarry",
+      "instructions": {
+        "path": "orders/FormalCarry.md",
+        "sha256": "26abe6b72eac9479a99df0e36de9078e041c072762fcac6bf22bbf99d97cdf84"
+      }
     }
   ],
   "approvals": [
@@ -2460,6 +2548,10 @@
     {
       "path": "W3/authorization.md",
       "sha256": "171dd4101bf92519e806fc04fa3b3cada824184da920a2e788c0a332cdfde4e8"
+    },
+    {
+      "path": "W3/remaining-authorization.md",
+      "sha256": "a7eb337f91a2a1c3a4a3bc9dcdd1ce4eaa257bbdc0eb5dbe8ee89453b22e5070"
     }
   ],
   "correctness": "internally_verified",
@@ -2471,11 +2563,11 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796065286.840943,
-  "steady_start": 2185426.161717333,
-  "window_serial": 3,
+  "wall_start": 1796065375.52383,
+  "steady_start": 2185514.837198416,
+  "window_serial": 4,
   "report": {
-    "path": "checkpoint-120.md",
-    "sha256": "fc0b24ace0a99fecf54be36782b9864b540106e9065d509482bd415c066258a1"
+    "path": "W3/checkpoint-30.md",
+    "sha256": "5b1d84bbbf5f4033faa1bf3a837994d1ec9d667af55e563f054c625b65ec7d0c"
   }
 }
