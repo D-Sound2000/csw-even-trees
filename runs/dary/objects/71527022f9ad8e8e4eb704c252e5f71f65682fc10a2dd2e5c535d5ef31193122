@@ -1,0 +1,12 @@
+{
+  "verdict": "accept",
+  "kind": "general-proof",
+  "computational": false,
+  "argument": "reviews/V/report.md",
+  "assumptions": "reviews/V/report.md",
+  "adversarial": "reviews/V/report.md",
+  "scope": "Restricted theorem for n-k <= 2 only",
+  "novelty": "unchecked",
+  "human_review": "pending",
+  "external_validation": "none"
+}

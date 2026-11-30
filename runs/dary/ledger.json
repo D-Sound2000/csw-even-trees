@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 389.70533538330346,
+  "active_seconds": 1023.8335712654516,
   "limit_seconds": 1800,
   "worker_limit": 3,
   "workers": {
@@ -31,15 +31,93 @@
     "C": {
       "started": 1796054170.441869,
       "started_at_active_seconds": 0.41076163994148374,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/C.txt",
         "sha256": "0aae1537351972a60cdebcd7eddf94f67aaaac91458195d0e5013e396266a7a1"
+      },
+      "end_reason": "Frozen all k through 2d candidate with arithmetic and literal checks",
+      "ended": 1796054958.2365,
+      "ended_at_active_seconds": 788.2067807270214
+    },
+    "B2": {
+      "started": 1796055005.257523,
+      "started_at_active_seconds": 835.2278839293867,
+      "active": true,
+      "instructions": {
+        "path": "orders/B2.txt",
+        "sha256": "af85d2557d082219b41e9f45545eedd9764e9232267d09c7a714ff99eec4a253"
       }
     }
   },
-  "verifiers": {},
-  "candidates": {},
+  "verifiers": {
+    "V": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/V/source.md",
+        "sha256": "a01a972f1ebddd9f528e7496221f8d5455d84eef1a30b6bf36a72daadd3c9f1d"
+      },
+      "candidate": {
+        "path": "reviews/V/candidate.md",
+        "sha256": "91203645fe7be0492eb72dc6397db87aa419b6356ff57e486405514d2c9a5ba9"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/V/manifest.json",
+        "sha256": "71527022f9ad8e8e4eb704c252e5f71f65682fc10a2dd2e5c535d5ef31193122"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/V/report.md",
+          "sha256": "91afd06e0a7750ddacb4ec5b3e0e29eaf54f076c92da9fcfe20c251fad066dbd"
+        },
+        "assumptions": {
+          "path": "reviews/V/report.md",
+          "sha256": "91afd06e0a7750ddacb4ec5b3e0e29eaf54f076c92da9fcfe20c251fad066dbd"
+        },
+        "adversarial": {
+          "path": "reviews/V/report.md",
+          "sha256": "91afd06e0a7750ddacb4ec5b3e0e29eaf54f076c92da9fcfe20c251fad066dbd"
+        }
+      }
+    },
+    "W": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/W/source.md",
+        "sha256": "aa1284b9803549bcf94f3906b706a1aedc6e9f31449ae862568598f21cd1934e"
+      },
+      "candidate": {
+        "path": "reviews/W/candidate.md",
+        "sha256": "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/W/manifest.json",
+        "sha256": "fee408a31b2dabddb3ed2e98ca5a461f2f3616e46e1a353be821c68bc21ad345"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/W/report.md",
+          "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
+        },
+        "assumptions": {
+          "path": "reviews/W/report.md",
+          "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
+        },
+        "adversarial": {
+          "path": "reviews/W/report.md",
+          "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
+        }
+      }
+    }
+  },
+  "candidates": {
+    "91203645fe7be0492eb72dc6397db87aa419b6356ff57e486405514d2c9a5ba9": "internally_verified",
+    "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619": "internally_verified"
+  },
   "events": [
     {
       "sequence": 1,
@@ -117,6 +195,117 @@
       "kind": "retired",
       "worker": "B",
       "outcome": "General reduction and candidate two-deletion proof, SHA frozen in B/FROZEN.txt"
+    },
+    {
+      "sequence": 9,
+      "epoch": 1796054664.040894,
+      "actor": "V",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/V/source.md",
+        "sha256": "a01a972f1ebddd9f528e7496221f8d5455d84eef1a30b6bf36a72daadd3c9f1d"
+      }
+    },
+    {
+      "sequence": 10,
+      "epoch": 1796054664.106011,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "V",
+      "candidate": {
+        "path": "reviews/V/candidate.md",
+        "sha256": "91203645fe7be0492eb72dc6397db87aa419b6356ff57e486405514d2c9a5ba9"
+      }
+    },
+    {
+      "sequence": 11,
+      "epoch": 1796054873.5344691,
+      "actor": "V",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/V/manifest.json",
+        "sha256": "71527022f9ad8e8e4eb704c252e5f71f65682fc10a2dd2e5c535d5ef31193122"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/V/report.md",
+          "sha256": "91afd06e0a7750ddacb4ec5b3e0e29eaf54f076c92da9fcfe20c251fad066dbd"
+        },
+        "assumptions": {
+          "path": "reviews/V/report.md",
+          "sha256": "91afd06e0a7750ddacb4ec5b3e0e29eaf54f076c92da9fcfe20c251fad066dbd"
+        },
+        "adversarial": {
+          "path": "reviews/V/report.md",
+          "sha256": "91afd06e0a7750ddacb4ec5b3e0e29eaf54f076c92da9fcfe20c251fad066dbd"
+        }
+      }
+    },
+    {
+      "sequence": 12,
+      "epoch": 1796054958.2365,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "C",
+      "outcome": "Frozen all k through 2d candidate with arithmetic and literal checks"
+    },
+    {
+      "sequence": 13,
+      "epoch": 1796054958.302368,
+      "actor": "W",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/W/source.md",
+        "sha256": "aa1284b9803549bcf94f3906b706a1aedc6e9f31449ae862568598f21cd1934e"
+      }
+    },
+    {
+      "sequence": 14,
+      "epoch": 1796054958.368441,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "W",
+      "candidate": {
+        "path": "reviews/W/candidate.md",
+        "sha256": "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619"
+      }
+    },
+    {
+      "sequence": 15,
+      "epoch": 1796055005.257523,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "B2",
+      "instructions": {
+        "path": "orders/B2.txt",
+        "sha256": "af85d2557d082219b41e9f45545eedd9764e9232267d09c7a714ff99eec4a253"
+      }
+    },
+    {
+      "sequence": 16,
+      "epoch": 1796055193.863001,
+      "actor": "W",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/W/manifest.json",
+        "sha256": "fee408a31b2dabddb3ed2e98ca5a461f2f3616e46e1a353be821c68bc21ad345"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/W/report.md",
+          "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
+        },
+        "assumptions": {
+          "path": "reviews/W/report.md",
+          "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
+        },
+        "adversarial": {
+          "path": "reviews/W/report.md",
+          "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
+        }
+      }
     }
   ],
   "approvals": [
@@ -125,7 +314,7 @@
       "sha256": "7193af3b7b04f7ea36c5ea8928f2936dcb3e37c3add26b46c51c3f3cc91e7809"
     }
   ],
-  "correctness": "unassessed",
+  "correctness": "internally_verified",
   "novelty": "unchecked",
   "human_review": "pending",
   "external_validation": "none",
@@ -134,7 +323,7 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796054559.73553,
-  "steady_start": 2175561.141304625,
+  "wall_start": 1796055193.863001,
+  "steady_start": 2176195.265744125,
   "window_serial": 1
 }
