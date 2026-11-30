@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 8767.31029413594,
+  "active_seconds": 8793.130312468857,
   "limit_seconds": 9000,
   "worker_limit": 3,
   "workers": {
@@ -904,7 +904,7 @@
       }
     },
     "U3three": {
-      "stage": "presented",
+      "stage": "complete",
       "interpretation": {
         "path": "reviews/U3three/source.md",
         "sha256": "fcb3540dc3c8a7fa61edeefe4482abbf6f195395f04a1566c0ee8cabc866c5f6"
@@ -912,6 +912,38 @@
       "candidate": {
         "path": "W3/full-packet.md",
         "sha256": "ced506d84833d925181aa716631ec7b7942d93f379da7c5e922b4152d42ad2a0"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/U3three/manifest.json",
+        "sha256": "0c5bb2a926ea89637f4d0f452e1263339b9dd8934748be46f1436195e673471a"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/U3three/verdict.md",
+          "sha256": "9561c16fc8936e684620198800bfe6d6bce5359967d284f2ff615c9c4dbcbc85"
+        },
+        "assumptions": {
+          "path": "reviews/U3three/verdict.md",
+          "sha256": "9561c16fc8936e684620198800bfe6d6bce5359967d284f2ff615c9c4dbcbc85"
+        },
+        "adversarial": {
+          "path": "reviews/U3three/verdict.md",
+          "sha256": "9561c16fc8936e684620198800bfe6d6bce5359967d284f2ff615c9c4dbcbc85"
+        },
+        "checker": {
+          "path": "reviews/U3three/check-v1.py",
+          "sha256": "26b42d769f2425bdb2c2c8f8dc53780e01c8c94f21f1804788a126d149573272"
+        },
+        "reproduction": {
+          "path": "reviews/U3three/output-v1.json",
+          "sha256": "388610551dddc6621ca6169ee597abf86750d4f753453b45b5fa2dd120e3c6dc"
+        },
+        "input": {
+          "path": "reviews/U3three/input-v1.json",
+          "sha256": "23a1852ddfd2c9d8e2d373b3d4d3e58079018980f97fd6387a351fe69b6e7bf2"
+        }
       }
     }
   },
@@ -2370,6 +2402,43 @@
           "sha256": "adb00d09d7fc5f37d3e9968f30441180c161aa7f87efb3af6a76cd124f18054a"
         }
       }
+    },
+    {
+      "sequence": 104,
+      "epoch": 1796065167.518066,
+      "actor": "U3three",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/U3three/manifest.json",
+        "sha256": "0c5bb2a926ea89637f4d0f452e1263339b9dd8934748be46f1436195e673471a"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/U3three/verdict.md",
+          "sha256": "9561c16fc8936e684620198800bfe6d6bce5359967d284f2ff615c9c4dbcbc85"
+        },
+        "assumptions": {
+          "path": "reviews/U3three/verdict.md",
+          "sha256": "9561c16fc8936e684620198800bfe6d6bce5359967d284f2ff615c9c4dbcbc85"
+        },
+        "adversarial": {
+          "path": "reviews/U3three/verdict.md",
+          "sha256": "9561c16fc8936e684620198800bfe6d6bce5359967d284f2ff615c9c4dbcbc85"
+        },
+        "checker": {
+          "path": "reviews/U3three/check-v1.py",
+          "sha256": "26b42d769f2425bdb2c2c8f8dc53780e01c8c94f21f1804788a126d149573272"
+        },
+        "reproduction": {
+          "path": "reviews/U3three/output-v1.json",
+          "sha256": "388610551dddc6621ca6169ee597abf86750d4f753453b45b5fa2dd120e3c6dc"
+        },
+        "input": {
+          "path": "reviews/U3three/input-v1.json",
+          "sha256": "23a1852ddfd2c9d8e2d373b3d4d3e58079018980f97fd6387a351fe69b6e7bf2"
+        }
+      }
     }
   ],
   "approvals": [
@@ -2395,8 +2464,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796065141.698168,
-  "steady_start": 2185281.018266958,
+  "wall_start": 1796065167.518066,
+  "steady_start": 2185306.838285291,
   "window_serial": 3,
   "report": {
     "path": "checkpoint-120.md",

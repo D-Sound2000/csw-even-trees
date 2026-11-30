@@ -1,6 +1,12 @@
 # Finite extremality for even d-ary trees
 
-This repository contains the second-window mathematical investigation of Conjecture 1.1 of Dossou-Olory and Wagner. The internally reviewed finite results cover every target width and host size at d=3 and at every d≥16,384, including hosts with fewer than d children at internal vertices. The original conjecture is open in the intervening arities. The inherited binary theorem covers d=2. These new proofs have received AI mathematical review. Lean verification, human signoff, external peer review and literature priority for these results remain open.
+Three source-first mathematical reviewers accepted the computer-assisted proof of Conjecture 1.1 of Dossou-Olory and Wagner for every integer arity d≥2, every 1≤k≤n, and every n-leaf rooted host whose internal outdegrees lie in {2,…,d}. Independent exact computations and three full-target receipts are archived. The degree-d bound includes hosts with fewer children and permits ties. The new d-ary result has received internal AI mathematical review. External peer review, human mathematical signoff, and priority remain open. See the formal status below before attributing any Lean results to this all-arity proof.
+
+- [Proof dossier (PDF)](manuscript/finite-extremality.pdf) and [frozen unrestricted argument](runs/dary/W3/unrestricted.md)
+- [Review 1](runs/dary/reviews/U3one/verdict.md), [review 2](runs/dary/reviews/U3two/verdict.md), [review 3](runs/dary/reviews/U3three/verdict.md), and [full-target receipts](runs/dary/W3/recovery/)
+- [Third-window strategic checkpoint](runs/dary/W3/checkpoint-30.md), [literature check](runs/dary/W3/priority.md), and [contributor record](ATTRIBUTION.md)
+- Run `python3 verify_unrestricted.py` in a Git checkout to verify the frozen submission and three scoped receipts. Add `--full --independent` to reproduce the substantial exact certificate suites and separately implemented scans.
+- [Lean formalization status](formal/README.md)
 
 - [120-minute checkpoint and verification status](runs/dary/checkpoint-120.md)
 - [Frozen ternary proof](runs/dary/ternary/proof.md) and [terminal comparison](runs/dary/S2/terminal-compact.md)
