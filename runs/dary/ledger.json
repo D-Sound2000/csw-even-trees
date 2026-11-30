@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 0.41076163994148374,
+  "active_seconds": 389.70533538330346,
   "limit_seconds": 1800,
   "worker_limit": 3,
   "workers": {
@@ -19,11 +19,14 @@
     "B": {
       "started": 1796054170.3039548,
       "started_at_active_seconds": 0.2728466261178255,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/B.txt",
         "sha256": "c189b9db5863b8bb9483f0fbea05cf64001b17567db3e606aba72e79135f4d90"
-      }
+      },
+      "end_reason": "General reduction and candidate two-deletion proof, SHA frozen in B/FROZEN.txt",
+      "ended": 1796054559.67188,
+      "ended_at_active_seconds": 389.64168549049646
     },
     "C": {
       "started": 1796054170.441869,
@@ -92,6 +95,28 @@
         "path": "orders/C.txt",
         "sha256": "0aae1537351972a60cdebcd7eddf94f67aaaac91458195d0e5013e396266a7a1"
       }
+    },
+    {
+      "sequence": 6,
+      "epoch": 1796054305.299001,
+      "actor": "coordinator",
+      "kind": "dispatch",
+      "text": "Real worker handles /root/oracle (A), /root/structure (B), /root/independent (C); C given only primary-source and operational constraints. Historic model IDs unavailable."
+    },
+    {
+      "sequence": 7,
+      "epoch": 1796054305.365783,
+      "actor": "coordinator",
+      "kind": "convergence",
+      "text": "B, C and coordinator independently reached a one-deletion approach. B derives proof and two-deletion extension; C redirected to star k=3 or another fixed-target regime."
+    },
+    {
+      "sequence": 8,
+      "epoch": 1796054559.67188,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "B",
+      "outcome": "General reduction and candidate two-deletion proof, SHA frozen in B/FROZEN.txt"
     }
   ],
   "approvals": [
@@ -109,7 +134,7 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796054170.441869,
-  "steady_start": 2175171.87086725,
+  "wall_start": 1796054559.73553,
+  "steady_start": 2175561.141304625,
   "window_serial": 1
 }
