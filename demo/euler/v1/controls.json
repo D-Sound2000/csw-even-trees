@@ -1,0 +1,106 @@
+[
+  {
+    "input": {
+      "exponent": 3,
+      "bases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rhs": 2
+    },
+    "output": {
+      "verdict": "reject",
+      "reason": "identity satisfies lower bound",
+      "components": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "lhs": 8,
+      "rhs_power": 8,
+      "count": 8,
+      "exponent": 3
+    }
+  },
+  {
+    "input": {
+      "exponent": 5,
+      "bases": [
+        0,
+        27,
+        84,
+        110,
+        133
+      ],
+      "rhs": 144
+    },
+    "output": {
+      "verdict": "reject",
+      "reason": "nonpositive left base"
+    }
+  },
+  {
+    "input": {
+      "exponent": 5,
+      "bases": [
+        144
+      ],
+      "rhs": 144
+    },
+    "output": {
+      "verdict": "reject",
+      "reason": "outside conjecture domain"
+    }
+  },
+  {
+    "input": {
+      "exponent": 5,
+      "bases": [
+        27,
+        84,
+        110,
+        133
+      ],
+      "rhs": 145
+    },
+    "output": {
+      "verdict": "reject",
+      "reason": "unequal powers",
+      "components": [
+        14348907,
+        4182119424,
+        16105100000,
+        41615795893
+      ],
+      "lhs": 61917364224,
+      "rhs_power": 64097340625,
+      "count": 4,
+      "exponent": 5
+    }
+  },
+  {
+    "input": {
+      "exponent": 3,
+      "bases": [
+        true,
+        2
+      ],
+      "rhs": 3
+    },
+    "output": {
+      "verdict": "reject",
+      "reason": "malformed left base"
+    }
+  }
+]
