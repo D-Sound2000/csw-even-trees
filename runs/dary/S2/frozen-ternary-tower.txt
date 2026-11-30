@@ -1,0 +1,2 @@
+dd5cce57880816a51d854041aebdbb860abdc7b7df8dc225b8acec814d45d0d5  runs/dary/S2/ternary-tower.md
+27a1901279d949e8ea35435e48184fd9b884d993ed42c3de49fa44e41f3520cd  runs/dary/S2/ternary-tower-base.py
