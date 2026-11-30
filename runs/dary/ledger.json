@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 2495.4800303089432,
+  "active_seconds": 2685.4119044747204,
   "limit_seconds": 7200,
   "worker_limit": 3,
   "workers": {
@@ -91,11 +91,14 @@
     "I2": {
       "started": 1796056810.7823098,
       "started_at_active_seconds": 1800.2628557332791,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/I2.txt",
         "sha256": "7b74938c3227582da0d3663fae245b99dd23ea1373367f1a217b53711db38dce"
-      }
+      },
+      "end_reason": "R2 accepted previous candidates; I2 provides independent constructive cutoff and new all-d third block, plus 57 exact jobs.",
+      "ended": 1796057695.863553,
+      "ended_at_active_seconds": 2685.3460489748977
     }
   },
   "verifiers": {
@@ -234,13 +237,25 @@
           "sha256": "fdc0413653222ca23620d05c59a3bb26c85c91311d06811f306070d3e81e77bd"
         }
       }
+    },
+    "Z2": {
+      "stage": "presented",
+      "interpretation": {
+        "path": "reviews/Z2/source.md",
+        "sha256": "07a792ae7a4498df15eb11d10742744e98805cd7bc251730c805a3dcd2c9395a"
+      },
+      "candidate": {
+        "path": "reviews/Z2/packet.md",
+        "sha256": "13b181ff32b1c9b904d357b2b1f1f7f8296bfa5bac52ad52e429e65943400dd7"
+      }
     }
   },
   "candidates": {
     "91203645fe7be0492eb72dc6397db87aa419b6356ff57e486405514d2c9a5ba9": "internally_verified",
     "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619": "internally_verified",
     "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38": "internally_verified",
-    "bba814e88e804a9648afc00c82120008a3df55deca3744ed6c34a1e3c1ee8171": "internally_verified"
+    "bba814e88e804a9648afc00c82120008a3df55deca3744ed6c34a1e3c1ee8171": "internally_verified",
+    "13b181ff32b1c9b904d357b2b1f1f7f8296bfa5bac52ad52e429e65943400dd7": "candidate"
   },
   "events": [
     {
@@ -629,6 +644,42 @@
       "kind": "retired",
       "worker": "E2",
       "outcome": "Frozen joint k=10..12 argument, effective conditional column algorithm and 700 exact jobs. Worker finished."
+    },
+    {
+      "sequence": 33,
+      "epoch": 1796057588.782076,
+      "actor": "Z2",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/Z2/source.md",
+        "sha256": "07a792ae7a4498df15eb11d10742744e98805cd7bc251730c805a3dcd2c9395a"
+      }
+    },
+    {
+      "sequence": 34,
+      "epoch": 1796057588.849674,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "Z2",
+      "candidate": {
+        "path": "reviews/Z2/packet.md",
+        "sha256": "13b181ff32b1c9b904d357b2b1f1f7f8296bfa5bac52ad52e429e65943400dd7"
+      }
+    },
+    {
+      "sequence": 35,
+      "epoch": 1796057588.917835,
+      "actor": "coordinator",
+      "kind": "dispatch",
+      "text": "Z2 /root/broadaudit in released E2 slot. Independent source reconstruction frozen before the combined packet."
+    },
+    {
+      "sequence": 36,
+      "epoch": 1796057695.863553,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "I2",
+      "outcome": "R2 accepted previous candidates; I2 provides independent constructive cutoff and new all-d third block, plus 57 exact jobs."
     }
   ],
   "approvals": [
@@ -650,8 +701,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796057505.997895,
-  "steady_start": 2177885.356562375,
+  "wall_start": 1796057695.929408,
+  "steady_start": 2178075.288436541,
   "window_serial": 2,
   "report": {
     "path": "checkpoint-30.md",

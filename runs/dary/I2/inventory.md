@@ -1,0 +1,9 @@
+# Branch I2 inventory
+
+Independent review R2 is recorded separately under ../reviews/R2/. Its manifest accepts the ternary seven-, eight- and nine-leaf all-host cases and the fixed-column eventual even-child theorem. Its exact checker, input, output, status and diagnostics are versioned there. I2 took no ledger action.
+
+1. effective.md gives an effective fixed-column cutoff and proof of termination, strengthening the qualitative result reviewed in R2. This is a mathematical algorithm; no numeric cutoff was computed.
+2. third-block.md proves the all-host extension to d≥4 and 2d<k≤3d, conditional only on the cited earlier proved growth and star results. The combination with R2 and earlier columns yields k≤3d for every d≥3. This new argument requires its own independent review.
+3. third-block-check-v1.py checks the finite remainder. third-block-outputs/ contains each arity's input, stdout, stderr and status plus summary-v1.json; all 57 live bounded executions passed. Exact coverage is specified in the proof. No external or human review or novelty claim is made.
+
+One unpursued direction for an eventual extension: for fixed j≤d the j-star count and its first difference on E_t both lie between 1−binomial(j,2)/d and 1 times binomial(t,j) and binomial(t,j−1), respectively (when interpreted as multiplicative bounds). For the lower count sample leaves without replacement and take the event no pair shares a balanced root branch. For the lower increment also omit the changed smallest child q≤t/d and sample j−1 leaves; the union bound for hitting the omitted child or a repeated branch is at most [(j−1)+binomial(j−1,2)]/d. Pair collision probability is at most (ceil(t/d)−1)/(t−1)≤1/d. For the upper increment, deleting the chosen new leaf from an even tree preserves the preceding even tree, so all newly counted copies contain it. This may help when d is large relative to k/d; it was not used in either completed result.
