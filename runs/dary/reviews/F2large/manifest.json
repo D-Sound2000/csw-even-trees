@@ -1,0 +1,16 @@
+{
+  "verdict":"accept",
+  "kind":"general-proof",
+  "computational":true,
+  "argument":"reviews/F2large/verdict.md",
+  "assumptions":"reviews/F2large/verdict.md",
+  "adversarial":"reviews/F2large/verdict.md",
+  "checker":"reviews/F2large/constants-v1.py",
+  "input":"reviews/F2large/input-v1.json",
+  "reproduction":"reviews/F2large/output-v1.json",
+  "coverage":"reviews/F2large/verdict.md",
+  "scope":"Only the large-arity root-transfer implication, conditional on the local curvature invariants and the documented prior results. This is not a review of the preceding local-curvature proof.",
+  "novelty":"unchecked",
+  "human_review":"none",
+  "external_validation":"none"
+}
