@@ -1,0 +1,1 @@
+{"kind":"general-proof","verdict":"accept","computational":true,"argument":"reviews/N2/admin-index.md","assumptions":"reviews/N2/all-arity-verdict.md","adversarial":"reviews/N2/tower-verdict.md","checker":"reviews/N2/tower-check-v1.py","input":"reviews/N2/replicate-v1/9-287.in","reproduction":"reviews/N2/replicate-v1/9-287.v1.out"}
