@@ -2,8 +2,8 @@
   "format": 1,
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
-  "phase": "active",
-  "active_seconds": 7075.600820382591,
+  "phase": "checkpoint",
+  "active_seconds": 7200,
   "limit_seconds": 7200,
   "worker_limit": 3,
   "workers": {
@@ -1725,6 +1725,23 @@
       "actor": "coordinator",
       "kind": "decision",
       "text": "Strongest established theorem: all k,n and all admissible hosts for d=3 and all d>=16384. F2 and F3 independently accepted ternary; L2 accepted cofinite and F2large accepted outer only. d=4..16383 remain open in unrestricted target width. No new Lean/human/peer review; next window if directed prioritize d=4 and intermediate carry constants."
+    },
+    {
+      "sequence": 77,
+      "epoch": 1796062210.846251,
+      "actor": "ledger",
+      "kind": "checkpoint-due",
+      "limit_seconds": 7200
+    },
+    {
+      "sequence": 78,
+      "epoch": 1796062210.846251,
+      "actor": "coordinator",
+      "kind": "checkpoint-report",
+      "report": {
+        "path": "checkpoint-120.md",
+        "sha256": "fc0b24ace0a99fecf54be36782b9864b540106e9065d509482bd415c066258a1"
+      }
     }
   ],
   "approvals": [
@@ -1746,11 +1763,11 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796062086.09119,
-  "steady_start": 2182225.391222291,
+  "wall_start": 1796062210.846251,
+  "steady_start": 2182350.146428583,
   "window_serial": 2,
   "report": {
-    "path": "checkpoint-30.md",
-    "sha256": "96475774cbd4a02becacdbc8c04cfddd4f0af73ea283502ed862bdf3c62a0ab3"
+    "path": "checkpoint-120.md",
+    "sha256": "fc0b24ace0a99fecf54be36782b9864b540106e9065d509482bd415c066258a1"
   }
 }
