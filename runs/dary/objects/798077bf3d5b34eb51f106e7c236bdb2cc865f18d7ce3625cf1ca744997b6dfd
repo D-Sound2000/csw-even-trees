@@ -1,0 +1,11 @@
+{
+  "verdict": "accept",
+  "kind": "general-proof",
+  "computational": true,
+  "argument": "reviews/V3outer/verdict.md",
+  "assumptions": "reviews/V3outer/verdict.md",
+  "adversarial": "reviews/V3outer/verdict.md",
+  "checker": "reviews/V3outer/probes-v1.py",
+  "input": "reviews/V3outer/probes-v1-d4.in",
+  "reproduction": "reviews/V3outer/probes-v1-d4.json"
+}

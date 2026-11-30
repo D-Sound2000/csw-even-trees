@@ -1,0 +1,160 @@
+\documentclass[11pt,letterpaper]{amsart}
+\setlength{\textwidth}{6.4in}
+\setlength{\oddsidemargin}{0.05in}
+\setlength{\evensidemargin}{0.05in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-0.25in}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{plain}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{E^d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\Delta}
+\newcommand{\coef}[1]{[z^{#1}]}
+\font\darymono="[lmmono9-regular]" at 9.45pt
+\newcommand{\file}[1]{{\darymono\detokenize{#1}}}
+\input{status}
+\hypersetup{pdftitle={Finite extremality of even d-ary trees},pdfauthor={CSW research pipeline, directed by Dhruv Soundarapandian}}
+\title{Finite extremality of even \(d\)-ary trees}
+\author[CSW research pipeline]{Research directed by Dhruv Soundarapandian\\
+\small Mathematical derivations and implementation by the Codex research team}
+\date{November 30, 2026}
+\begin{document}
+
+\begin{abstract}
+For each target leaf count \(k\) and host leaf count \(n\ge k\), consider the number of \(k\)-subsets of the host leaves that induce the even tree. The question of Dossou-Olory and Wagner asks whether the even host attains the maximum. This proof dossier explains a reduction from arbitrary tree shapes to a comparison of integer root partitions. A comparison between crossing and contained copies propagates to adjacent target widths. Sharpening that comparison at a carry handles every arity at least four. An analytic estimate closes the root comparison at arities at least twelve. For arities four through eleven, a single scale reduction turns arbitrarily large target and host sizes into finitely many exact inequalities. The binary and ternary proofs supply the other arities. The accompanying Git record contains the technical proofs, programs, original inputs, independent reviews, and replay instructions. \ReviewStatus
+\end{abstract}
+\maketitle
+
+\section{The finite problem}
+A rooted \(d\)-ary tree has between two and \(d\) children at each internal vertex. Children are unordered. For a nonempty leaf set \(L\), take the minimal connected subtree spanning \(L\), root it at the common ancestor closest to the selected leaves, and suppress any vertex with only one remaining child. A singleton induces a leaf. Write \(c(D,T)\) for the number of distinct subsets inducing the rooted shape \(D\). Thus two different subsets can contribute the same shape. An automorphism of \(D\) does not supply an extra copy.
+
+For \(m=1\), \(\E_m\) is a leaf. For \(2\le m\le d\) it is an \(m\)-star. For \(m=dp+b>d\), \(0\le b<d\), its root has \(d-b\) children of shape \(\E_p\) and \(b\) of shape \(\E_{p+1}\).
+\begin{theorem}\label{thm}
+For every integer \(d\ge2\), all integers \(1\le k\le n\), and each \(d\)-ary host \(T\) with \(n\) leaves,
+\[
+ c(\E_k,T)\ \le\ c(\E_k,\E_n).
+\]
+\end{theorem}
+Division by \(\binom nk\) yields the finite density formulation in Conjecture 1.1 of \cite{dw}. For \(n<k\) both counts vanish. The density convention is needed only for \(n\ge k\). At \(k=1,2\) all hosts attain equality. At \(n=k\) the even host contributes one. Hosts with binary vertices are permitted for all \(d\ge2\). In particular, there is no congruence condition on \(n\). The limiting inducibility of \(\E_k\) is determined in Theorem 1.2 of \cite{dw}; the same limiting value could coexist with a strict finite advantage at a single host size.
+
+\section{From leaf sets to an integer partition}
+Fix \(d\). Put \(F_i(u)=c(\E_i,\E_u)\), with \(F_0(u)=1\) and \(F_i(0)=0\) for \(i>0\). Suppose a first failure exists, choosing the least target width \(k\), then the least host size \(n\) for that width. The low-width results cited below permit \(k=dp+b\), \(p\ge3\), in all new arities \(d\ge4\). Pad the host root with empty slots to capacities \(v_1,\ldots,v_d\). A copy is either contained in one child, or meets multiple children. In the second case its most recent common ancestor is the host root. Its induced root has \(d\) children, so it uses all \(d\) slots. Polynomial multiplication makes the distinction between a slot and a target branch explicit:
+\begin{equation}\label{eq:score}
+ Q_k(v)=\sum_i F_k(v_i)+\coef b\prod_{i=1}^d
+          \left(F_p(v_i)+zF_{p+1}(v_i)\right).
+\end{equation}
+For a root with even children this is an identity. For arbitrary children it is an upper bound by the two minimality hypotheses. The contained counts use the same \(k\) with strictly fewer than \(n\) leaves. The other factors use the strictly smaller widths \(p,p+1\). Each degree-\(b\) term selects the host slots carrying the larger child type; all permutations among equal shapes have already been identified. When \(p=0\), unused slots give the constant term \(1\) in the analogous star formula.
+
+At balanced \(v\), \(Q_k(v)=F_k(n)\). Among all violating partitions choose one minimizing \(\sum_i v_i^2\). Write \(s=\min v_i\), \(x=\max v_i\). If \(x\ge s+2\), moving one leaf from \(x\) to \(s\) reduces this sum by \(2(x-s-1)>0\). It suffices to show that the old partition is already bounded by \(F_k(n)\), or the move weakly increases \(Q_k\). This disjunction is essential: some permitted moves strictly decrease the score.
+
+\section{Which partitions require an exchange?}
+Put \(U_i(u)=F_i(u+1)-F_i(u)\). The balanced recurrence implies that for \(d\ge3,\ i\ge2\), \(U_i\) is nonnegative, nondecreasing and superadditive. In particular,
+\begin{equation}\label{eq:within}
+ F_i(x+y)\ge F_i(x)+F_i(y)+yU_i(x).
+\end{equation}
+For the superadditivity step, align the high slots in the two balanced sibling lists, with disjoint positions when possible. At a carry there is one capacity where their sum must be reduced by one. Its new factor still dominates either old factor, and another unchanged position supplies both terms in the expanded product. The detailed induction, including the stars and width one, is in \file{coordinator/growth.md}. If \(s<p\) the crossing count is zero, and superadditivity bounds the whole score.
+
+For a smaller extremal width \(i\), cloning a uniformly chosen leaf in the even host retains its old subsets and supplies a twin choice on the subsets through that leaf. Deleting one leaf and averaging gives the reverse endpoint bound. Thus
+\[
+ F_i(s+1)\ge(1+i/s)F_i(s),\qquad
+ F_i(x-1)\ge(1-i/x)F_i(x).
+\]
+For \(s\ge p\), set \(R=(p+1)/(p-1/(d-1))\), \(y=n-x\). If \(x\ge R(s+p)\), each old positive crossing assignment gains a factor of at least \(1+1/y\). Indeed the relative gain is at least
+\((p-(p+1)(s+p)/x)/s\ge1/((d-1)s)\).
+If the transfer decreases the whole score, the original crossing term \(C\) must satisfy \(C\le y U_k(x)\), since the contained part can lose at most \(U_k(x)\). Equation \eqref{eq:within} then bounds the original root. The remaining configurations have \(p\le s,\ s+2\le x<R(s+p)\).
+
+\section{Why adjacent widths are coupled}
+Set \(Y(u)=F_p(u)+zF_{p+1}(u)\), and \(G(u)=\sum_{a=0}^d z^a F_{dp+a}(u)\). Polynomial inequalities here compare coefficients. Define
+\[
+ \K_Y(m)=Y(m)^2-Y(m-1)Y(m+1),\qquad
+ W_G(m-1)=G(m+1)-2G(m)+G(m-1).
+\]
+When two slots change around a balanced center \(m\), let \(M_Y(m)\) be the product on the other \(d-2\) slots at the next level. Their capacities are \(q\) at a carry \(m=dq\); for \(m=dq+r,\ r>0\), exactly \(r-1\) are \(q+1\) and the rest are \(q\). The local induction proves
+\begin{equation}\label{eq:local}
+ \K_Y(m)\ge0,\qquad M_Y(m)\K_Y(m)\ge W_G(m-1).
+\end{equation}
+The second inequality measures the cost of copies entirely in a child. Log concavity alone supplies the first. Only the extremality of strictly smaller target widths enters this invocation. A second induction gives that \(w_p(u)=F_{p+1}(u)/F_p(u)\) is nondecreasing on its support. The probability-gap estimate in that induction is \(1/(d\rho)\), using the superseding calculation in \file{S2/tp-all-correction.md}.
+
+\subsection{The carry estimate}
+At \(m=dq\) all child capacities agree. In the induction write \(j=dp+b\), choose \(u,v\in\{j,j+1\}\), and represent \(v=dp+c\), allowing \(c=d\). Let \(A=F_u(q)\), let \(B_\pm\) be its backward and forward increments, and let \(D_\pm\) be the corresponding increments of the crossing count at \(m\) for width \(v\). The needed inequality is
+\[
+ B_-D_++B_+D_-\ge dA(D_+-D_-).
+\]
+It holds immediately at \(A=0\). Else \(q\ge u\). For a random slot let \(\ell=p,p+1\) with probabilities \(1-c/d,c/d\), and write \(\delta_\ell^\pm\) for the two increments of \(F_\ell(q)\) divided by that count. The crossing increments are the crossing count times \(\mathbb E\delta_\ell^\pm\). Scalar log concavity and deletion give
+\(\delta_\ell^-\ge(1-\ell/(q+1))\delta_\ell^+\).
+The clone bounds \(B_-/A\ge u/(q+u-1)\) and \(B_+/A\ge u/q\) now reduce the claim to
+\[
+ \frac{\mathbb E(\ell\delta_\ell^+)}{\mathbb E\delta_\ell^+}
+ \ \le\ \frac{u(q+1)(2q+u-1)}{(dq+u)(q+u-1)} .
+\]
+The right side increases with \(q\) and is at least \(3(dp+c)/(2(d+1))\). Meanwhile \(\delta_{p+1}^+/\delta_p^+\le8/3\) for \(d\ge4\). Thus the left side is at most \(p+8c/(3d+5c)\). Clearing denominators leaves a difference increasing with \(p\); at \(p=1\) it is
+\[
+ 15c^2-34c+24+(d-4)(3d+6-2c)>0.
+\]
+The quadratic has negative discriminant, and \(c\le d\). This settles the mixed carry even at \(d=4\). The coefficient comparison in the crossing-only determinant supplies the remaining multiples of \(W_G\) in \eqref{eq:local}; its proof and the noncarry argument are in \file{W3/C/carry.md}, \file{S2/mixed-local.md} and \file{S2/cofinite-arities.md}.
+
+\section{Paying the contained loss}
+For each center \(s\le t\le x-2\), the cost of moving an extremal root is a coefficient of \(W_G(t)\). Retain one static slot \(m_0\) and use the exact three-slot telescope of \file{W3/coordinator/tail.md}. Write \(f=F_p,\ g=F_{p+1},\ w=g/f\), and let \(K_0,K_1,K_2\) be the coefficients of \(\K_Y(t+1)\). In the one-mark orientation the summand of the crossing gain is
+\[
+ \frac{f(s) f(x-1) f(m_0)}{f(t)f(t+1)}
+ \bigl[K_1+(w(m_0)+w(s)+w(x-1)-w(t)-w(t+1))K_0\bigr].
+\]
+The two-mark orientation interchanges \(f,g\); the end degrees use the scalar telescope. If \(w(x)/w(s)\le\rho<2\), each bracket retains a positive multiple of the necessary curvature. The other \(d-3\) static factors multiply these inequalities without changing signs. These slots create a quantitative difference from \(d=3\).
+
+\paragraph{Arity \(d\ge12\).}
+The dense comparison already handles \(x\le\lceil d(p+1)/2\rceil\). Outside that range, the bound \(x<R(s+p)\) implies \(s\ge\lfloor(d-2)p/2\rfloor\). Divide capacities and target widths by powers of \(d\) until the remaining target width is a digit \(1\le J<d\). A crossing \(J\)-star extends by choosing a leaf in an unused child. Bias toward larger marked children gives
+\[
+ w_J(v)\le \frac{(d-J)v}{d(J+1)} .
+\]
+For a lower bound, switching a marked smaller child with an unmarked larger one bounds the discrepancy in their marking probabilities by \(\min(J,d-J)/(dq)\) when \(v=dq+r,\ q\ge1\). The within contribution relative to crossing is at most \(4d/(d)_J\) on its support for \(2\le J<d\). Accounting for rounding, the within errors along the descent, and the exact low digits \(1,2\) gives \(\rho\le197/100\). If a within cost is present then \(x\ge dp\), \(s>3x/5\), and every local static capacity \(a\) satisfies \(s\ge2a\). Doubling each leaf of an even \(a\)-host gives at least \(2^p\) lifts in each additional static slot. The gain \(2^{p(d-3)}\ge2^{27}\) exceeds \(4/(2-\rho)\), paying every coefficient of the loss. The constants, support boundaries and separate digit estimates are in \file{W3/A/outer-12.md}.
+
+\paragraph{Arity \(4\le d\le11\), \(s\ge24p\).}
+The same descendant ratios give \(\rho\le19/10\). Growth from each local static capacity to \(s\) gives at least \((576/257)^p\) on positive support; deletion bounds \(F_i(t)/F_i(s)\) by \((73/46)^{p+1}\) in both orientations. The sufficient estimate
+\[
+ (576/257)^{2p}\ge19(73/46)^{p+1}
+\]
+holds first at \(p=3\) and improves thereafter. This single inequality covers the entire unbounded host tail.
+
+\section{A finite certificate at every remaining depth}
+Write \(J_0=\lceil24/d\rceil\). When \(3\le p<dJ_0\) and \(p\le s<24p\), the far cutoff leaves a finite range of \(x\). For fixed \(s,x\), the crossing gain divided by the product of the \(f\)'s in the middle slots is separately affine in their ratios \(w(m_i)\). Hence its minimum on the box lies at a vertex. Symmetry leaves exactly \(d-1\) vertex types to check. The verifications handle all intermediate capacities, including a zero upper-profile count at \(s=p\). In the 140 difficult pairs at \(d=4\), an independent reviewer also checked the actual intermediate capacities directly.
+
+For larger \(p\), take the largest \(P=d^h\) such that \(J=\lfloor p/P\rfloor\ge J_0\). Thus \(P\ge d,\ J_0\le J<dJ_0\). Set \(S=\lfloor s/P\rfloor,\ X=\lfloor(x-1)/P\rfloor\). With \(R(v)=(v+1)/(v-1/(d-1))\) every such root maps into
+\[
+ J\le S\le24(J+1)-1,\qquad S\le X<R(dJ)(S+J+2).
+\]
+At each division the crossing growth in a host step is a weighted average of two lower growth rates. At consecutive target widths the ratio of crossing counts is a weighted mean of smaller adjacent-width ratios times a digit factor. The digit factors cancel when comparing two capacities. The error from the full counts on both sides, uniformly in the number of divisions, is at most \(E=1000001/1000000\). This follows from the convergent sum of the within-to-crossing estimates, using \(\varepsilon_i=16d/\max(d!,d^{i-d}-d)\). At a residue carry the upper state has all its children large. It stays within the same adjacent-width envelope.
+
+Each terminal cell satisfies one of four sufficient conditions: a dense pair exchange, a relative growth gain large enough for \eqref{eq:within}, a transfer with no within cost, or a capacity estimate that pays the full cost. For the last, all local static slots \(a_i\) can be used. With \(L=(d-1)s-t-\sum a_i\), scalar log concavity and cloning give
+\[
+ \frac{f(s)^{d-1}}{f(t)\prod f(a_i)}\ge(1+p/s)^L .
+\]
+A zero local factor makes the associated local cost zero. Positive-support cases need \((1+p/s)^L\ge4/(2-\rho)\). The code uses an integer lower bound \(D\le L\), \(z_0=J/(S+1)\le p/s\), and the expansion of \((1+z_0)^D\) through its cubic term. All checks are exact integer comparisons after clearing denominators. Full logical implications, including each orientation and the homogeneous residue, are in \file{W3/coordinator/normalized-theorem.md}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\hline
+Exact third-window domain & Rows & Endpoint pairs\\\hline
+Unscaled targets, \(4\le d\le11\) & 64,308 & 2,097,278\\
+Normalized targets, \(4\le d\le11\) & 68,149 & 1,570,051\\
+\hline
+\end{tabular}
+\end{center}
+The second domain includes 184 pairs \((d,J)\). Each row certificate applies at every permitted depth \(h\); bounding \(h\), \(k\), or \(n\) would leave the main question unanswered. The normalized checker groups each remaining row prefix by its most demanding endpoint. The contributions by the four methods on that convention are 157,309, 538,013, 63,852 and 810,877. Exact finer subdivision is recorded in \file{W3/certificate-counts.md}.
+
+\section{Closing the argument and auditing its dependencies}
+For \(d=2\) use the established finite binary theorem \cite{csw}. For \(d=3\), \file{ternary/proof.md} combines the pure residue, the small mixed widths, and all three ranges of the terminal comparison. Its low mixed range covers 1,117,462 extreme pairs for each mixed residue. In arities \(d\ge4\) the stars, the first mixed block and the three-leaf-child block establish every \(k\le3d\). Their complete arguments are in \file{C/star-proof.md}, \file{C/one-or-two-proof.md}, and \file{I2/third-block.md}. The induction on a first failure in Sections 2--6 covers all larger \(k\). Every violating partition would therefore have an improving or score-preserving move that strictly reduces its integer sum of squares, or would already satisfy the claimed upper bound. This contradiction proves Theorem~\ref{thm} subject to the detailed component proofs and the exact certificate predicates audited in the accompanying record.
+
+\paragraph{Record and credit.}
+File references above are relative to \file{runs/dary/}. The frozen mathematical submission is Git commit \file{0c0cff874213ae32c5f6d827b18b3248b24bf991}. The conjecture is due to A.~A.~V.~Dossou-Olory and S.~Wagner. Dhruv Soundarapandian selected the target, supplied the root-partition hypothesis, instructed the team to prioritize a uniform proof, and authorized the research and verification procedure. These decisions enabled the work. The attributed AI researchers developed the new arguments and programs. The full record identifies the discoveries of the individual researchers and the separate mathematical judgments of the reviewers. This is an internal technical dossier with explicitly identified component proofs and computational appendices.
+
+\urlstyle{rm}
+\begin{thebibliography}{2}
+\bibitem{dw} A.~A.~V.~Dossou-Olory and S.~Wagner, Further results on the inducibility of \(d\)-ary trees, \emph{Australasian Journal of Combinatorics} \textbf{81} (2021), 1--24. \url{https://ajc.maths.uq.edu.au/pdf/81/ajc_v81_p001.pdf}
+\bibitem{csw} CSW research project, \emph{Finite extremality of even binary trees}, reproducibility statement and Lean 4 verification, pinned in the research record. \url{https://github.com/D-Sound2000/csw-even-trees}
+\end{thebibliography}
+\end{document}
