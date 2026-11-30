@@ -1,0 +1,16 @@
+{
+  "verdict": "accept",
+  "kind": "general-proof",
+  "computational": true,
+  "argument": "reviews/F2/verdict.md",
+  "assumptions": "reviews/F2/verdict.md",
+  "adversarial": "reviews/F2/verdict.md",
+  "coverage": "reviews/F2/verdict.md",
+  "checker": "reviews/F2/check-v1.py",
+  "input": "reviews/F2/input-v1.json",
+  "reproduction": "reviews/F2/output-v1.json",
+  "scope": "All finite ternary hosts and widths in the ternary specialization of Conjecture 1.1; the original all-arity conjecture is open.",
+  "novelty": "unchecked",
+  "human_review": "none",
+  "external_validation": "none"
+}

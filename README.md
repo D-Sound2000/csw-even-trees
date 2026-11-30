@@ -1,3 +1,14 @@
+# Finite extremality for even d-ary trees
+
+This repository contains the second-window mathematical investigation of Conjecture 1.1 of Dossou-Olory and Wagner. The internally reviewed finite results cover every target width and host size at d=3 and at every d≥16,384, including hosts with fewer than d children at internal vertices. The original conjecture is open in the intervening arities. The inherited binary theorem covers d=2. These new proofs have received AI mathematical review. Lean verification, human signoff, external peer review and literature priority for these results remain open.
+
+- [120-minute checkpoint and verification status](runs/dary/checkpoint-120.md)
+- [Frozen ternary proof](runs/dary/ternary/proof.md) and [terminal comparison](runs/dary/S2/terminal-compact.md)
+- [Frozen large-arity proof](runs/dary/S2/cofinite-arities.md) and [independent mathematical audit](runs/dary/reviews/L2/verdict.md)
+- [Published source](sources/paper.pdf), [target interpretation](runs/dary/target.md), and [attribution](ATTRIBUTION.md)
+
+Run the quick standalone small-width check with `python3 runs/dary/baseblock/direct_replay.py`. To replay the compressed infinite reduction's terminal inputs, rational tail bounds and separate tower certificates, use `python3 runs/dary/recovery/replay-final.py`. The original scoped candidate submissions are preserved verbatim; their accompanying reviews record acceptance or objections.
+
 # Mathematical research pipeline
 
 A Codex session coordinates real agents. Python stores the durable investigation record and runs bounded, exact experiments. Each investigation has a single approved mathematical target. A witness, independent checker and cited argument can travel independently of Codex.
