@@ -1,0 +1,7 @@
+# Assumptions and scope
+
+Primary source interpretation was frozen before receiving the proof. Finite rooted hosts, maximum child count d and minimum two, unordered children, one count per inducing leaf subset, and the positive-denominator domain n≥k match that source. The limiting inducibility theorem cannot stand in for any finite-width premise.
+
+The unconditional prior results used here are attested in the older V/W/X/R2/T2/Z2 reviews as appropriate: the binary result, stars and starting width blocks, the ordinary branch recurrence, discrete first-difference superadditivity, even-host capacity nesting, the pure coefficient lift, the homogeneous families and the ternary localization theorem. The new argument checks where each appears. Finite or fixed-width conditional statements have explicitly identified quantifiers in argument.md. The mixed local induction assumes all-host optimality for p,p+1,j,j+1. Its least-failure application secures these assumptions strictly below the hypothetical least failing width. Finite cutoff checks after successful smaller widths apply to a remaining bounded root-partition region, and their mere finiteness cannot establish the finite inequality. The growing-arity and marked-cell bands do establish arbitrary-host results in their stated domains. TP2 is conditional and the cyclic comparison is restricted by occupancy count.
+
+The source and independent review settle mathematical criteria at the stated level only. Novelty, external referee review and human personal review were not established.
