@@ -3,7 +3,7 @@
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
   "phase": "active",
-  "active_seconds": 3320.587900217157,
+  "active_seconds": 4654.0251084086485,
   "limit_seconds": 7200,
   "worker_limit": 3,
   "workers": {
@@ -103,11 +103,14 @@
     "T2b": {
       "started": 1796057989.9959092,
       "started_at_active_seconds": 2979.479080012068,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/T2b.txt",
         "sha256": "7c65fb1564bf97a74fe1d5b255593dd900f33b9227ace27a8f1dd15aef502ce1"
-      }
+      },
+      "end_reason": "Four partial five-cell lemmas and 3003 exact probes; remaining staggered cases open. Sealed T2b report.",
+      "ended": 1796059573.626224,
+      "ended_at_active_seconds": 4563.115913756657
     },
     "E3": {
       "started": 1796058203.551789,
@@ -340,6 +343,13 @@
           "path": "reviews/T2/outputs/input-4-v1.json",
           "sha256": "2e034a11373cb218c122eb72255c7730729027d403c1c595e3580d01f3aa6ad3"
         }
+      }
+    },
+    "M2": {
+      "stage": "frozen",
+      "interpretation": {
+        "path": "reviews/M2/source.md",
+        "sha256": "96a743ee48bf499f86813bc2149ad0c06e0627ad59768dccd70bb3db30663601"
       }
     }
   },
@@ -905,6 +915,24 @@
         "path": "orders/E3.txt",
         "sha256": "0dbde585813d9c440547683acf859f81516122f35a387b138455b3e1c60e3e45"
       }
+    },
+    {
+      "sequence": 45,
+      "epoch": 1796059573.626224,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "T2b",
+      "outcome": "Four partial five-cell lemmas and 3003 exact probes; remaining staggered cases open. Sealed T2b report."
+    },
+    {
+      "sequence": 46,
+      "epoch": 1796059664.535145,
+      "actor": "M2",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/M2/source.md",
+        "sha256": "96a743ee48bf499f86813bc2149ad0c06e0627ad59768dccd70bb3db30663601"
+      }
     }
   ],
   "approvals": [
@@ -926,8 +954,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796058331.10381,
-  "steady_start": 2178710.454564208,
+  "wall_start": 1796059664.535145,
+  "steady_start": 2180043.881861375,
   "window_serial": 2,
   "report": {
     "path": "checkpoint-30.md",
