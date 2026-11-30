@@ -14,6 +14,12 @@ def run(job):
     if live:cmd+=['--run-dir',str(here.parent)]
     stem=folder/f'{p}-{a}-{b}'
     inp=json.dumps(job).encode()
+    if live and '--resume' in sys.argv and stem.with_suffix('.exit').exists():
+        assert stem.with_suffix('.in').read_bytes()==inp
+        if int(stem.with_suffix('.exit').read_bytes()) == 0 and isinstance(json.loads(stem.with_suffix('.out').read_bytes())[0],int):
+            return []
+        if a==b: raise RuntimeError(str(job))
+        return [(p,a,(a+b)//2),(p,(a+b)//2+1,b)]
     proc=subprocess.run(cmd,input=inp,capture_output=True,timeout=39)
     for ext,v in [('in',inp),('out',proc.stdout),('err',proc.stderr),('exit',str(proc.returncode).encode())]:
         path=stem.with_suffix('.'+ext)
