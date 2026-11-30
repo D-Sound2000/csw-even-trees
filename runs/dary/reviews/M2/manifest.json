@@ -1,0 +1,11 @@
+{
+  "verdict": "accept",
+  "kind": "general-proof",
+  "computational": true,
+  "argument": "reviews/M2/argument.md",
+  "assumptions": "reviews/M2/assumptions.md",
+  "adversarial": "reviews/M2/adversarial.md",
+  "checker": "reviews/M2/constants-v1.py",
+  "input": "reviews/M2/replay-input-v1.json",
+  "reproduction": "reviews/M2/replay-output-v1.json"
+}
