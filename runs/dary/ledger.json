@@ -2,9 +2,9 @@
   "format": 1,
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
-  "phase": "checkpoint",
-  "active_seconds": 7200,
-  "limit_seconds": 7200,
+  "phase": "active",
+  "active_seconds": 8061.830208758358,
+  "limit_seconds": 9000,
   "worker_limit": 3,
   "workers": {
     "A": {
@@ -138,6 +138,42 @@
       "end_reason": "Administrative role transition for source frozen before release; same one reviewer continues as Q2v",
       "ended": 1796060423.340636,
       "ended_at_active_seconds": 5412.844948064536
+    },
+    "C3": {
+      "started": 1796063574.5498161,
+      "started_at_active_seconds": 7200.152408980299,
+      "active": false,
+      "instructions": {
+        "path": "orders/C3.md",
+        "sha256": "8b9b359dcdc9c31f6d68818ffd66490f7db8157c43f7bb1f36b3d4171d761b9d"
+      },
+      "end_reason": "Uniform carry restoration for all d>=4 frozen, plus independent outer affine backup for d>=8, p>=32",
+      "ended": 1796064277.273702,
+      "ended_at_active_seconds": 7902.881573510356
+    },
+    "A3": {
+      "started": 1796063936.763809,
+      "started_at_active_seconds": 7562.368151280563,
+      "active": false,
+      "instructions": {
+        "path": "orders/A3.md",
+        "sha256": "14a69ffbf7a14ce5072523f6775a991475c81dd1d962c2c22fb4498f30f6104f"
+      },
+      "end_reason": "Frozen outer-root threshold 12 implication and handed off for source-first audit",
+      "ended": 1796064121.7097988,
+      "ended_at_active_seconds": 7747.31583600631
+    },
+    "B3": {
+      "started": 1796064046.19001,
+      "started_at_active_seconds": 7671.795046356041,
+      "active": false,
+      "instructions": {
+        "path": "orders/B3.md",
+        "sha256": "aa7efb093cedf43e100f1bfd0cf57f3309d40198c7882fccd25ddad602d585f3"
+      },
+      "end_reason": "Uniform finite base for every residual degree passed; freeze and hand off to full-target reviewers",
+      "ended": 1796064266.400553,
+      "ended_at_active_seconds": 7892.008332584519
     }
   },
   "verifiers": {
@@ -663,6 +699,105 @@
           "sha256": "3acd3e920d191b25537f85e177dcdbf2cd2027ed0e35789e531fe974ff32e124"
         }
       }
+    },
+    "A3initial": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/A3initial/source.md",
+        "sha256": "070e77f09bc085c1dab6eea4e165bb3e79c9e5916b57be3af634a5c625f8f5f5"
+      },
+      "candidate": {
+        "path": "reviews/A3initial/candidate.md",
+        "sha256": "ebed00b95cec21fec442a2a8f8a07c5932bb989dd0d5b94ab547cdf727125c35"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/A3initial/manifest.json",
+        "sha256": "15485daa25b215c6141ea7c977afe8590a64a0e60fe4f44c9f1c8a6dceb78efb"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/A3initial/verdict.md",
+          "sha256": "236df2d83f6796ff8e6777616900d9ec885c56a8b6d6f87adb6af1f89dd75cc9"
+        },
+        "assumptions": {
+          "path": "reviews/A3initial/verdict.md",
+          "sha256": "236df2d83f6796ff8e6777616900d9ec885c56a8b6d6f87adb6af1f89dd75cc9"
+        },
+        "adversarial": {
+          "path": "reviews/A3initial/verdict.md",
+          "sha256": "236df2d83f6796ff8e6777616900d9ec885c56a8b6d6f87adb6af1f89dd75cc9"
+        }
+      }
+    },
+    "B3initial": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/B3initial/source.md",
+        "sha256": "0f9e7807336996200212effcafb543975ba5affa899a895fbb4bcac8207b7ba1"
+      },
+      "candidate": {
+        "path": "reviews/B3initial/candidate.md",
+        "sha256": "2db0dbbd63ea1dc2ddfced94c6b58a1bfd0cc8e00860d8018bca261acea1f527"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/B3initial/manifest.json",
+        "sha256": "1f83ef31f8a3f1b16a76f61ef746b8a1a0334eafbb93b40a38f24c0b4bf51a75"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/B3initial/argument.md",
+          "sha256": "816d75436821a96210c7ca4a14ea5377d90bd31fba95b7475c76426d9ff65e91"
+        },
+        "assumptions": {
+          "path": "reviews/B3initial/assumptions.md",
+          "sha256": "4c6964d298b183df29bdb28168a72d8b43f78e292febd55031ddc0f56cbc54c4"
+        },
+        "adversarial": {
+          "path": "reviews/B3initial/adversarial.md",
+          "sha256": "2e916114771a61ae1b12d47ef822118b57b4ae600a9e98fd1413864992734269"
+        },
+        "checker": {
+          "path": "reviews/B3initial/checker-v2.py",
+          "sha256": "cd033cd9bd57c13e3dd3cd5beefc43987341000464415754b0ed90547a488441"
+        },
+        "reproduction": {
+          "path": "reviews/B3initial/control-v2.json",
+          "sha256": "404ba03509c5963b115ea254afdd0f754ea384fb8d4bef23754697b7db71d9d0"
+        },
+        "input": {
+          "path": "reviews/B3initial/input-v1.json",
+          "sha256": "67838024710ec9ad8177a0726649e68b113b0285ddd16230d57413781e36ee0e"
+        }
+      }
+    },
+    "V3outer": {
+      "stage": "presented",
+      "interpretation": {
+        "path": "reviews/V3outer/source.md",
+        "sha256": "837d794b731930b8ca274b162a6f3e034405f6f83435b64a34c92563657a3b8c"
+      },
+      "candidate": {
+        "path": "reviews/V3outer/candidate.md",
+        "sha256": "3db63cfa92737655f32dc4b3fde592232fab38e2bd63585447b7d553a0486cc4"
+      }
+    },
+    "U3one": {
+      "stage": "frozen",
+      "interpretation": {
+        "path": "reviews/U3one/source.md",
+        "sha256": "bc6e309c1f4761322bc852771a9b8f081a4b25e9496d345fcbecd4657d350ae3"
+      }
+    },
+    "U3two": {
+      "stage": "frozen",
+      "interpretation": {
+        "path": "reviews/U3two/source.md",
+        "sha256": "df7ebae5296d74550c3bb7635074029dd33fbe5f93285dedfc271338c73eeaeb"
+      }
     }
   },
   "candidates": {
@@ -678,7 +813,10 @@
     "5863ae250ab205fa7e8daeb20c12c1df2847896060a0aebde57c32bc1ab93670": "internally_verified",
     "15cc3141b51f4aafc20ca441bbd7391c7dc58147bde924dfc32ac0ec1823b8ec": "internally_verified",
     "0f8e26396f1d0244af7f9c6cf86be1348e9390b23caf0976b9a5301b81ee3400": "internally_verified",
-    "90f3fea32be5b98b40a7a355fdd05b9bd76b6f1d6d6edc3a00ce819ef8a87551": "internally_verified"
+    "90f3fea32be5b98b40a7a355fdd05b9bd76b6f1d6d6edc3a00ce819ef8a87551": "internally_verified",
+    "ebed00b95cec21fec442a2a8f8a07c5932bb989dd0d5b94ab547cdf727125c35": "internally_verified",
+    "2db0dbbd63ea1dc2ddfced94c6b58a1bfd0cc8e00860d8018bca261acea1f527": "internally_verified",
+    "3db63cfa92737655f32dc4b3fde592232fab38e2bd63585447b7d553a0486cc4": "candidate"
   },
   "events": [
     {
@@ -1742,6 +1880,226 @@
         "path": "checkpoint-120.md",
         "sha256": "fc0b24ace0a99fecf54be36782b9864b540106e9065d509482bd415c066258a1"
       }
+    },
+    {
+      "sequence": 79,
+      "epoch": 1796063574.397408,
+      "actor": "coordinator",
+      "kind": "continuation-approval-recorded",
+      "evidence": {
+        "path": "W3/authorization.md",
+        "sha256": "171dd4101bf92519e806fc04fa3b3cada824184da920a2e788c0a332cdfde4e8"
+      },
+      "limit_seconds": 9000
+    },
+    {
+      "sequence": 80,
+      "epoch": 1796063574.5498161,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "C3",
+      "instructions": {
+        "path": "orders/C3.md",
+        "sha256": "8b9b359dcdc9c31f6d68818ffd66490f7db8157c43f7bb1f36b3d4171d761b9d"
+      }
+    },
+    {
+      "sequence": 81,
+      "epoch": 1796063637.396784,
+      "actor": "A3initial",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/A3initial/source.md",
+        "sha256": "070e77f09bc085c1dab6eea4e165bb3e79c9e5916b57be3af634a5c625f8f5f5"
+      }
+    },
+    {
+      "sequence": 82,
+      "epoch": 1796063637.47034,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "A3initial",
+      "candidate": {
+        "path": "reviews/A3initial/candidate.md",
+        "sha256": "ebed00b95cec21fec442a2a8f8a07c5932bb989dd0d5b94ab547cdf727125c35"
+      }
+    },
+    {
+      "sequence": 83,
+      "epoch": 1796063649.262231,
+      "actor": "B3initial",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/B3initial/source.md",
+        "sha256": "0f9e7807336996200212effcafb543975ba5affa899a895fbb4bcac8207b7ba1"
+      }
+    },
+    {
+      "sequence": 84,
+      "epoch": 1796063649.333216,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "B3initial",
+      "candidate": {
+        "path": "reviews/B3initial/candidate.md",
+        "sha256": "2db0dbbd63ea1dc2ddfced94c6b58a1bfd0cc8e00860d8018bca261acea1f527"
+      }
+    },
+    {
+      "sequence": 85,
+      "epoch": 1796063936.68095,
+      "actor": "A3initial",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/A3initial/manifest.json",
+        "sha256": "15485daa25b215c6141ea7c977afe8590a64a0e60fe4f44c9f1c8a6dceb78efb"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/A3initial/verdict.md",
+          "sha256": "236df2d83f6796ff8e6777616900d9ec885c56a8b6d6f87adb6af1f89dd75cc9"
+        },
+        "assumptions": {
+          "path": "reviews/A3initial/verdict.md",
+          "sha256": "236df2d83f6796ff8e6777616900d9ec885c56a8b6d6f87adb6af1f89dd75cc9"
+        },
+        "adversarial": {
+          "path": "reviews/A3initial/verdict.md",
+          "sha256": "236df2d83f6796ff8e6777616900d9ec885c56a8b6d6f87adb6af1f89dd75cc9"
+        }
+      }
+    },
+    {
+      "sequence": 86,
+      "epoch": 1796063936.763809,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "A3",
+      "instructions": {
+        "path": "orders/A3.md",
+        "sha256": "14a69ffbf7a14ce5072523f6775a991475c81dd1d962c2c22fb4498f30f6104f"
+      }
+    },
+    {
+      "sequence": 87,
+      "epoch": 1796064046.113228,
+      "actor": "B3initial",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/B3initial/manifest.json",
+        "sha256": "1f83ef31f8a3f1b16a76f61ef746b8a1a0334eafbb93b40a38f24c0b4bf51a75"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/B3initial/argument.md",
+          "sha256": "816d75436821a96210c7ca4a14ea5377d90bd31fba95b7475c76426d9ff65e91"
+        },
+        "assumptions": {
+          "path": "reviews/B3initial/assumptions.md",
+          "sha256": "4c6964d298b183df29bdb28168a72d8b43f78e292febd55031ddc0f56cbc54c4"
+        },
+        "adversarial": {
+          "path": "reviews/B3initial/adversarial.md",
+          "sha256": "2e916114771a61ae1b12d47ef822118b57b4ae600a9e98fd1413864992734269"
+        },
+        "checker": {
+          "path": "reviews/B3initial/checker-v2.py",
+          "sha256": "cd033cd9bd57c13e3dd3cd5beefc43987341000464415754b0ed90547a488441"
+        },
+        "reproduction": {
+          "path": "reviews/B3initial/control-v2.json",
+          "sha256": "404ba03509c5963b115ea254afdd0f754ea384fb8d4bef23754697b7db71d9d0"
+        },
+        "input": {
+          "path": "reviews/B3initial/input-v1.json",
+          "sha256": "67838024710ec9ad8177a0726649e68b113b0285ddd16230d57413781e36ee0e"
+        }
+      }
+    },
+    {
+      "sequence": 88,
+      "epoch": 1796064046.19001,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "B3",
+      "instructions": {
+        "path": "orders/B3.md",
+        "sha256": "aa7efb093cedf43e100f1bfd0cf57f3309d40198c7882fccd25ddad602d585f3"
+      }
+    },
+    {
+      "sequence": 89,
+      "epoch": 1796064110.3710668,
+      "actor": "coordinator",
+      "kind": "decision",
+      "text": "C3 tilted the distinguished child-state distribution to handle every d>=4 carry. A3 produced d>=12 outer proof. B3 and coordinator now jointly reduce d=4..11 in two uniform computations, across target widths jointly, and prioritize independent review. Initial desktop proof replays succeeded."
+    },
+    {
+      "sequence": 90,
+      "epoch": 1796064121.7097988,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "A3",
+      "outcome": "Frozen outer-root threshold 12 implication and handed off for source-first audit"
+    },
+    {
+      "sequence": 91,
+      "epoch": 1796064205.7128289,
+      "actor": "V3outer",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/V3outer/source.md",
+        "sha256": "837d794b731930b8ca274b162a6f3e034405f6f83435b64a34c92563657a3b8c"
+      }
+    },
+    {
+      "sequence": 92,
+      "epoch": 1796064205.8873332,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "V3outer",
+      "candidate": {
+        "path": "reviews/V3outer/candidate.md",
+        "sha256": "3db63cfa92737655f32dc4b3fde592232fab38e2bd63585447b7d553a0486cc4"
+      }
+    },
+    {
+      "sequence": 93,
+      "epoch": 1796064266.400553,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "B3",
+      "outcome": "Uniform finite base for every residual degree passed; freeze and hand off to full-target reviewers"
+    },
+    {
+      "sequence": 94,
+      "epoch": 1796064277.273702,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "C3",
+      "outcome": "Uniform carry restoration for all d>=4 frozen, plus independent outer affine backup for d>=8, p>=32"
+    },
+    {
+      "sequence": 95,
+      "epoch": 1796064436.1541052,
+      "actor": "U3one",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/U3one/source.md",
+        "sha256": "bc6e309c1f4761322bc852771a9b8f081a4b25e9496d345fcbecd4657d350ae3"
+      }
+    },
+    {
+      "sequence": 96,
+      "epoch": 1796064436.2213702,
+      "actor": "U3two",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/U3two/source.md",
+        "sha256": "df7ebae5296d74550c3bb7635074029dd33fbe5f93285dedfc271338c73eeaeb"
+      }
     }
   ],
   "approvals": [
@@ -1752,6 +2110,10 @@
     {
       "path": "authorization-2.md",
       "sha256": "e4fd2513c0944854eab00a293f7f1e0beaee1bacbb32b5c53c9ab4a436904828"
+    },
+    {
+      "path": "W3/authorization.md",
+      "sha256": "171dd4101bf92519e806fc04fa3b3cada824184da920a2e788c0a332cdfde4e8"
     }
   ],
   "correctness": "internally_verified",
@@ -1763,9 +2125,9 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796062210.846251,
-  "steady_start": 2182350.146428583,
-  "window_serial": 2,
+  "wall_start": 1796064436.2213702,
+  "steady_start": 2184575.538182,
+  "window_serial": 3,
   "report": {
     "path": "checkpoint-120.md",
     "sha256": "fc0b24ace0a99fecf54be36782b9864b540106e9065d509482bd415c066258a1"
