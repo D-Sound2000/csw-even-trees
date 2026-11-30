@@ -1,0 +1,59 @@
+Lean 4.19.0 checked seven carry proof modules before the desktop disconnected on 30 November 2026. Together they prove the all-arity mixed carry restoration from clone, deletion, support, and scalar log-concavity hypotheses. They also prove the crossing-only curvature comparison and the coefficientwise carry determinant and host propagation estimates. Finite extremality of all d-ary hosts still requires further results.
+
+# Conditional local curvature theorem
+
+**Analytical status, 30 November 2026.** For d≥3, the mixed local determinant and its weighted bound propagate through all columns needed below a putative least failing target, under the counting hypotheses stated here. The d≥4 carry tilt, exact binomial projection, crossing curvature, determinant expansion and host propagation components were kernel-checked separately as listed below. The ternary refinement, simplified noncarry argument and their assembly into this local theorem have been checked by hand. This note does not assert finite extremality on arbitrary roots.
+
+## Columns and local hypotheses
+
+Let F_i(n) count copies of the balanced width-i tree in the balanced n-leaf host, with F₀(n)=1. Put X_i(n,z)=F_i(n)+zF_(i+1)(n) and G_i(n,z)=Σ_{b=0}^d z^b F_(di+b)(n). For any such column V write Δ₋V(q)=V(q)−V(q−1), Δ₊V(q)=V(q+1)−V(q), W_V(q−1)=Δ₊V(q)−Δ₋V(q), and K_V(q)=V(q)²−V(q−1)V(q+1). Write m=dq+r with 0≤r<d. The multiplier M_i(m) equals X_i(q)^(d−2) when r=0, and X_i(q)^(d−r−1)X_i(q+1)^(r−1) otherwise. Multiplication means ordinary polynomial multiplication and all inequalities are coefficientwise.
+
+The local assertions at width i and host m≥1 are K_(X_i)(m)≥0 and M_i(m)K_(X_i)(m)≥W_(G_i)(m−1). Width induction supplies these assertions for the lower child column, and strong host induction supplies them at smaller hosts in the current column. The argument uses the balanced root and its exact second-difference identities, support F_i(n)>0 iff i≤n for positive i, nonnegative first and second differences, F₁(n)=n and F₂(n)=choose(n,2). It uses lower-target finite extremality only where invoked for clone/deletion or ternary cloned-host amplification. All these are mathematical dependencies on the original count functions. Their Lean bridge to the leaf-subset definition and the complete least-failure induction were unfinished at the outage.
+
+For the within counts at width u and host q, the raw clone and deletion bounds are uF_u(q−1)≤(q−1)Δ₋F_u(q), uF_u(q)≤qΔ₊F_u(q), and (q+1)Δ₊F_u(q)≤uF_u(q+1). The two lower scalar columns satisfy log concavity at q. At a nonstar carry the factorial-room bound Z_u≥d! F_u(q) comes from assigning the ordered disjoint child copies of each successful parent copy. The amplification at d≥4 uses each lower sibling factor ≤X_p(q)/2. For d=3 and p≥2 the factor of six uses the additional cloned-host construction at widths p and p+1 in `runs/dary/S2/mixed-local.md`. The star carry uses the elementary star curvature ceiling and the all-subset bound. These hypotheses must hold for every host used in the inductions.
+
+## Centered determinant at a carry
+
+Take j=dp+b, 0≤b<d, Y=X_j and X=X_p. At m=dq≥1 define T(P)=[z^b]P+t[z^(b+1)]P, Z=T(X(q)^d), A=Y(q), B₋=Δ₋Y(q), B₊=Δ₊Y(q), D₋=T(X(q)^(d−1)Δ₋X(q)), D₊=T(X(q)^(d−1)Δ₊X(q)), W_A=B₊−B₋, W_C=D₊−D₋. The three crossing polynomials are Z−D₋, Z and Z+D₊. Thus K_C=D₋D₊−Z W_C. The total center is Z+dA, with adjacent increments D₋+B₋ and D₊+B₊.
+
+For a fixed ordered pair of widths u,v∈{j,j+1}, write v=dp+c with 0≤c≤d. The central weight is Z_v=choose(d,c)F_p(q)^(d−c)F_(p+1)(q)^c. When F_u(q)>0, q≥u≥dp and both child counts are positive. A specified slot is large with probability c/d. Multiplying its forward or backward normalized child increment by Z_v gives D_(v,±) exactly. The tilt inequality bounds B_(u,−)D_(v,+)+B_(u,+)D_(v,−) below by d A_u W_(C,v). At d≥4 the ratio bound is 8/3 and the threshold certificate is `width_certificate`. At d=3 it is 3. The ternary tilted mean p+3c/(3+2c) fits 3(3p+c)/8 except p=c=1, where H(q)≥H(u)≥8/5 supplies equality at u=q=3.
+
+The crossing determinant satisfies d K_C ≥ (d−1)Z T(X(q)^(d−2)K_X(q)). This is a statement at each of the three degrees in t. The proof uses independent draws in the first product and distinct draws in the second. It is valid for zero child counts by the stripped-power identities in `CarryCurvature.lean`. For d≥4, fourfold lower amplification gives K_C≥3ZW_A and the factorial room gives (d+1)A≤2Z. At d=3 the required factor is only 5/3 because 4A≤(2/3)Z. When p=1 and q≥3, both components of X₁(q) dominate (5/2)X₁(⌊(q+1)/3⌋). At q=2 the factor is two and A=0. At q=1 the within second difference W_A vanishes. For p≥2 the sixfold amplification suffices. The displayed expansion now gives K_Y(dq)≥B₋B₊+AW_A.
+
+Multiplication by A^(d−2) and the smaller-host bound pay W_(G_j)(q−1)+A^(d−1)W_A=W_(G_j)(dq−1). Indeed K_Y(q)=B₋B₊−AW_A≤B₋B₊, and the within domination gives A^(d−2)K_Y(q)≥M_j(q)K_Y(q)≥W_(G_j)(q−1).
+
+## Noncarry determinant and support
+
+At 1≤r<d write L=dY(q)+rB, B=Y(q+1)−Y(q). The three within values are L−B,L,L+B. If C₋,C,C₊ are the crossing values, each ordered pair contributes L_u(2C_v−C_(v,−)−C_(v,+))+B_u(C_(v,+)−C_(v,−)). The crossing-only determinant is nonnegative by the two-changing-slot formula: its three coefficients are the corresponding minor of the unchanged sibling coefficient sequence times the square of the two input vectors’ determinant. Multiplying by a nonnegative linear factor preserves the extended inequalities h_(i−1)h_(j+1)≤h_i h_j for i≤j, as seen by expanding the three weights f²,fg,g². This proof allows zero factors and finite support. `CarryNewton.lean` records an uncompiled transcription of the algebraic proof.
+
+When q≤u−2 both within entries vanish. Otherwise all needed crossing factors are positive for a nonstar p≥1,d≥3, since q≥dp−1≥p+1, and for stars q≥1. For R=C₊/C, crossing log concavity and L_u≥B_u reduce the mixed correction to B_u/L_u≥(R−1)/(R+1) whenever L_u>0. The zero case L_u=0 also gives B_u=0. Deletion on the distinguished high slot gives (1−E/(q+1))C₊≤C. The uniform mark argument below pays E L_u≤(2(q+1)−E)B_u for every nonstar. For stars the exact elementary swap bound below does the same. Consequently K_Y(m)≥B². The root identity W_(G_j)(m−1)=M_j(m)B² gives both local assertions.
+
+At a carry with A_u=0 the restoration term is nonnegative by monotonicity of both the within and crossing increments, even if a child count vanishes. Pure profiles c=0,d are valid by the literal one-slot coefficient formula. In particular b=d−1 uses the degree-d all-large contribution at the adjacent width. No estimate divides by an empty profile or by a vanishing child increment. At q=0 a positive carry m is impossible. In the noncarry cases q=0, the unsupported within terms vanish, and the algebraic coefficient determinant remains valid. In the width-one seed the explicit formula covers q=0. Powers of exponent zero have value one.
+
+## Width one and star seeds
+
+For Y=X₁ at m≥1, the coefficients of K_Y(m) are 1, m−1 and choose(m,2). At a noncarry these dominate (1+qz)² since m≥2q+1. At m=dq the coefficients dominate K_Y(q)+zY(q) for d≥2. Multiplying by Y(q)^(d−2) and using M₁(q)≤Y(q)^(d−2) pays the exact root second difference. For 2≤j<d, the uniform star carry and noncarry bounds given below cover both widths j,j+1, including j=d−1. The source uses symmetric-subset counting and the ceiling W_v(q−1)≤choose(d−2,v−2)ceil(q/d)^(v−2). At q=1 take w₂=1 and w_v=0 for v≥3 before replacing the ceiling by q/2.
+
+## Provenance and review
+
+The original mathematical inputs were supplied in `runs/dary/W3/C/carry.md`, `runs/dary/S2/mixed-local.md`, `runs/dary/S2/cofinite-arities.md`, `runs/dary/S2/perfect.md`, and `runs/dary/coordinator/growth.md`. The already accepted manuscript and its three project reviews predate these follow-on reductions. The FormalCarry worker authored the Lean modules listed in the inventory. The coordinator proposed the ternary tilted carry, its q=1,2 treatment, and the explicit j=1,2 seeds on 30 November 2026. FormalCarry audited their algebra and derived the uniform mark-count bound for nonstar noncarries, the star high-slot marginal estimate, and the unconditional ordered-pair star carry estimate. FormalRoots independently supplied a shorter star carry proof under the lower-target clone inequality. These additions are analytical follow-on results, with no separate source-first verification verdict or global theorem claim.
+
+# Checked Lean declarations
+
+| Source under `formal/Dary/` | Last observed status | Contents |
+| --- | --- | --- |
+| `CarryTilt.lean` | Compiled | `child_ratio`, `tilted_mass`, `width_certificate`, `tilt_threshold`, `normalized_backward`, `normalized_restoration`, `crossingIncrement_eq_mass`, `profile_restoration`. The counts use an actual binomial profile, with zero and pure profiles in scope. |
+| `CarryAlgebra.lean` | Compiled | `centered_carry_expansion`, `centered_carry_det`, `profiles_centered_carry_det`. These cover the three polynomial coefficients and all four ordered width pairs. |
+| `CarryProfile.lean` | Compiled | `oneSlot_eq_marks`, `crossing_eq_marks`, `crossingIncrement_eq_oneSlot`, `profWindow_eq_oneSlot`. The increments equal the marked-slot position count on the literal list. |
+| `CarryCurvature.lean` | Compiled | `slots_loLo_le`, `slots_hiHi_le`, `slots_loHi_le`, `polarized_slot_bound`, `profile_slot_bound`. Zero child counts are included by stripping powers only where the corresponding multiplicity is positive. |
+| `CarryProjection.lean` | Compiled | `profile_hessian`, `crossing_curvature`. For arity at least two, the two-slot determinant pays `(d−1)/d` times the projected child Hessian. |
+| `CarryLocal.lean` | Compiled | `crossing_curvature_three`, `projected_linear_product`, `carry_host_propagation`. The first theorem gives threefold room at arity at least four. |
+| `CarryAmplify.lean` | Compiled | `rationalMarks_nat`, `rationalMarks_replicate`, `amplify_marks`, `amplified_lower_invariant`. The final result obtains the fourfold amplification from the actual list of `d−2` dominated sibling factors. |
+| `Carry.lean` | Compiled as a three-import umbrella | At last observed build, imported `CarryAlgebra`, `CarryProfile`, and `CarryCurvature`. Projection, Local and Amplify were subsequently compiled directly in dependency order. |
+| `CarryTable.lean` | Initial compile failed; repair unconfirmed | The universal balanced recurrence through unsupported and star hosts was drafted. The compiler reported missing `List.sum_append`, `List.sum_replicate`, `smul_eq_mul`, and two simplified `marks (replicate ... 1)` goals. A local sum lemma and two `marks_replicate` uses address them in the saved repair prescription. |
+
+The desktop files were written through shell commands. The final byte streams of those files were not copied into the surviving cloud-side source cache. The complete here-documents and the applied replacements are in this worker’s earlier tool-call history. The checked declarations above are a build inventory. An independent `#print axioms` run had not yet been recorded. No custom axiom, proof hole or native decision procedure was used in the checked carry modules.
+
+# Transcriptions of desktop sources
+
+These nine source transcriptions were assembled from the visible authoring commands and their fixes after the desktop disconnected. The seven main modules and their umbrella passed Lean on the desktop. The transcriptions below have not been independently checked against the original files or recompiled. The `CarryTilt.lean` transcription has 14,508 UTF-8 bytes, matching the observed original file size. Size alone does not establish byte equality. `CarryTable.lean` is transcribed from the failed first pass; the repair prescription later on the Page is separate. The pre-outage files and their hashes take priority if the desktop reconnects.
