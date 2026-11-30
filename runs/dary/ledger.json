@@ -2,19 +2,22 @@
   "format": 1,
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
-  "phase": "active",
-  "active_seconds": 1023.8335712654516,
+  "phase": "checkpoint",
+  "active_seconds": 1800,
   "limit_seconds": 1800,
   "worker_limit": 3,
   "workers": {
     "A": {
       "started": 1796054170.167441,
       "started_at_active_seconds": 0.1363320415839553,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/A.txt",
         "sha256": "dd9d778bd0d06f742cde75e0756359a95a4f8e4b70189eb9c122c2fb9b22a6b2"
-      }
+      },
+      "end_reason": "checkpoint",
+      "ended": 1796056777.533866,
+      "ended_at_active_seconds": 1800
     },
     "B": {
       "started": 1796054170.3039548,
@@ -43,11 +46,26 @@
     "B2": {
       "started": 1796055005.257523,
       "started_at_active_seconds": 835.2278839293867,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/B2.txt",
         "sha256": "af85d2557d082219b41e9f45545eedd9764e9232267d09c7a714ff99eec4a253"
-      }
+      },
+      "end_reason": "Frozen hierarchical theorem and supporting exact checks",
+      "ended": 1796055269.9553568,
+      "ended_at_active_seconds": 1099.9259619102813
+    },
+    "C2": {
+      "started": 1796055305.836757,
+      "started_at_active_seconds": 1135.8073652456515,
+      "active": false,
+      "instructions": {
+        "path": "orders/C2.txt",
+        "sha256": "b5a07084e7a451a60839c251fa0411a2a876413e216d38dc9bb8081f66212309"
+      },
+      "end_reason": "checkpoint",
+      "ended": 1796056777.533866,
+      "ended_at_active_seconds": 1800
     }
   },
   "verifiers": {
@@ -112,11 +130,43 @@
           "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
         }
       }
+    },
+    "X": {
+      "stage": "complete",
+      "interpretation": {
+        "path": "reviews/X/source.md",
+        "sha256": "755e99071f12824ef33aaee6df7030029f91d4bd565a40aca037df4df7569045"
+      },
+      "candidate": {
+        "path": "reviews/X/candidate.md",
+        "sha256": "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38"
+      },
+      "verdict": "accept",
+      "kind": "general-proof",
+      "manifest": {
+        "path": "reviews/X/manifest.json",
+        "sha256": "fee08965bea3f012b12ff6964d1d9de630f68d9ace24dbccf07aae89a80da4d2"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/X/argument.md",
+          "sha256": "105ab6e776546d1dd936601c6ee3eb361715026b79ece085fe86df8b2cfa1890"
+        },
+        "assumptions": {
+          "path": "reviews/X/assumptions.md",
+          "sha256": "5b929d21e8a646a38c35ee47ab89e86d492aed0080245a7ddfd2f2acf0cc34a9"
+        },
+        "adversarial": {
+          "path": "reviews/X/adversarial.md",
+          "sha256": "16bd5d558821085b8f5a1049d0df92ff1f5dee8cc085b7ad77a43ae1448db3f0"
+        }
+      }
     }
   },
   "candidates": {
     "91203645fe7be0492eb72dc6397db87aa419b6356ff57e486405514d2c9a5ba9": "internally_verified",
-    "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619": "internally_verified"
+    "e94ffa57e8a720759e219c1c17be2dec9fa2267b37deddd63c5596821bfac619": "internally_verified",
+    "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38": "internally_verified"
   },
   "events": [
     {
@@ -306,6 +356,88 @@
           "sha256": "b778aa789d25f85d58c9e1d64ab563c654c0ef3c78f9b8150e46d6ebad0dbf98"
         }
       }
+    },
+    {
+      "sequence": 17,
+      "epoch": 1796055269.9553568,
+      "actor": "coordinator",
+      "kind": "retired",
+      "worker": "B2",
+      "outcome": "Frozen hierarchical theorem and supporting exact checks"
+    },
+    {
+      "sequence": 18,
+      "epoch": 1796055305.631531,
+      "actor": "X",
+      "kind": "formalization-frozen",
+      "interpretation": {
+        "path": "reviews/X/source.md",
+        "sha256": "755e99071f12824ef33aaee6df7030029f91d4bd565a40aca037df4df7569045"
+      }
+    },
+    {
+      "sequence": 19,
+      "epoch": 1796055305.699669,
+      "actor": "coordinator",
+      "kind": "candidate-presented",
+      "verifier": "X",
+      "candidate": {
+        "path": "reviews/X/candidate.md",
+        "sha256": "e34b4c5c2bd530559ecb98976d3b661961689fa8a1b79d74c4b2f5a739907b38"
+      }
+    },
+    {
+      "sequence": 20,
+      "epoch": 1796055305.836757,
+      "actor": "coordinator",
+      "kind": "delegated",
+      "worker": "C2",
+      "instructions": {
+        "path": "orders/C2.txt",
+        "sha256": "b5a07084e7a451a60839c251fa0411a2a876413e216d38dc9bb8081f66212309"
+      }
+    },
+    {
+      "sequence": 21,
+      "epoch": 1796055579.4695601,
+      "actor": "X",
+      "kind": "verification",
+      "verdict": "accept",
+      "manifest": {
+        "path": "reviews/X/manifest.json",
+        "sha256": "fee08965bea3f012b12ff6964d1d9de630f68d9ace24dbccf07aae89a80da4d2"
+      },
+      "evidence": {
+        "argument": {
+          "path": "reviews/X/argument.md",
+          "sha256": "105ab6e776546d1dd936601c6ee3eb361715026b79ece085fe86df8b2cfa1890"
+        },
+        "assumptions": {
+          "path": "reviews/X/assumptions.md",
+          "sha256": "5b929d21e8a646a38c35ee47ab89e86d492aed0080245a7ddfd2f2acf0cc34a9"
+        },
+        "adversarial": {
+          "path": "reviews/X/adversarial.md",
+          "sha256": "16bd5d558821085b8f5a1049d0df92ff1f5dee8cc085b7ad77a43ae1448db3f0"
+        }
+      }
+    },
+    {
+      "sequence": 22,
+      "epoch": 1796056777.533866,
+      "actor": "ledger",
+      "kind": "checkpoint-due",
+      "limit_seconds": 1800
+    },
+    {
+      "sequence": 23,
+      "epoch": 1796056810.357151,
+      "actor": "coordinator",
+      "kind": "checkpoint-report",
+      "report": {
+        "path": "checkpoint-30.md",
+        "sha256": "96475774cbd4a02becacdbc8c04cfddd4f0af73ea283502ed862bdf3c62a0ab3"
+      }
     }
   ],
   "approvals": [
@@ -323,7 +455,11 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796055193.863001,
-  "steady_start": 2176195.265744125,
-  "window_serial": 1
+  "wall_start": 1796056777.533866,
+  "steady_start": 2177156.89115,
+  "window_serial": 1,
+  "report": {
+    "path": "checkpoint-30.md",
+    "sha256": "96475774cbd4a02becacdbc8c04cfddd4f0af73ea283502ed862bdf3c62a0ab3"
+  }
 }

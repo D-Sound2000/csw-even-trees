@@ -1,0 +1,19 @@
+# Log-concavity inside a radix block
+
+Derived by worker A after the coordinator requested the witness-lifting check. These estimates concern a necessary condition for the full conjecture. They do not establish the unrestricted extremal inequality.
+
+Write s=dp+b, 0≤b<d, p≥2, and examine the centered determinant F_s(t)^2−F_s(t−1)F_s(t+1) at t=dm+r, 1≤r≤d−1. At r=1 and d−1 the neighboring endpoints still belong to the same closed block. Define two linear polynomials A(z)=F_p(m)+zF_(p+1)(m), D(z)=F_p(m+1)+zF_(p+1)(m+1). For i between 0 and d, decompose F_s(dm+i)=W_i+C_i, where W_i=dF_s(m)+iB, B=F_s(m+1)−F_s(m), and C_i=[z^b]A^(d−i)D^i.
+
+**Crossing-only inequality.** C_r²≥C_(r−1)C_(r+1) unconditionally. Set H=A^(d−r−1)D^(r−1) with coefficients h_j, extended by zero. The three consecutive counts are the quadratic values of the symmetric bilinear form [z^b]HUV at (A,A), (A,D), (D,D). Its 2×2 matrix has diagonal h_b,h_(b−2) and off-diagonal h_(b−1). The desired determinant equals (h_(b−1)²−h_b h_(b−2)) times the square of the determinant of the two input coefficient vectors. A product of linear polynomials with nonnegative coefficients has log-concave coefficients (Newton's inequalities, with zero endpoints handled by continuity). The determinant is nonnegative, including all zero-support cases. If m≤s−2 then W vanishes throughout the block, proving log-concavity of the total counts there unconditionally.
+
+**Restoring W on positive support.** Assume the finite extremality of targets s,p,p+1 at all hosts, as available when these are smaller targets in an outer induction. Assume m≥s. Write R=C_(r+1)/C_r. All crossing entries are positive and nondecreasing; crossing-only log-concavity gives C_(r−1)/C_r≤1/R. Expanding the total determinant gives B² plus the nonnegative crossing determinant plus
+2W_r C_r−(W_r−B)C_(r+1)−(W_r+B)C_(r−1).
+The last expression is bounded below by C_r (R−1/R)(B−((R−1)/(R+1))W_r).
+
+Cloning one leaf at a time, summing over positions, gives mB≥sF_s(m). Consequently B/W_r≥s/(dm+rs). For h=p,p+1 deletion averaging gives (m+1−h)F_h(m+1)≤(m+1)F_h(m). Thus D≤((m+1)/(m−p))A coefficientwise and R≤(m+1)/(m−p). It suffices that
+m(2s−d(p+1))≥(r+1)s(p+1)−2s.
+In particular m≥3s suffices: 2s−d(p+1)≥d(p−1), r+1≤d and 3(p−1)≥p+1 for p≥2. This establishes nonnegative total determinant on high noncarry rows under the stated induction hypotheses.
+
+**Divisible s.** If b=0, each C_i is the pure geometric sequence F_p(m)^(d−i)F_p(m+1)^i, and deletion averaging sharpens the bound to (R−1)/(R+1)≤p/(2m+2−p). Here s=dp, and m≥s implies B/W_r≥p/(m+rp). The desired comparison follows since m≥(r+1)p−2. At the transition m=s−1, F_s(m)=0 and F_s(m+1)=1, so B/W_r=1/r. The same deletion bound is at most 1/r because m≥(r+1)p−2 and r≤d−1 (in fact a weaker requirement suffices). For m≤s−2 the crossing-only proof already applies. This discharges all noncarry rows for divisible targets when these smaller-target hypotheses are available. Equality is allowed.
+
+Optional conditional tightening of the intermediate band. If the adjacent mixed minor for p,p+1 at m,m+1 is nonnegative, F_(p+1)/F_p is at least as large on the r previously incremented branches as on the unchanged d−r branches, wherever m≥s. Under the coefficient-weighted distribution of the b large assignments, each unchanged branch therefore has inclusion probability at most b/d (swap two positions to compare). When this position is enlarged, R is its mixture of the two child growth ratios. Deletion therefore gives R−1≤(p+b/d)/(m−p). Thus (R−1)/(R+1)≤s/(2d(m−p)+s), which is at most s/(dm+rs) when m≥2p+(r−1)s/d. In particular m≥s always suffices. At m=s−1, B/W=1/r and the coarser deletion estimate (p+1)/(2m+1−p)≤1/r suffices for p≥2,d≥3, since r≤d−1 and s≥dp. This transfers the intermediate band to the smaller adjacent-target TP2 question under the stated smaller-target extremality, but leaves the block carry and quantitative curvature allowance open.
