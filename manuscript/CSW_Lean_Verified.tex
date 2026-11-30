@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{amsart}
 \usepackage{amsmath,amssymb}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Balanced leaf-induced patterns in finite binary trees},pdfsubject={Finite extremality of even trees and a Lean 4 proof},pdfauthor={}}
+\hypersetup{pdftitle={Balanced leaf-induced patterns in finite binary trees},pdfsubject={Finite extremality of even trees and a Lean 4 proof},pdfauthor={Dhruv Soundarapandian}}
 \setlength{\textwidth}{6.43in}
 \setlength{\oddsidemargin}{0.035in}
 \setlength{\evensidemargin}{0.035in}
@@ -38,7 +38,8 @@
 {\small November 2026}\\[12pt]
 {\ifdefined\XeTeXversion\font\prooftitle="[lmroman10-bold]" at 21pt\prooftitle\else\Large\bfseries\fi
 Balanced leaf-induced patterns\\[3pt] in finite binary trees}\\[8pt]
-{\normalsize A proof of Conjecture 1 of Czabarka, Sz\'ekely and Wagner}
+{\normalsize A proof of Conjecture 1 of Czabarka, Sz\'ekely and Wagner}\\[5pt]
+{\normalsize Dhruv Soundarapandian}
 \end{center}
 \medskip
 \noindent\textbf{Abstract.} For every $1\le k\le n$, the recursively balanced tree on $n$ leaves maximizes the number of leaf subsets inducing the balanced tree on $k$ leaves. A four-subtree switch reduces finite extremality to inequalities between adjacent columns of balanced-tree counts. Deleting and cloning individual leaves control the growth of those columns. Halving the pattern size then propagates a gap from six finite base columns. A Lean~4 proof establishes the unrestricted theorem from a count of leaf subsets and checks the base certificate by kernel reduction.
@@ -261,7 +262,7 @@ The project also pins Mathlib \cite{mathlib} at revision \code{c44e0c8ee63ca1664
 \end{center}
 The \code{--core} option rebuilds just the main theorem and its core dependencies.
 
-\lead{Contributions.} Dhruv Soundarapandian co-designed the research workflow, selected the conjecture, directed the investigation toward the four-subtree inequality, and required and authorized the Lean formalization. Codex and its AI research agents derived the mathematical proofs, wrote the code for the proof and checks, and drafted the manuscript. Separately initialized AI reviewers examined the candidate argument and the original statement, and an AI reviewer independently assessed the cloning argument. Approval of a named author and final submission, and external mathematical peer review, are pending.
+\lead{Contributions.} Dhruv Soundarapandian co-designed the research workflow, selected the conjecture, directed the investigation toward the four-subtree inequality, and required and authorized the Lean formalization. Codex and its AI research agents derived the mathematical proofs, wrote the code for the proof and checks, and drafted the manuscript. Separately initialized AI reviewers examined the candidate argument and the original statement, and an AI reviewer independently assessed the cloning argument. Dhruv Soundarapandian personally reviewed the proof and agrees with its results. External professional review remains pending.
 
 \begingroup
 \small

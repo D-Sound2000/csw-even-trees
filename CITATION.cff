@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this research software and companion proof archive. Dhruv Soundarapandian is credited for project direction and workflow co-design. See CONTRIBUTIONS.md for implementation, proof and manuscript attribution."
+message: "Cite this research software and companion proof archive. Dhruv Soundarapandian is credited for project direction, workflow co-design and personal proof review. See CONTRIBUTIONS.md for implementation, proof and manuscript attribution."
 type: software
 title: "Balanced leaf-induced patterns in finite binary trees: formal proof and research pipeline"
 authors:

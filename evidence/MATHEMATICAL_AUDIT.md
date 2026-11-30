@@ -82,4 +82,4 @@ The finite natural-number recurrence, the four-entry determinant identity and th
 
 ## Status
 
-The frozen candidate, three source interpretations and reports, exact programs and outputs, transcription sign-off, and earlier versions reside in the private archive. Human mathematical sign-off and external professional validation remain open. Confidence, novelty and authorship have separate reports.
+The frozen candidate, three source interpretations and reports, exact programs and outputs, transcription sign-off, and earlier versions reside in the private archive. At the time of this audit, human mathematical sign-off and external professional validation were open. The [project record](PROJECT_RECORD.md) documents the subsequent personal review by Dhruv Soundarapandian. External professional review remains pending. Confidence, novelty and authorship have separate reports.

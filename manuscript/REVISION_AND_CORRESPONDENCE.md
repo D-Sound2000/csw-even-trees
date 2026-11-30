@@ -15,9 +15,9 @@ The accepted manuscript remains at `audits/csw-final/public/AUDITED_PROOF.tex` a
 
 The original statement was independently specified before the proof translation. The frozen statement and review criteria are under `formalization/research/source-first/`. The independent cloning assessment is `clone-growth-review.md` in that directory. The core proof uses the bundled Lean 4.19.0 library. The finite-set interface additionally imports Mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
 
-A clean checkout of the cited proof revision rebuilt all 558 required external modules and 20 project modules. The transitive-axiom audit covered all 783 project theorem records, including the four public statements. The final byline-held manuscript was compared directly against this proof by a different AI contributor. Its scope and findings are recorded in `formalization/research/publication/independent-review.md`.
+A clean checkout of the cited proof revision rebuilt all 558 required external modules and 20 project modules. The transitive-axiom audit covered all 783 project theorem records, including the four public statements. The manuscript reviewed at that revision was compared directly against this proof by a different AI contributor. Its scope and findings are recorded in `formalization/research/publication/independent-review.md`.
 
-Dhruv Soundarapandian co-designed the workflow, selected the conjecture, directed the research, and required and authorized the formalization. Codex and its AI research agents derived the proofs and code, wrote the manuscript, and performed separately initialized reviews. The title page has no named author. Human approval of authorship and submission, and professional peer review, are pending.
+Dhruv Soundarapandian co-designed the workflow, selected the conjecture, directed the research, and required and authorized the formalization. Codex and its AI research agents derived the proofs and code, wrote the manuscript, and performed separately initialized reviews. Dhruv Soundarapandian personally reviewed the proof and agrees with its results. The revised title page and PDF metadata name him as author. External professional review remains pending.
 
 ## Replaying the Lean proof
 
@@ -29,7 +29,7 @@ python3 verify.py --lean "$(elan which lean)" --out ../csw-clean-build --jobs 4
 
 ## Building the manuscript
 
-Run the following from `formalization/manuscript/` with Tectonic 0.17.0 and its populated resource cache.
+Run the following from `manuscript/` with Tectonic 0.17.0 and its populated resource cache.
 
 ```sh
 tectonic --only-cached --keep-logs CSW_Lean_Verified.tex

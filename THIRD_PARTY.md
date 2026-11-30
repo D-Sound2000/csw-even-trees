@@ -2,7 +2,7 @@
 
 The MIT license in LICENSE covers the project's original Lean source, software, workflows, pipeline role instructions and skills, and accompanying technical documentation. The project contributors offer their own licensable rights. The credit record identifies the research director and the AI systems used to produce particular contributions.
 
-The original manuscript text, equations as typeset and project-authored figures in manuscript/CSW_Lean_Verified.tex and its PDF are offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode). Credit the project by title, link the license, and indicate any changes. The repository citation identifies the research artifact. The manuscript byline awaits human approval.
+The original manuscript text, equations as typeset and project-authored figures in manuscript/CSW_Lean_Verified.tex and its PDF are offered under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode). Credit Dhruv Soundarapandian and identify the manuscript by title, link the license, and indicate any changes. The repository citation identifies the research artifact.
 
 ## Vendored inputs
 
