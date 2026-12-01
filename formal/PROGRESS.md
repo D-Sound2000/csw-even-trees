@@ -1,6 +1,6 @@
-# Verification milestone, November 30, 2026
+# Unrestricted verification, December 1, 2026
 
-The unrestricted theorem completed its first clean build and kernel audit. All 1,900 modules and 11 transitive axiom reports passed. The [first-build receipt](../verification/first-clean/receipt.json) and [final audit log](../verification/first-clean/final-audit.log) supersede the pending statuses in the historical record below. The second independent build is in progress as of the December 1 publication update.
+Both independent clean checkouts of the frozen theorem passed with exit 0. Each verified 1,900 project modules, accepted all 11 transitive axiom checks, and found the nine required dependencies. The two clean receipts and the hosted kernel run supersede the intermediate statuses in the historical record below. [First clean checkout](../verification/first-clean/) · [Second clean checkout](../verification/second-clean/) · [Hosted kernel verification](https://github.com/D-Sound2000/csw-even-trees/actions/runs/46579095689)
 
 ## Historical formalization notes
 

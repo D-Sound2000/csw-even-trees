@@ -1,0 +1,35 @@
+{
+  "source_commit": "c9d1bc8a6623fd62427d174da7f64527605b89ef",
+  "binary_commit": "8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e",
+  "lean": "4.19.0",
+  "lean_source_commit": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "platform": "Lean (version 4.19.0, arm64-apple-darwin25.4.0, Release)",
+  "first_environment_id": "ecd399e20ed0c56702cd17b65efd29f62ce6ffd37b09ebf2d6fb6b7977e5d800",
+  "module_count": 1900,
+  "dary_modules": 1882,
+  "csw_modules": 18,
+  "first_clean_receipt_kinds": {
+    "reused-original": 1180,
+    "compiled": 720
+  },
+  "total_object_bytes": 854082880,
+  "compressed_bytes": 216028388,
+  "compressed_sha256": "debc7ef95bdc80e10271521424901eec33175655bc6ba31948695a46516ce780",
+  "first_clean_build_log_sha256": "0409feb09ffc099cb4bcc9f5f33f35efbf455560cce86ef0d4f8a223ea8f5583",
+  "final_module_sha256": "2bdc552bb63ee791f4410fa2e2b4aeacaaceaa463a0b4d7703f26bddb33cc647",
+  "verified_payload_members": 1900,
+  "pieces": [
+    "project-objects.tar.zst.part-001",
+    "project-objects.tar.zst.part-002",
+    "project-objects.tar.zst.part-003",
+    "project-objects.tar.zst.part-004",
+    "project-objects.tar.zst.part-005",
+    "project-objects.tar.zst.part-006",
+    "project-objects.tar.zst.part-007",
+    "project-objects.tar.zst.part-008",
+    "project-objects.tar.zst.part-009",
+    "project-objects.tar.zst.part-010",
+    "project-objects.tar.zst.part-011"
+  ]
+}
