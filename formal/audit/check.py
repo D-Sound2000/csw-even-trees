@@ -18,7 +18,7 @@ def main():
     source = ROOT / "audit" / (args.scope + ".lean")
     expected = re.findall(r"^#print axioms ([\w.]+)$", source.read_text(), re.MULTILINE)
     command = ["lake", "env", "lean"] if args.lake else [os.environ.get("DARY_LEAN", "lean")]
-    run = subprocess.run(command + [str(source)], cwd=ROOT, capture_output=True, text=True)
+    run = subprocess.run(command + ["--trust=0", str(source)], cwd=ROOT, capture_output=True, text=True)
     output = run.stdout + run.stderr
     sys.stdout.write(output)
     if run.returncode or not expected or "uses 'sorry'" in output:
