@@ -1,0 +1,3 @@
+'Dary.Root.Compact.normalized_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Coverage.all_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Outer.cofinite_source' depends on axioms: [propext, Classical.choice, Quot.sound]
