@@ -1,3 +1,9 @@
+# Verification milestone, November 30, 2026
+
+The unrestricted theorem completed its first clean build and kernel audit. All 1,900 modules and 11 transitive axiom reports passed. The [first-build receipt](../verification/first-clean/receipt.json) and [final audit log](../verification/first-clean/final-audit.log) supersede the pending statuses in the historical record below. The second independent build is in progress as of the December 1 publication update.
+
+## Historical formalization notes
+
 # Unrestricted Lean formalization
 
 The fixed acceptance statement in `audit/Unrestricted.lean` quantifies over every arity at least two, every positive target width, every host size at least that width, and every source tree of the stated size satisfying the recursive arity predicate. Copies count subsets of distinct leaf positions whose suppressed induced tree has the same unordered rooted shape as the target. The final top-level declaration is pending.
