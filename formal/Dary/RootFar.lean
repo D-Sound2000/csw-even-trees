@@ -79,6 +79,35 @@ theorem vacant_dominated {d k s : Nat} (hd : 2 ≤ d) (hk : 0<k) (rest : List Na
   simp only [List.map_cons, h0, h1, marks_zero_front, Nat.add_zero]
   exact contained_le hd hk (s::rest)
 
+/-- A relative credit on the full crossing coefficient suffices, including
+degree zero where every target branch has the same width. -/
+theorem relative_crossing_step {d k s x q : Nat} (hd : 2≤d) (hk : 2≤k)
+    (mid : List Nat) (budget : q≤s+mid.sum) (gap : s+2≤x)
+    (rel : let row:=Carry.columnState (evenCount d hd) (k/d)
+      (q+1)*marks ((s::x::mid).map row) (k%d)≤q*marks (((s+1)::(x-1)::mid).map row) (k%d))
+    (payment : ∀ a b, evenCount d hd k a + evenCount d hd k b +
+      b*Carry.increment (evenCount d hd) k a ≤ evenCount d hd k (a+b)) :
+    partitionScore d hd k (s::x::mid) ≤ evenCount d hd k (s::x::mid).sum ∨
+    partitionScore d hd k (s::x::mid) ≤ partitionScore d hd k ((s+1)::(x-1)::mid) := by
+  let C:=evenCount d hd
+  have cost : ((s::x::mid).map (C k)).sum ≤
+      (((s+1)::(x-1)::mid).map (C k)).sum+Carry.increment C k x := by
+    have hmon := Carry.evenCount_mono_step hd s k
+    have hxinc := Carry.telescoped_increment hd k (x-1)
+    have hxmon := Carry.evenCount_increment_mono hd k (show x-1≤x by omega)
+    rw [show x-1+1=x by omega] at hxinc
+    dsimp only [C]; simp only [List.map_cons,List.sum_cons]; omega
+  have pay : ((s::x::mid).map (C k)).sum + q*Carry.increment C k x ≤ C k (s::x::mid).sum := by
+    have bound := contained_le hd (by omega : 0<k) (s::mid)
+    have hpmt := payment x (s+mid.sum)
+    have hq := Nat.mul_le_mul_right (Carry.increment C k x) budget
+    have eq : (s::x::mid).sum = x+(s+mid.sum) := by simp; omega
+    rw [eq]
+    dsimp only [C] at *
+    simp only [List.map_cons,List.sum_cons] at *
+    omega
+  exact (Far.transfer_or_domination _ _ _ _ _ _ _ rel cost pay).symm
+
 /-- A relative crossing gain absorbs the possible loss of contained copies.
 The credit parameter may be any lower bound on the total outside the large branch. -/
 theorem relative_step {d k s x q : Nat} (hd : 2≤d) (hk : 2≤k)
@@ -100,23 +129,7 @@ theorem relative_step {d k s x q : Nat} (hd : 2≤d) (hk : 2≤k)
       marks (mid.map row ++ [row a,row b]) (k%d) = marks ((a::b::mid).map row) (k%d) :=
     marks_perm (List.perm_append_comm (l₁ := mid.map row) (l₂ := [row a,row b])) _
   rw [swapRow,swapRow] at rel
-  have cost : ((s::x::mid).map (C k)).sum ≤
-      (((s+1)::(x-1)::mid).map (C k)).sum+Carry.increment C k x := by
-    have hmon := Carry.evenCount_mono_step hd s k
-    have hxinc := Carry.telescoped_increment hd k (x-1)
-    have hxmon := Carry.evenCount_increment_mono hd k (show x-1≤x by omega)
-    rw [show x-1+1=x by omega] at hxinc
-    dsimp only [C]; simp only [List.map_cons,List.sum_cons]; omega
-  have pay : ((s::x::mid).map (C k)).sum + q*Carry.increment C k x ≤ C k (s::x::mid).sum := by
-    have bound := contained_le hd (by omega : 0<k) (s::mid)
-    have hpmt := payment x (s+mid.sum)
-    have hq := Nat.mul_le_mul_right (Carry.increment C k x) budget
-    have eq : (s::x::mid).sum = x+(s+mid.sum) := by simp; omega
-    rw [eq]
-    dsimp only [C] at *
-    simp only [List.map_cons,List.sum_cons] at *
-    omega
-  exact (Far.transfer_or_domination _ _ _ _ _ _ _ rel cost pay).symm
+  exact relative_crossing_step hd hk mid budget gap rel payment
 
 /-- The far cutoff gives a root transfer or a direct upper bound.
 Its sole same-width growth input is the explicit increment payment. -/
