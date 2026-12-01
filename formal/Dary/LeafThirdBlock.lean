@@ -4,6 +4,11 @@ import Dary.LeafThirdSmall
 namespace Dary.Root.Triple
 open Dary.Profile Dary.Carry
 
+def BoundedThirdAt (d : Nat) (dl : 4≤d) : Prop :=
+  ∀ (b s x : Nat), d≤60 → 1≤b → b≤d → 2≤s → s≤29 →
+    d<x → s+2≤x → x≤2*s+3 → ∀ (mid : List Nat), mid.length+2=d →
+    (∀ v∈mid,s≤v) → RootGain d (by omega) b s x mid
+
 def BoundedThird : Prop :=
   ∀ (d b s x : Nat) (dl : 4≤d), d≤60 → 1≤b → b≤d → 2≤s → s≤29 →
     d<x → s+2≤x → x≤2*s+3 → ∀ (mid : List Nat), mid.length+2=d →
@@ -12,7 +17,7 @@ def BoundedThird : Prop :=
 /-- Every third-block root is settled by a single bounded certificate and
 the proved three-star estimates. This induction step includes every residue,
 including b=d, and every bounded-degree host root after padding. -/
-theorem numeric_third_of_bounded (bound : BoundedThird) {d k : Nat} (hd : 4≤d)
+theorem numeric_third_at {d k : Nat} (hd : 4≤d) (bound : BoundedThirdAt d hd)
     (klo : 2*d<k) (khi : k≤3*d) (prior : EarlierColumns d (by omega) k) :
     NumericAt d (show 2≤d by omega) k := by
   let b := k-2*d
@@ -60,7 +65,12 @@ theorem numeric_third_of_bounded (bound : BoundedThird) {d k : Nat} (hd : 4≤d)
   · exact large_transfer hd hb bd big gap hx mid len hmin
   by_cases star : x≤d
   · exact small_star_gain hd hb hs gap star mid
-  exact bound d b s x hd (by omega) hb bd hs (by omega) (by omega) gap hx mid len hmin
+  exact bound b s x (by omega) hb bd hs (by omega) (by omega) gap hx mid len hmin
+
+theorem numeric_third_of_bounded (bound : BoundedThird) {d k : Nat} (hd : 4≤d)
+    (klo : 2*d<k) (khi : k≤3*d) (prior : EarlierColumns d (by omega) k) :
+    NumericAt d (show 2≤d by omega) k :=
+  numeric_third_at hd (fun b s x=>bound d b s x hd) klo khi prior
 
 theorem finite_third_of_bounded (check : BoundedThird) {d k : Nat} (hd : 4≤d) (hk : 0<k)
     (hkd : k≤3*d) : ColumnExtremality d (by omega) (evenTree d k (by omega) hk) := by

@@ -45,7 +45,7 @@ theorem source_three (C : Nat → Nat → Nat) (j s x m : Nat) (mid : List Nat) 
   simp only [List.map_map,Function.comp_def]
   rfl
 
-private theorem score_of_paid {d k s y m : Nat} (hd : 2≤d) (mid : List Nat)
+theorem score_of_paid {d k s y m : Nat} (hd : 2≤d) (mid : List Nat)
     (h : let C:=evenCount d hd
         let j:=k/d
         let g:=(three (fun i=>(C j i:ℚ)) (fun i=>(C (j+1) i:ℚ)))

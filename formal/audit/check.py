@@ -12,7 +12,7 @@ ACCEPTED = {"propext", "Classical.choice", "Quot.sound"}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scope", choices=["Scope", "Unrestricted"])
+    parser.add_argument("scope", choices=["Scope", "Cofinite", "Unrestricted"])
     parser.add_argument("--lake", action="store_true")
     args = parser.parse_args()
     source = ROOT / "audit" / (args.scope + ".lean")

@@ -21,7 +21,7 @@ def git(checkout, *arguments):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scope", choices=["Scope", "Unrestricted"])
+    parser.add_argument("scope", choices=["Scope", "Cofinite", "Unrestricted"])
     parser.add_argument("--csw", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
