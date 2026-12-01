@@ -13,6 +13,8 @@ import re
 import subprocess
 import sys
 
+from proof_sources import scan_project
+
 FORMAL = Path(__file__).resolve().parents[1]
 BINARY_REV = "8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e"
 
@@ -47,6 +49,8 @@ def main():
     print("binary revision", BINARY_REV, flush=True)
     output.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(output)] + dependencies))
+    print("Scanned", scan_project(FORMAL, "Dary"), "static d-ary sources and",
+          scan_project(csw, "CSW"), "binary sources for prohibited proof tokens.", flush=True)
     done = set()
     generated = output / "generated"
 
@@ -61,6 +65,7 @@ def main():
                 [sys.executable, "-B", str(FORMAL / "certificates" / "materialize.py"), str(generated)],
                 cwd=FORMAL, env=env, check=True,
             )
+            print("Scanned", scan_project(generated, "Dary"), "generated proof sources.", flush=True)
             manifest = (generated / "sources.json").read_bytes()
             if hashlib.sha256(manifest).hexdigest() != record["source_manifest_sha256"]:
                 raise ValueError("Materialized certificate source manifest differs from the archived hash")

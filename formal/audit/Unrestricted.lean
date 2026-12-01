@@ -1,4 +1,7 @@
 import Dary
+import Dary.CertFinite
+import Dary.CertTP2Families
+import Dary.CertThirdAll
 
 open Dary
 
@@ -12,3 +15,8 @@ theorem Audit.original_conjecture (d : Nat) (hd : 2 ≤ d)
   Dary.finite_even_tree_extremality d n k hd hk hkn host admissible size
 
 #print axioms Audit.original_conjecture
+#print axioms Dary.CertFiniteOrder.normalized_choices
+#print axioms Dary.CertFiniteOrder.normalized_cells
+#print axioms Dary.CertFiniteOrder.low_cells
+#print axioms Dary.SparseTP.original_tp2_families
+#print axioms Dary.CertThird.bounded_third
