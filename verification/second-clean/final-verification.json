@@ -1,0 +1,127 @@
+{
+  "dary_revision": "c9d1bc8a6623fd62427d174da7f64527605b89ef",
+  "csw_revision": "8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e",
+  "toolchain": "Lean 4.19.0",
+  "generated_manifest_sha256": "c96e11c4aec04cbe5c5d2b8c672a3a4666dcc88fc14a0a97acf9b8ed5852eb51",
+  "generated_sources": 1695,
+  "native_hosted_ci": "workflow validated locally; hosted CI is tracked separately from these two local receipts",
+  "direct_axioms": {
+    "Dary.finite_even_tree_extremality": "propext, Classical.choice, Quot.sound",
+    "Dary.paper_conjecture_1_1": "propext, Classical.choice, Quot.sound",
+    "Dary.induced_subset_extremality": "propext, Classical.choice, Quot.sound"
+  },
+  "closure_comparison": {
+    "target": "Dary.finite_even_tree_extremality",
+    "first": {
+      "reachable": 247262,
+      "uncompressed_inventory_sha256": "f40b0b71ecbfbd28204ffbd3d320bd1ec35bcc2c57169053bf200e38c915c9d8",
+      "environment": "ecd399e20ed0c56702cd17b65efd29f62ce6ffd37b09ebf2d6fb6b7977e5d800",
+      "only": 419,
+      "external_difference_by_package": {
+        "Batteries": 42,
+        "Mathlib": 377
+      },
+      "difference_list_sha256": "4b33241aba7600aea47e0880f95faff1ede98fdd8738ed5fd189bf5178a625a4"
+    },
+    "second": {
+      "reachable": 247251,
+      "uncompressed_inventory_sha256": "9adfaea3f5c8dea0ebc5093814860d26603fc98ab18126db5f10a52dd681001a",
+      "environment": "cfbc9772a9cb8ccc6450f58f200c9ae1b36dd324d5c87c27f0bacdce3b763a2b",
+      "only": 408,
+      "external_difference_by_package": {
+        "Batteries": 39,
+        "Mathlib": 369
+      },
+      "difference_list_sha256": "21805214933a63947c2111597e090f800c0fff32f09c1e748cb3007e10ce10ae"
+    },
+    "shared": 246843,
+    "shared_by_package": {
+      "Batteries": 196,
+      "CSW": 681,
+      "Dary": 240348,
+      "Init": 3205,
+      "Mathlib": 2413
+    },
+    "project_and_core_names_equal": true
+  },
+  "first": {
+    "label": "first",
+    "receipt": "/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/dary-lean-checkpoint-zip-https-chatgpt-3/work/first/receipt.json",
+    "log": "/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/dary-lean-checkpoint-zip-https-chatgpt-3/work/first/logs/verification-1796107151062643000.log",
+    "log_sha256": "0409feb09ffc099cb4bcc9f5f33f35efbf455560cce86ef0d4f8a223ea8f5583",
+    "final_object_sha256": "2bdc552bb63ee791f4410fa2e2b4aeacaaceaa463a0b4d7703f26bddb33cc647",
+    "successful_modules": 1900,
+    "compiled": 720,
+    "reused": 1180,
+    "reach": 247262,
+    "theorem_records": 241729,
+    "dependencies": [
+      "Dary.BinaryInput.binary_extremality",
+      "Dary.CertFiniteOrder.low_cells",
+      "Dary.CertFiniteOrder.normalized_choices",
+      "Dary.CertLow.Room.all_rooms",
+      "Dary.CertThird.bounded_third",
+      "Dary.Root.Coverage.tail_verified",
+      "Dary.Root.Coverage.ternary_base_verified",
+      "Dary.Root.Coverage.ternary_low_verified",
+      "Dary.SparseTP.residual"
+    ],
+    "axioms": {
+      "Audit.original_conjecture": "propext, Classical.choice, Quot.sound",
+      "Audit.greatest_density": "propext, Classical.choice, Quot.sound",
+      "Audit.all_positive_counts": "propext, Classical.choice, Quot.sound",
+      "Dary.counts_outside_density_domain": "propext, Classical.choice, Quot.sound",
+      "Dary.CertNormalized.all_corners": "propext, Classical.choice, Quot.sound",
+      "Dary.CertLow.all_low_corners": "propext, Classical.choice, Quot.sound",
+      "Dary.CertFiniteOrder.normalized_choices": "propext, Classical.choice, Quot.sound",
+      "Dary.CertFiniteOrder.normalized_cells": "propext, Classical.choice, Quot.sound",
+      "Dary.CertFiniteOrder.low_cells": "propext, Classical.choice, Quot.sound",
+      "Dary.SparseTP.original_tp2_families": "propext, Classical.choice, Quot.sound",
+      "Dary.CertThird.bounded_third": "propext, Classical.choice, Quot.sound"
+    },
+    "dependency_cache": "/Users/dhruvsoundarapandian/Documents/Codex/2026-11-28/new-chat/work/lean-deps/build/lib",
+    "environment": "ecd399e20ed0c56702cd17b65efd29f62ce6ffd37b09ebf2d6fb6b7977e5d800",
+    "started": 1796107151.062641,
+    "finished": 1796109441.0024672
+  },
+  "second": {
+    "label": "second",
+    "receipt": "/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/dary-lean-checkpoint-zip-https-chatgpt-3/work/second/evidence/attempt-20261201T154628Z-b0cb912d.json",
+    "log": "/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/dary-lean-checkpoint-zip-https-chatgpt-3/work/second/evidence/attempt-20261201T154628Z-b0cb912d.log",
+    "log_sha256": "3f1e31b55311be20db224de6f70f2514252436aea73a555a2315011c1d9a2800",
+    "final_object_sha256": "2bdc552bb63ee791f4410fa2e2b4aeacaaceaa463a0b4d7703f26bddb33cc647",
+    "successful_modules": 1900,
+    "compiled": 776,
+    "reused": 1124,
+    "reach": 247251,
+    "theorem_records": 241729,
+    "dependencies": [
+      "Dary.BinaryInput.binary_extremality",
+      "Dary.CertFiniteOrder.low_cells",
+      "Dary.CertFiniteOrder.normalized_choices",
+      "Dary.CertLow.Room.all_rooms",
+      "Dary.CertThird.bounded_third",
+      "Dary.Root.Coverage.tail_verified",
+      "Dary.Root.Coverage.ternary_base_verified",
+      "Dary.Root.Coverage.ternary_low_verified",
+      "Dary.SparseTP.residual"
+    ],
+    "axioms": {
+      "Audit.original_conjecture": "propext, Classical.choice, Quot.sound",
+      "Audit.greatest_density": "propext, Classical.choice, Quot.sound",
+      "Audit.all_positive_counts": "propext, Classical.choice, Quot.sound",
+      "Dary.counts_outside_density_domain": "propext, Classical.choice, Quot.sound",
+      "Dary.CertNormalized.all_corners": "propext, Classical.choice, Quot.sound",
+      "Dary.CertLow.all_low_corners": "propext, Classical.choice, Quot.sound",
+      "Dary.CertFiniteOrder.normalized_choices": "propext, Classical.choice, Quot.sound",
+      "Dary.CertFiniteOrder.normalized_cells": "propext, Classical.choice, Quot.sound",
+      "Dary.CertFiniteOrder.low_cells": "propext, Classical.choice, Quot.sound",
+      "Dary.SparseTP.original_tp2_families": "propext, Classical.choice, Quot.sound",
+      "Dary.CertThird.bounded_third": "propext, Classical.choice, Quot.sound"
+    },
+    "dependency_cache": "/Users/dhruvsoundarapandian/Documents/Codex/2026-11-28/new-chat/work/lean-deps/release/lib",
+    "environment": "cfbc9772a9cb8ccc6450f58f200c9ae1b36dd324d5c87c27f0bacdce3b763a2b",
+    "started": "2026-12-01T15:46:28.154138+00:00",
+    "finished": "2026-12-01T16:30:17.218851+00:00"
+  }
+}
