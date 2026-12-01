@@ -9,8 +9,9 @@
     "formal/certificates/make_low_room.py": "99cd3e57f8690707aaa6c2dec3f5ca5ca883f36f0a01402343826c2cff4b3dee",
     "formal/certificates/make_ternary_compact.py": "2f8f20fa5a88797346b570b205f77879d8b32d91b501d67fd21f85ce08494adf",
     "formal/certificates/make_ternary_seeds.py": "5479dbfd257c28389240005e73c2020eea189d53d88eb311f062175882ed099d",
+    "formal/certificates/make_ternary_small.py": "873623bbf06d5884a8ea88dda8496892021b77eff0ae06f47ee5bf3696a30ab8",
     "formal/certificates/make_third.py": "b605938d9975b16614829d326b45ec9cc0a1b2a279804806a9c9e3b366924827",
-    "formal/certificates/materialize.py": "87b114207b67c3b4f5134b361a90e2a0593da8fe1db7d029bde24b7870f14aa0",
+    "formal/certificates/materialize.py": "d93212d3d7653b6dfe7c03dfbe4446dca150db1df1ebc8f218e990632071efda",
     "formal/certificates/prepare_sparse.py": "10b5047a360e3bb36f1b2e6f44dae23925b64935657737542e8347a59985729b",
     "formal/certificates/third_data.py": "02a9110f94dfe75b29353bc31bd5532f58be7cc08f5398ae212eb4b1cdd5a9b0",
     "runs/dary/W3/postreview/certificate/root/low-certificates.json": "ad0fe64dcbfea54cc8d414af9546f4f43af19eb380d6eb678c8b5192082d1b7a",
@@ -19,6 +20,6 @@
     "runs/dary/W3/postreview/certificate/sparse/split-modules.cjs": "e975498c9b9c864825336c63074bc9cdc60b34c4a24102f1906820fa3f008a38",
     "runs/dary/W3/postreview/certificate/sparse/tp2-sparse.cjs": "5d654891f6b1869e8a186189cf2e609cd0552622d47609e521e4c7a893a0e050"
   },
-  "module_count": 1622,
-  "source_manifest_sha256": "92ee373e941e2c5df810878e3b66be35e4cbae896566d1885f4e140fd276c0e1"
+  "module_count": 1695,
+  "source_manifest_sha256": "c96e11c4aec04cbe5c5d2b8c672a3a4666dcc88fc14a0a97acf9b8ed5852eb51"
 }

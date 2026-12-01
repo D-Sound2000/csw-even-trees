@@ -31,6 +31,7 @@ def generate(destination):
         rooms = tmp / "rooms"
         ternary_seeds = tmp / "ternary-seeds"
         ternary_compact = tmp / "ternary-compact"
+        ternary_small = tmp / "ternary-small"
         fixture = ARCHIVE / "sparse/fixtures.json"
         commands = [
             ["node", ARCHIVE / "sparse/split-modules.cjs", fixture, sparse],
@@ -43,11 +44,12 @@ def generate(destination):
             [sys.executable, SCRIPTS / "make_third.py", third],
             [sys.executable, SCRIPTS / "make_ternary_seeds.py", ternary_seeds],
             [sys.executable, SCRIPTS / "make_ternary_compact.py", sparse, ternary_compact],
+            [sys.executable, SCRIPTS / "make_ternary_small.py", sparse, ternary_small],
         ]
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
         for command in commands:
             subprocess.run(command, env=env, check=True)
-        for folder in [sparse,normal,low,edges,clipped,third,rooms,ternary_seeds,ternary_compact]:
+        for folder in [sparse,normal,low,edges,clipped,third,rooms,ternary_seeds,ternary_compact,ternary_small]:
             for old in sorted((folder/"Dary").glob("*.lean")):
                 new = output / old.name
                 if new.exists() or (SCRIPTS.parent / "Dary" / old.name).exists():
