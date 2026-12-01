@@ -1,0 +1,38 @@
+Lean (version 4.19.0, arm64-apple-darwin25.4.0, Release)
+Checking CarryTernaryRoom
+Checking CarryTernaryAssembly
+Dary/CarryTernaryAssembly.lean:44:49: warning: unused variable `hc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Checking CarryTernaryCenter
+Dary/CarryTernaryCenter.lean:6:47: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Dary/CarryTernaryCenter.lean:6:58: warning: unused variable `hg`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+<stdin>:13:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  j ≥ 0
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f - g ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - h ≤ 0
+  d - j ≥ 1
+  c ≥ 0
+  c - d - e ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - 2*b ≥ 0
+where
+ a := ↑q
+ b := ↑s
+ c := ↑(F (s + s))
+ d := ↑(F s)
+ e := ↑s * ↑(F (s + 1) - F s)
+ f := ↑s * ↑(F (s + 1))
+ g := ↑(s + i) * ↑(F s)
+ h := ↑(F s.succ)
+ j := ↑(F (s + 1))
+'Dary.Carry.ternary_nonstar_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.finiteExtremality_iff_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
