@@ -1,0 +1,28 @@
+# Structural verification checkpoint
+
+Dhruv Soundarapandian selected the unrestricted research objective, directed the arity pivots, and explicitly authorized reconstruction and reuse of the CSW pipeline. Those instructions enabled this investigation. The structural formalization worker is an OpenAI Codex agent. That worker derived the substitutions below during formalization. The existing frozen proofs and their discovery credits remain in the earlier research record. The coordinator provided the source-level root comparison, factorial and geometric count bounds, digit zoom, signed telescope and root payment APIs. The certificate worker supplied the kernel-checked sparse determinant inputs.
+
+## Checked statements
+
+| Lean module | Declaration | Dependence and scope |
+| --- | --- | --- |
+| Dary.CarryRegular | Dary.Carry.regular_below | All three local mixed determinant coefficients and their local curvature payments. Every d ≥ 3, every positive j with j+1 < K, every positive center, with source extremality at strictly earlier widths. |
+| Dary.CarryTP2 | Dary.Carry.TP.below, all_weak, ratios_ordered | Adjacent-width order with its quantitative reserve, unsupported endpoint cases and long-range ratios. The analytic induction imports the independently checked 13,246 residual determinant cells. |
+| Dary.CarryDenseTransfer | Dary.Carry.Dense.transfer | All covered dense roots with x < k. The coefficient comparison in Dary.Carry.Dense.below holds up to ceil(w(j+1)/2), where w is 5 at d=3 and max(6,d) otherwise. |
+| Dary.CarryProductBudget | Dary.Carry.Dense.product_budget | The strictly earlier column p pays the factor (1+p/s)^D in the product of any finite list of even-host counts whose total capacity plus D is at most the list length times s. |
+| Dary.CarryHomogeneous | Dary.Carry.Dense.homogeneous_numeric | For every d ≥ 3 and every p ≥ 2, smaller-width source extremality implies the full root-partition inequality at k=dp. Missing slots are permitted. |
+| Dary.CarryTailCoverage | Dary.Root.Coverage.tail_verified | The full large-minimum branch in the assembly. For 4 ≤ d ≤ 11 its threshold is 24p. For d=3 it is 12p at p ≥ 24, and 64p at 5 ≤ p ≤ 23. Here p=floor(k/d). |
+
+## Proof details for independent review
+
+1. The ternary carry's strictly smaller-width factor three follows by cloning and convexity whenever the static branch size s has 2s ≤ q and target width at least two. The small center q=2 and the width-one coordinates are handled separately in CarryTernaryRoom and CarryTernaryCenter.
+2. CarryDenseOrder proves ordered signed sibling coefficient minors for every pair of indices through adjacent replacements. The transitivity proof works at a zero intervening coefficient by the accompanying componentwise monotonicity. CarryDenseLift uses the smaller target column's two-capacity exchange together with its ordered ratio. CarryDenseBaseRows and CarryDenseBase verify the width-two case by the exact star counts on either side of n=d and explicit nonnegative rational polynomial expansions. CarryDenseTernary checks each of the ten ternary seed rows by kernel reduction. CarryDense closes the capacity induction.
+3. CarryHomogeneousGeometry deduces the required static capacity sum even at d=3 from the sharper degree-zero far threshold. CarryHomogeneousFar obtains that threshold using actual cloning and deletion at p. CarryHomogeneousPay pays each signed term using the scalar envelope in CarryProductBudget. This proves the previously used homogeneous implication even for 2 ≤ p < d.
+4. The large-minimum spread uses the exact one-step factor 1+(S+J²)/(S²−J²), with S the smaller terminal capacity. CarryTailPower bounds an arbitrary number N of multiplicative increments by (m/(m−A))^m when A ≥ Nz and m>A. Bernoulli's inequality gives the m substeps. An induction proves (1+z/m)^N(1−Nz/m) ≤ 1. CarryTailSpread derives the ratio step from the source clone and deletion inequalities. CarryTailRates, CarryTailZoom and CarryTailWidth control the direct and rounded intervals in rational arithmetic.
+5. CarryTailIncidence compares the p consecutive rising and falling factors in the integrated clone and deletion inequalities. The upper comparison uses the exponent p for the lighter of the two target branches. CarryTailPayment uses these counts in the coordinator's source_mass_transfer. The worst small-width payment occurs at d=4, p=3. With largest capacity x and either static child a, the inequality 4a ≤ x+2 yields the lower base 576/245. The deletion upper base is 73/46. The resulting amplification exceeds 40 because [(576/245)²/(73/46)]³ > 40. At d=3 and 5 ≤ p ≤ 23 the verified spread is 3/2 and the corresponding light-column amplification exceeds 8. CarryTail proves these comparisons uniformly in the remaining unbounded host sizes.
+
+## Verification record
+
+The development used the pinned Lean 4.19 kernel with one compiler process and one thread at a time. The desktop guard applied a 110-second and 1,536 MiB ceiling to each structural module. Every module in the table produced its object file. The independent clean builds, final source-level declaration and release-level audits are separate project deliverables.
+
+The transitive axiom queries for regular_below, TP.below, TP.all_weak, TP.ratios_ordered, Dense.transfer, Dense.product_budget and Dense.homogeneous_numeric each reported exactly propext, Classical.choice and Quot.sound. The same three axioms were the complete output for Coverage.tail_verified. All 65 Carry modules passed the project scan for admissions and prohibited trust mechanisms. The replayable Lean queries and their output are in certificates/Structural.lean and certificates/structural-axioms.txt.

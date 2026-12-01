@@ -1,0 +1,8 @@
+'Dary.Carry.regular_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Carry.TP.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Carry.TP.all_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Carry.TP.ratios_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Carry.Dense.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Carry.Dense.product_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Carry.Dense.homogeneous_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Coverage.tail_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
