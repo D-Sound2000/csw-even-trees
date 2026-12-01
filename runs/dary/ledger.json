@@ -2,8 +2,8 @@
   "format": 1,
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
-  "phase": "active",
-  "active_seconds": 9000.412754774094,
+  "phase": "checkpoint",
+  "active_seconds": 14400,
   "limit_seconds": 14400,
   "worker_limit": 3,
   "workers": {
@@ -178,29 +178,38 @@
     "FormalTrees": {
       "started": 1796065375.247099,
       "started_at_active_seconds": 9000.136023759842,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/FormalTrees.md",
         "sha256": "dde7889119f44a512b84a830f07eac8323f17bb6a0b1e62d4ec7eb8cfbeb252e"
-      }
+      },
+      "end_reason": "checkpoint",
+      "ended": 1796093003.518978,
+      "ended_at_active_seconds": 14400
     },
     "FormalRoots": {
       "started": 1796065375.383412,
       "started_at_active_seconds": 9000.27233672142,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/FormalRoots.md",
         "sha256": "dbe21581fdd33a33f40308f0754011343ef2b881baed65429be0cd4489a68991"
-      }
+      },
+      "end_reason": "checkpoint",
+      "ended": 1796093003.518978,
+      "ended_at_active_seconds": 14400
     },
     "FormalCarry": {
       "started": 1796065375.52383,
       "started_at_active_seconds": 9000.412754774094,
-      "active": true,
+      "active": false,
       "instructions": {
         "path": "orders/FormalCarry.md",
         "sha256": "26abe6b72eac9479a99df0e36de9078e041c072762fcac6bf22bbf99d97cdf84"
-      }
+      },
+      "end_reason": "checkpoint",
+      "ended": 1796093003.518978,
+      "ended_at_active_seconds": 14400
     }
   },
   "verifiers": {
@@ -2534,6 +2543,13 @@
         "path": "orders/FormalCarry.md",
         "sha256": "26abe6b72eac9479a99df0e36de9078e041c072762fcac6bf22bbf99d97cdf84"
       }
+    },
+    {
+      "sequence": 112,
+      "epoch": 1796093003.518978,
+      "actor": "ledger",
+      "kind": "checkpoint-due",
+      "limit_seconds": 14400
     }
   ],
   "approvals": [
@@ -2563,11 +2579,8 @@
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
   },
-  "wall_start": 1796065375.52383,
-  "steady_start": 2185514.837198416,
+  "wall_start": 1796093003.518978,
+  "steady_start": 2195184.858747708,
   "window_serial": 4,
-  "report": {
-    "path": "W3/checkpoint-30.md",
-    "sha256": "5b1d84bbbf5f4033faa1bf3a837994d1ec9d667af55e563f054c625b65ec7d0c"
-  }
+  "report": null
 }
