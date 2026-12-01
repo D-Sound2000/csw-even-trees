@@ -11,14 +11,24 @@ def columnState (C : ℕ → ℕ → ℕ) (p : ℕ) (n : ℕ) := (C p n, C (p+1)
 def score (C : ℕ → ℕ → ℕ) (k p b : ℕ) (xs : List ℕ) : ℕ :=
   (xs.map (C k)).sum + marks (xs.map (columnState C p)) b
 
+theorem sum_append_nat (xs ys : List ℕ) : (xs++ys).sum = xs.sum+ys.sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih,add_assoc]
+
+theorem sum_replicate_nat (n x : ℕ) : (List.replicate n x).sum = n*x := by
+  induction n with
+  | zero => simp
+  | succ n ih => simp [List.replicate_succ,ih,Nat.succ_mul,add_comm]
+
 theorem balancedStep_score (C : ℕ → ℕ → ℕ) (d k n : ℕ) :
     balancedStep d k n (fun i => C i (n/d)) (fun i => C i (n/d+1)) =
     score C k (k/d) (k%d) (capacities d n) := by
-  simp [balancedStep,score,capacities,columnState,List.sum_replicate,add_assoc]
+  simp [balancedStep,score,capacities,columnState,sum_append_nat,sum_replicate_nat,add_assoc]
 
 theorem capacities_sum (d n : ℕ) (hd : 0 < d) : (capacities d n).sum = n := by
   have hn := Nat.mod_lt n hd
-  simp only [capacities,List.sum_append,List.sum_replicate,smul_eq_mul]
+  simp only [capacities,sum_append_nat,sum_replicate_nat]
   have h := Nat.mod_add_div n d
   have hsplit : d - n%d + n%d = d := by omega
   calc
@@ -91,16 +101,18 @@ theorem score_small {d k n : ℕ} (hd : 2 ≤ d) (hk : 2 ≤ k) (hkn : k ≤ n) 
   by_cases hnd : n < d
   · have kd : k < d := lt_of_le_of_lt hkn hnd
     simp [score,capacities,columnState,Nat.div_eq_of_lt hnd,Nat.mod_eq_of_lt hnd,
-      Nat.div_eq_of_lt kd,Nat.mod_eq_of_lt kd,c0,c1,marks_unmarked,marks_replicate,List.sum_replicate]
+      Nat.div_eq_of_lt kd,Nat.mod_eq_of_lt kd,c0,c1,marks_unmarked,marks_replicate,sum_replicate_nat]
+    simpa using marks_replicate n k 1 1
   · have ns : n=d := by omega
     subst n
     have dp : 0 < d := by omega
     by_cases kd : k = d
     · subst k
-      simp [score,capacities,columnState,Nat.div_self dp,c1,marks_replicate,List.sum_replicate]
+      simp [score,capacities,columnState,Nat.div_self dp,c1,marks_replicate,sum_replicate_nat]
     · have klt : k < d := by omega
       simp [score,capacities,columnState,Nat.div_self dp,c1,Nat.div_eq_of_lt klt,
-        Nat.mod_eq_of_lt klt,marks_replicate,List.sum_replicate]
+        Nat.mod_eq_of_lt klt,marks_replicate,sum_replicate_nat]
+      simpa using marks_replicate d k 1 1
 
 /-- The literal slot recurrence holds even for n ≤ d and k > n. -/
 theorem evenCount_score {d k : ℕ} (hd : 2 ≤ d) (hk : 2 ≤ k) (n : ℕ) :
