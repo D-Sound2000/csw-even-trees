@@ -34,8 +34,8 @@ def OtherLow : Prop := ∀ {d k s x : Nat} (hd : 4≤d), d≤11 → 3≤k/d →
 def TernaryBase : Prop := ∀ k (hk : 0<k), k≤15 →
   ColumnExtremality 3 (by decide) (evenTree 3 k (by decide) hk)
 
-theorem middle_numeric (tail : Tail) (terLow : TernaryLow) (otherLow : OtherLow)
-    {d k : Nat} (hd : 3≤d) (hi : d≤11) (hk : 3*d<k) (ter : d=3 → 15<k)
+theorem middle_at (tail : Tail) (otherLow : OtherLow)
+    {d k : Nat} (hd : 3≤d) (hi : d≤11) (terLow : d=3 → TernaryLow) (hk : 3*d<k) (ter : d=3 → 15<k)
     (prior : EarlierColumns d (by omega) k) : NumericAt d (by omega) k := by
   let p:=k/d
   have hp : 3≤p := (Nat.le_div_iff_mul_le (by omega : 0<d)).mpr (by omega)
@@ -64,7 +64,7 @@ theorem middle_numeric (tail : Tail) (terLow : TernaryLow) (otherLow : OtherLow)
         rwa [L] at low
       have ss : s<64*p := by simpa only [tailStart,if_pos eq,if_neg (Nat.not_le_of_gt lo24),Nat.not_le] using big
       cases eq
-      exact terLow (tp rfl) lo24 zero hlt prior mid live ss
+      exact terLow rfl (tp rfl) lo24 zero hlt prior mid live ss
     · have ss : s<24*p := by simpa only [tailStart,if_neg eq,Nat.not_le] using big
       exact otherLow (by omega) hi hp low hlt prior mid live ss
   · have terSize (e : d=3) : s≤13*p := by
@@ -78,6 +78,25 @@ theorem middle_numeric (tail : Tail) (terLow : TernaryLow) (otherLow : OtherLow)
       (Nat.le_of_not_gt low) mid len (by rw [pred]; exact bounds) (by omega) (by omega)
       (by rw [pred]; exact Nat.lt_of_not_ge far) terSize otherSize
     simpa only [pred] using done'
+
+/-- Every arity above three, parameterized only by its own finite third-block
+input, the large-minimum comparison and the finite small-arity root theorem. -/
+theorem nonternary_at (tail : Tail) (other : OtherLow) {d k : Nat} (hd : 4≤d)
+    (third : Triple.BoundedThirdAt d hd) (hk : 0<k) :
+    ColumnExtremality d (by omega) (evenTree d k (by omega) hk) := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    by_cases cherry : k≤2*d
+    · exact Cherry.finite_cherry_extremality (by omega) hk cherry
+    have prior : EarlierColumns d (by omega) k := fun i hi lt=>ih i lt hi
+    apply column_of_evenJoins (by omega) hk prior
+    apply evenJoins_of_numericAt (by omega) (by omega)
+    by_cases base : k≤3*d
+    · exact Triple.numeric_third_at hd third (by omega) base prior
+    by_cases outer : 12≤d
+    · exact Outer.numeric_outer outer (by omega) prior
+    exact middle_at tail other (by omega) (by omega) (fun e=>False.elim (by omega))
+      (by omega) (fun e=>False.elim (by omega)) prior
 
 /-- All size and arity case boundaries are discharged in this theorem. The
 arguments are the precisely quantified residual inputs. -/
@@ -105,7 +124,7 @@ theorem all_source (base : Triple.BoundedThird) (terBase : TernaryBase) (tail : 
       have prior : EarlierColumns d hd k := fun j hj lt=>ih j lt hj
       apply column_of_evenJoins hd hk prior
       apply evenJoins_of_numericAt hd (by omega)
-      exact middle_numeric tail low3 lowOther hd3 (by omega) (by omega) (fun e=>by
+      exact middle_at tail lowOther hd3 (by omega) (fun _=>low3) (by omega) (fun e=>by
         exact Nat.lt_of_not_ge (fun bad=>small3 ⟨e,bad⟩)) prior
   simpa only [sourceColumn_positive d hd _ _ (positive_leaves valid)] using hall k hk host valid
 
