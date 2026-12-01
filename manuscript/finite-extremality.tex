@@ -215,7 +215,7 @@ To specify the unchanged capacities at center \(m=dq+r\), let
 if \(r=0\), and otherwise \(r-1\) entries \(q+1\) and
 \(d-r-1\) entries \(q\). Put \(M_Y(m)=\prod_{a\in A(m)}Y(a)\).
 Under the induction hypothesis that all widths less than \(k\)
-are extremal, for \(j+1<k\) the local comparison used below is
+are extremal, for \(1\le j\) and \(j+1<k\) the local comparison is
 \begin{equation}\label{eq:local}
  \K_Y(m)\ge0,\qquad M_Y(m)\K_Y(m)\ge W_G(m-1)
  \quad(m\ge1).
@@ -246,9 +246,9 @@ The exchange weakly increases the score if for every
        \le (2-\rho)f(s)^{d-1}.
 \end{equation}
 
-A useful product bound follows directly from scalar
-log-concavity and \eqref{eq:clone}. If a list \(B\) has \(r\)
-entries of total at most \(rs-D\) with \(D\ge0\), then
+Assume \(1\le p\le s\) and \(p+1<k\). For a nonnegative
+integer \(D\), let \(B\) be a list of \(r\) capacities of total
+at most \(rs-D\). Scalar log-concavity and \eqref{eq:clone} give
 \begin{equation}\label{eq:product}
  \left(1+\frac ps\right)^D\prod_{a\in B}f(a)\le f(s)^r .
 \end{equation}
@@ -340,10 +340,12 @@ have all three coefficients nonnegative.
 For each \(1\le b\le d\), these coefficients multiplied by
 \(\bigl(F_2(s)+zF_3(s)\bigr)^{d-2}\) give a degree-\(b\)
 coefficient at least \(U_{2d+b}(x-1)-U_{2d+b}(s)\).
-This is the test \eqref{eq:seed-third-test}, with
-the full-heavy residue \(b=d\) included. Its proof for
-all unchanged capacities uses monotonicity, and the
-third-block argument reduces to this domain. The terminal
+This is the pointwise statement of \eqref{eq:seed-third-test},
+including the full-heavy residue \(b=d\). The interval payment
+test at the largest endpoint \(h\) checks only
+\(1\le b\le\min(d,h-2d)\). For the other residues the contained
+counts vanish. Monotonicity extends the checked interval payment
+to all endpoints and all unchanged capacities. The terminal
 point for \(d=60\) is \(s=29,\ x=61\).
 
 \item \textbf{Unscaled roots.} For \(4\le d\le11\),
@@ -529,13 +531,14 @@ For three occupied grandchildren, let $h$ be the selected width in the
 lone occupied grandchild on one side of the root, and $g$ the selected
 width on the other. For each $(h,g)\in\mathcal O_k$ put
 $K(i,l)=\sum_{(x,y)\in\mathcal O_g}F_x(i)F_y(l)$. It is symmetric.
-The total change from the occupied triples $ABC$ and $ACD$ at these widths is
+The counts from the occupied triples $ABC$ and $ACD$ satisfy
 \begin{align*}
- &F_h(A)K(B,C)-F_h(C)K(A,B)+F_h(C)K(A,D)-F_h(A)K(C,D)\\
- &\qquad=\sum_{(x,y)\in\mathcal O_g}\mathcal D_{x,h}(A,C)
-                        \bigl(F_y(D)-F_y(B)\bigr).
+ &F_h(C)K(A,B)+F_h(A)K(C,D)\\
+ &\qquad\le F_h(A)K(B,C)+F_h(C)K(A,D).
 \end{align*}
-The other two triples give
+Indeed, expanding the right side minus the left gives
+$\sum_{(x,y)\in\mathcal O_g}\mathcal D_{x,h}(A,C)(F_y(D)-F_y(B))$.
+The corresponding difference for the other two triples is
 $\sum_{(x,y)\in\mathcal O_g}\mathcal D_{x,h}(B,D)(F_y(C)-F_y(A))$.
 Here $x\le h$ because the two root widths differ by at most one, $h\ge2$,
 and $x\le\lceil g/2\rceil\le h$. Both sums are nonnegative by the
@@ -545,11 +548,13 @@ With four occupied grandchildren, all assigned widths agree for $k=4r$.
 For $k=4r+1$ or $k=4r+3$ exactly one width differs from the other three,
 and both pairings permit all four positions for it. For $k=4r+2$ each
 pair needs one $r$ and one $r+1$. With
-$M(i,l)=F_r(i)F_{r+1}(l)+F_{r+1}(i)F_r(l)$, expansion gives
+$M(i,l)=F_r(i)F_{r+1}(l)+F_{r+1}(i)F_r(l)$, the comparison is
 \[
- M(A,D)M(B,C)-M(A,B)M(C,D)
-   =\mathcal D_{r,r+1}(A,C)\mathcal D_{r,r+1}(B,D)\ge0 .
+ M(A,B)M(C,D)\le M(A,D)M(B,C).
 \]
+In the expansion of the difference, the remaining terms form the
+product $\mathcal D_{r,r+1}(A,C)\mathcal D_{r,r+1}(B,D)$,
+which is nonnegative.
 This accounts for every subset in the switch.
 
 If $a=1$ and $b-a\ge2$, both target root children still have at least
@@ -607,10 +612,10 @@ $G_s(n)=F_s(n+1)/F_s(n)$ for $n\ge s$, this and
 
 \subsection{Transfer to half the target width}
 
-For $1\le j<H$ and $n\ge j+1$ define the signed gap
+For $1\le j<H$ and $n\ge j+1$ define the nonnegative gap
 \[
- Q(n,j)=n\left(1-\frac{G_j(n)}{G_{j+1}(n)}\right)
-       =\frac{n\mathcal D_{j,j+1}(n,n+1)}{F_j(n)F_{j+1}(n+1)}.
+ Q(n,j)=\max\left\{0,\ n\left(1-\frac{G_j(n)}{G_{j+1}(n)}\right)\right\}
+       =\frac{n\max\{0,\mathcal D_{j,j+1}(n,n+1)\}}{F_j(n)F_{j+1}(n+1)}.
 \]
 Applying the upper bound in \eqref{eq:binary-growth} at $j$ and the
 lower bound at $j+1$ gives
@@ -637,20 +642,24 @@ because $m\ge p+1$. For $R=G_p(m)$ and $S=G_{p+1}(m)$,
  e=1 &R &2RS/(R+S)&S .
  \end{array}
 \]
-If $R\le S$, the two consecutive gaps $1-u/v$ in either row are
+If $R\le S$, then $Q(m,p)=m(1-R/S)$. The two consecutive
+gaps $1-u/v$ in either row are
 $(S-R)/(2S)$ and $(S-R)/(S+R)$, in an order determined by $e$.
 Each is at least $(1-R/S)/2$. It follows that
 \begin{equation}\label{eq:binary-cross}
  n(1-g_j/g_{j+1})\ge\frac{n}{2m}Q(m,p)\ge Q(m,p).
 \end{equation}
 
-To return to the whole counts, observe that $W_l(n+1)-W_l(n)=\Delta F_l(m)$
-for either parity. Therefore
+To return to the whole counts, use $F_l=C_l+W_l$ and
+$W_l(n+1)-W_l(n)=\Delta F_l(m)$ for either parity. Since
+$g_l\ge1$ and $\Delta F_l(m)\ge0$, these identities give the two
+one-sided bounds
 \[
-  G_l(n)-g_l=\frac{\Delta F_l(m)-(g_l-1)W_l(n)}{F_l(n)}.
+ G_j(n)-g_j\le\frac{\Delta F_j(m)}{F_j(n)},\qquad
+ g_{j+1}-G_{j+1}(n)\le\frac{(g_{j+1}-1)W_{j+1}(n)}{F_{j+1}(n)}.
 \]
-By \eqref{eq:binary-lift}, $W_l(n)/F_l(n)\le3\cdot2^{-l}$. For
-$e=0$ the factor $3$ can be replaced by $2$ using the full lift twice.
+By \eqref{eq:binary-lift},
+$W_{j+1}(n)/F_{j+1}(n)\le3\cdot2^{-(j+1)}$.
 By \eqref{eq:binary-delete} and \eqref{eq:binary-lift},
 \[
  \frac{n\Delta F_j(m)}{F_j(n)}
@@ -664,15 +673,14 @@ Since $m+1\ge j$ and $n\le2(m+1)$, this gives
  \qquad
  \frac{n(g_{j+1}-1)W_{j+1}(n)}{F_{j+1}(n)}\le6j2^{-j}.
 \]
-Abbreviate $G_l(n)$ by $G_l$ in the following identity.
+Abbreviate $G_l(n)$ by $G_l$. To compare quotients, multiply the
+bound on $g_{j+1}-G_{j+1}$ by $g_j/g_{j+1}\in[0,1]$ and add
+the bound on $G_j-g_j$. Dividing by $G_{j+1}\ge1$ gives
 \[
  \frac{G_j}{G_{j+1}}-\frac{g_j}{g_{j+1}}
- =\frac{(G_j-g_j)+(g_j/g_{j+1})(g_{j+1}-G_{j+1})}{G_{j+1}}.
+ \le \frac{14j}{n2^j}.
 \]
-Here $g_j/g_{j+1}\le1$ under the predecessor comparison, and
-$G_{j+1},g_j,g_{j+1}\ge1$. Bound each signed summand above by its
-positive part before dropping the coefficients. The two preceding
-bounds and \eqref{eq:binary-cross} give
+Taking the nonnegative gap and using \eqref{eq:binary-cross} gives
 \begin{equation}\label{eq:binary-transfer}
  Q(n,j)\ge Q(\lfloor n/2\rfloor,\lfloor j/2\rfloor)-14j2^{-j}.
 \end{equation}
@@ -692,10 +700,10 @@ minus the loss along its own chain. The positive predecessor gives
 $R\le S$ before \eqref{eq:binary-cross} and
 \eqref{eq:binary-transfer} are used for the current column.
 
-We now use a second induction on $j$, for
+We now use a second induction on $1\le j<H$, for
 $\mathcal D_{j,j+1}(n,n+1)>0$ on $n\ge j$. At $n=j$ the minor is
-one by the support values. We have already covered the base columns
-and the transfer range. If $j+1\le n<2j-2$, every child of both
+one by the support values. The positive gap proves this assertion in
+the base columns and the transfer range. If $j+1\le n<2j-2$, every child of both
 $E_n$ and $E_{n+1}$ has fewer than $j$ leaves. All four entries of
 the minor are crossing counts. Put
 $L(t,j)=\mathcal D_{j,j+1}(t-1,t)$ and $p=\lfloor j/2\rfloor$.
@@ -887,8 +895,8 @@ The crossing term is \([z^b]\prod_i L(v_i)\). This includes \(b=d\),
 where the root consists solely of three-leaf stars. A minimum
 \(s<2\) makes the crossing term vanish. For \(s\ge2\) and
 \(x\ge2(s+2)\), the clone and delete bounds for widths \(h,i\in\{2,3\}\)
-in the slots \(s,x\) show that each positive assignment gains
-a relative factor of at least
+in the slots \(s,x\) show that each positive assignment has a
+fractional increase of at least
 \[
  \frac{h-i(s+h)/x}{s}\ge \frac{2-3(s+2)/x}{s}\ge\frac1{2s}.
 \]
@@ -958,38 +966,34 @@ and the degree is \(4+b\ge5\) and \((1/2)^5<1/9\).
 This proves \eqref{eq:seed-third-env} by induction.
 
 \paragraph{Analytic comparison for \(d\ge4\).}
-Let \(\delta=x-s-1\), and consider the gain polynomial
-\(D=L(s+1)L(x-1)-L(s)L(x)\). Dividing by \(\delta\) gives constant
-term \(s(x-1)/2\), linear term \(G/\delta\), and quadratic
-term \(J/\delta\). With bars denoting averages over
-\(t=s,\ldots,x-2\) and \(\mu=(x+s-2)/2\), expanding and
-telescoping gives
+For \(s\ge30\) define
+\(P(t)=L(s+1)L(t)-L(s)L(t+1)\).
+Then \(P(s)=0\), and \(P(x-1)\) is the two-slot crossing gain.
+For \(t\ge s\), successive terms differ by
 \[
- \frac G\delta=\mu u(s)-A(s)\overline{w(t)}
-              +s\overline{u(t)}-B(s),\qquad
- \frac J\delta=u(s)\overline{u(t)}-B(s)\overline{w(t)}.
+ P(t+1)-P(t)=\Delta L(s)\Delta L(t)-L(s)\Delta^2 L(t).
 \]
-Use \(\beta/\alpha\le5/2\) and
-\(\overline{t(t-1)}\ge\mu(\mu-1)\). Substitution gives
+The constant coefficient is \(st-A(s)\ge s^2/2\). By
+\(\beta/\alpha\le5/2\) and \eqref{eq:seed-B-est}, the quadratic and
+linear coefficients are bounded below, respectively, by
 \[
  \begin{aligned}
- \frac J\delta&\ge\alpha^2s(s-1)
-       \left[\mu(\mu-1)-\tfrac56(s+1)(\mu+2)\right],\\
- \frac G\delta&\ge\alpha s
-       \left[\mu(\mu-1)-\tfrac14(s-1)\mu
+ &\alpha^2s(s-1)
+       \left[t(t-1)-\tfrac56(s+1)(t+2)\right],\\
+ &\alpha s
+       \left[t(t-1)-\tfrac14(s-1)t
        -\tfrac52(s-1)-(s^2-1)/3\right].
  \end{aligned}
 \]
-The brackets increase for \(\mu\ge s\ge2\). At \(\mu=s\),
-they equal \((s^2-21s-10)/6\) and
-\(5s^2/12-13s/4+17/6\), respectively. For \(s\ge30\),
-dividing by \(s^2\) in the brackets gives
+The brackets increase for \(t\ge s\ge30\). At \(t=s\), they equal
+\((s^2-21s-10)/6\) and \(5s^2/12-13s/4+17/6\), respectively.
+The inequalities
+\((29/30)(1-21/30-10/30^2)/6\ge1/24\) and
+\(5/12-13/(4\cdot30)\ge1/4\) therefore give
 \[
- D/\delta\ge s^2/2+\alpha s^3z/4+\alpha^2s^4z^2/24 .
+ P(t+1)-P(t)\ge V,\qquad
+ V=s^2/2+\alpha s^3z/4+\alpha^2s^4z^2/24 .
 \]
-In the quadratic bound one uses
-\((29/30)(1-21/30-10/30^2)/6>1/24\).
-In the linear bound, \(5/12-13/(4\cdot30)>1/4\).
 
 For \(s\le t\le x-2\), we have
 \(H\le2s/d+2\le3s/5\). Equation \eqref{eq:seed-B-est}
@@ -998,15 +1002,18 @@ gives \(L(s)\ge(9/20)s^2+(3/10)\alpha s^3z\), and hence
  H^2/2+\alpha H^3z/3\le(2/5)L(s).
 \]
 There are at least two unchanged slots. Moreover
-\((4/25)H^2(1+\alpha H z)^2\le D/\delta\), since the
+\((4/25)H^2(1+\alpha H z)^2\le V\), since the
 three coefficient constants at \(H/s=3/5\) are
 \(36/625,216/3125,324/15625\), bounded by
 \(1/2,1/4,1/24\), respectively. The static-slot factors of the
 actual root are at least \(L(s)\) each. Thus \eqref{eq:seed-third-env}
-is bounded by \([z^b](D/\delta)\prod_{i\in m}L(i)\) for every
-\(t\) in the loss sum. Summing proves the exchange.
+is bounded by \([z^b]V\prod_{i\in m}L(i)\), which is at most
+\([z^b](P(t+1)-P(t))\prod_{i\in m}L(i)\) for every \(t\)
+in the loss sum. Summing proves the exchange.
 
 \paragraph{The bounded third-block comparisons.}
+Let \(\delta=x-s-1\) and let \(D=L(s+1)L(x-1)-L(s)L(x)\)
+be the two-slot crossing gain.
 When \(2\le s\le29\), the comparable region has \(x\le61\).
 If \(x\le d\), all moving arguments have
 \(B(v)=\binom v3\) and the contained loss is zero.
@@ -1043,9 +1050,7 @@ For the displayed finite domain it suffices to tabulate through
 \(v=61\) and widths \(1\le j\le3d\). Looping through \(d,s,x\)
 in the indicated inclusive ranges, subtract the two pair products,
 test each of the three coefficients, and compare the two sides
-for \(1\le b\le\min(d,x-2d)\). There are 13,398 pairs and 43,584
-comparisons with possible loss. The least gain among the latter
-is 1,556.
+for \(1\le b\le\min(d,x-2d)\).
 
 The kernel certificate groups a row into intervals \([l,h]\).
 It takes the minimum \(D_i\) of each gain coefficient for
@@ -1394,7 +1399,7 @@ For \(Y(m)=m+z\binom m2\), direct evaluation gives
 \[
  \K_Y(m)=1+(m-1)z+\binom m2 z^2.
 \]
-At a noncarry \(m\ge2q+1\), so \(\K_Y(m)\ge(1+qz)^2\), the square in \eqref{eq:appendix-local-noncarry-diff}. At a carry, \(\K_Y(dq)\ge\K_Y(q)+zY(q)\) by the same formula. Here \(W_Y(q-1)=z\) and \(Y(q)^{d-2}\ge M_Y(q)\). Multiplying by \(Y(q)^{d-2}\) and applying the inequality already proved at \(q<dq\) yields \eqref{eq:appendix-local-carry-diff}. This proves the base by host induction, including \(m=1\) in the noncarry formula.
+At a noncarry \(m\ge2q+1\), so \(\K_Y(m)\ge(1+qz)^2\), the square in \eqref{eq:appendix-local-noncarry-diff}. At a carry, \(\K_Y(dq)\ge\K_Y(q)+zY(q)\) by the same formula. Here \(W_Y(q-1)=z\) and \(Y(q)^{d-2}\ge M_Y(q)\). Multiplying by \(Y(q)^{d-2}\) and applying the inequality already proved at \(q<dq\) pays the right side of \eqref{eq:appendix-local-carry-diff}. This proves the base by host induction, including \(m=1\) in the noncarry formula.
 
 \paragraph{Noncarry.}\label{par:appendix-local-noncarry}
 Let \(j=dp+b\ge2\), \(0\le b<d\). This includes the star case \(p=0\). Use \(t\) for the indeterminate in \(Y\), and \(T(H)=[z^b]H+t[z^{b+1}]H\). Put \(P=X_p(q)\), \(P'=X_p(q+1)\), and \(H=P^{d-r-1}(P')^{r-1}\), with coefficients \(h_a\) extended by zero. The crossing polynomials \(C_-,C,C_+\) are obtained by evaluating the symmetric bilinear form \(T(HUV)\) at \((P,P),(P,P'),(P',P')\). In the basis \(1,z\) its diagonal entries are \(h_b+t h_{b+1}\), \(h_{b-2}+t h_{b-1}\), and its off-diagonal entry is \(h_{b-1}+t h_b\). The crossing determinant \(C^2-C_-C_+\) equals the negative determinant of this matrix times the square of the determinant of the two input vectors. The pure terms of the negative determinant are nonnegative by log-concavity of \(h_a\), the coefficients of a product of nonnegative linear factors. Its mixed coefficient is \(h_bh_{b-1}-h_{b+1}h_{b-2}\ge0\) by log-concavity and interval support. If \(H=0\), every crossing term vanishes.
@@ -1461,7 +1466,7 @@ The ordering of the disjoint induced branches of any successful width-\(dp+c\) s
  \K_C\ge \bigl(Z+(d+1)A\bigr)W_A.
 \end{equation}
 
-For \(d=3\), the single capacity \(a\) occurring in \(M_{X_p}(q)\) is \(\lfloor(q+1)/3\rfloor\). If \(q\ne2\), then \(5a\le2q\). This gives \(F_1(q)\ge(5/2)F_1(a)\). For \(i\ge2\), since \(q\ge2a\), convexity and the clone bound give \(F_i(q)\ge F_i(a)+aU_i(a)\ge3F_i(a)\). This also holds when \(a=0\) by support. Thus the amplification is at least \(5/2\) for \(q\ne2\) and at least two for \(q=2\) by the general static bound. In the first case \((2/3)(5/2)=1+4/6\), so \(Z\ge6A\) gives \eqref{eq:appendix-local-payment}. In the second case \(A=0\) since \(j\ge3\), and \((2/3)2\ge1\) suffices even when \(W_A\) is positive. At \(q=1\), \(W_A=0\) by support.
+For \(d=3\), the single capacity \(a\) occurring in \(M_{X_p}(q)\) is \(\lfloor(q+1)/3\rfloor\). If \(q\ne2\), then \(5a\le2q\). This gives \(F_1(q)\ge(5/2)F_1(a)\). For \(i\in\{p,p+1\}\) with \(i\ge2\), convexity and the clone bound at \(q\ge2a\) give \(F_i(q)\ge F_i(a)+aU_i(a)\ge3F_i(a)\). This also holds when \(a=0\) by support. Thus the amplification is at least \(5/2\) for \(q\ne2\) and at least two for \(q=2\) by the general static bound. In the first case \((2/3)(5/2)=1+4/6\), so \(Z\ge6A\) gives \eqref{eq:appendix-local-payment}. In the second case \(A=0\) since \(j\ge3\), and \((2/3)2\ge1\) suffices even when \(W_A\) is positive. At \(q=1\), \(W_A=0\) by support.
 
 \paragraph{Mixed carry restoration.}\label{par:appendix-local-restoration}
 For an ordered pair \(u,v\in\{j,j+1\}\), it remains to show
@@ -1486,7 +1491,7 @@ Both factors \((q+1)/(dq+u)\) and \((2q+u-1)/(q+u-1)\) are nondecreasing in \(q\
 \]
 For \(d\ge4\), this is at most \(8/3\), so the tilted mean is at most \(p+8c/(3d+5c)\). The numerator in the difference between \(3(dp+c)/(2(d+1))\) and this bound is increasing with \(p\). At \(p=1\) it is
 \[
- 15c^2-34c+24+(d-4)(3d+6-2c)>0,
+ 15c^2-34c+24+(d-4)(3d+6-2c)\ge0,
 \]
 by the negative discriminant of the quadratic and \(0\le c\le d\).
 
@@ -1578,8 +1583,9 @@ The four counts in each test use only these smaller-capacity dependencies, so th
 \label{app:three-slot}
 
 \paragraph{The coefficient telescopes.}
-Write \(y=x-1\), retain one static host slot of capacity \(m_0\),
-and let \(K_j=\coef j\K_Y(t+1)\) for a fixed \(s\le t<y\).
+Write \(y=x-1\) and retain one unchanged host slot of capacity
+\(m_0\), so \(s\le m_0\le x\). For a fixed \(s\le t<y\), let
+\(K_j=\coef j\K_Y(t+1)\).
 Assume \(s\ge p+1\), so both \(f=F_p\) and \(g=F_{p+1}\)
 are positive on \([s,x]\). For either ordered pair \((h,\ell)=(f,g)\)
 or \((g,f)\), put
@@ -2008,9 +2014,12 @@ full row intervals.
 
 \section{Homogeneous targets}\label{app:homogeneous}
 
-For \(k=dp\), \(p\ge2\), the crossing term is the product of the
-\(d\) light factors. As in Section~\ref{sec:growth}, a root with
-\(s<p\) is dominated. Also the far argument works with
+Assume \(d\ge3\), \(k=dp\) with \(p\ge2\), and extremality at
+all positive widths below \(k\). The crossing term is the product
+of the \(d\) light factors \(f=F_p\).
+As in Section~\ref{sec:growth}, a root with \(s<p\) is dominated.
+For the remaining exchanges \(p\le s\) and \(s+2\le x\).
+The far argument works with
 \[
  x\ge \frac{p(s+p)}{p-1/(d-1)}
 \]
@@ -2037,9 +2046,8 @@ give \(3x+6p^2\le2px+9p\). If the claim failed,
 \eqref{eq:static-sum} would give \(4x\ge6s+9\). Then
 \(6px<6p(s+p)+3x\le6ps+2px+9p\le6px\), a contradiction.
 
-For \(s\le t\le x-2\) let \(P=\prod_{v_i\ne s,x}^{*} f(v_i)\),
-where the star means that only the two distinguished slots
-are omitted. Then \(P\ge f(s)^{d-2}\). By \eqref{eq:product}
+Let \(I\) be the set of slot indices excluding the two selected
+slots and put \(P=\prod_{i\in I}f(v_i)\). Then \(P\ge f(s)^{d-2}\). By \eqref{eq:product}
 with \(D=0\), \(f(t)\prod_{a\in A(t+1)}f(a)\le f(s)^{d-1}\).
 Multiply by \(f(t+1)\le f(x-1)\) to obtain
 \[
@@ -2182,7 +2190,7 @@ If \(J=2\), then \(P>1\), \(p\ge24\) and \(R\le21/20\).
 The third-star bounds \eqref{eq:seed-B-est}, divided by
 \(F_2(n)=\binom n2\), read
 \(a(n-2)\le w_2(n)\le a(n+1)\) with
-\(a=(d-2)/(3(d+1))\). For \(S\ge13\) we obtain
+\(a=(d-2)/(3(d+1))\) and \(n\ge2\). For \(S\ge13\) we obtain
 \[
  \frac{w_2(X)}{w_2(S)}\le\frac{X+1}{S-2}
    <\frac{(21/20)(S+4)+2}{S-2}
@@ -2241,7 +2249,7 @@ As \((2-197/100)4^4\ge4\), this verifies
 \subsection{Large minimum in arities three through eleven}\label{app:tail}
 
 For the endpoint spread, cloning at width \(j\) and deletion
-at \(j+1\) give, for \(v\ge u>j\),
+at \(j+1\) give, for \(v\ge u>j\ge1\),
 \[
  \frac{w_j(v+1)}{w_j(v)}
  \le\frac{v(v+1)}{v^2-j^2}
@@ -2262,8 +2270,10 @@ The exact power bound used here is
 \end{equation}
 Bernoulli gives \(1+z\le(1+z/M)^M\). For \(v\ge0\)
 the inequality \((1+v)^N(1-Nv)\le1\) follows by induction,
-using \((1+v)(1-(N+1)v)\le1-Nv\). Apply it at \(v=z/M\)
-and use \(1-Nz/M\ge1-A/M>0\) to get \eqref{eq:tail-power}.
+using \((1+v)(1-(N+1)v)\le1-Nv\). At \(v=z/M\) use
+\(1-Nz/M\ge1-A/M>0\) to bound \((1+z/M)^N\) by
+\(M/(M-A)\). Raising this bound to \(M\) and applying
+Bernoulli's comparison gives \eqref{eq:tail-power}.
 
 For \(4\le d\le11\) and \(s\ge24p\), put
 \(J_0=\lceil24/d\rceil\). If \(p<dJ_0\), then \(3\le p\le32\).
@@ -2321,8 +2331,7 @@ It remains to check \eqref{eq:payment} at these minima. For
 \(a=a_i>0\), the ceiling bound on \(a_i\) implies
 \(d(a-1)<t+1\). Thus for any integer \(h\le d\) with
 \(h\ge1\), we have \(ha+2\le x+h\). The latter holds also at
-\(a=0\). The clone and deletion inequalities yield, on positive
-support,
+\(a=0\). For \(p\le a\le s\le t\), the clone and deletion inequalities give
 \[
  \frac{f(s)}{f(a)}\ge\prod_{r=0}^{p-1}\frac{s+r}{a+r},
  \qquad
@@ -2497,7 +2506,7 @@ The expansion is
    +u^3(1/3+w/6+v/3).
 \end{split}
 \]
-For \(x\ge d+2\) and \(2(x-d-1)\ge s\), put
+For \(x\ge d+2\) and \(2(x-d-1)>s\), put
 \(u=s-2\), \(v=3d+1-2x\), \(w=2(x-d-1)-s\).
 Then \(d=3+u+w+v\), \(x=5+3u/2+3w/2+v\), and
 \[
@@ -2643,17 +2652,20 @@ at least one of \(x<dp\), \(f(\lceil x/d\rceil)=0\), or
 \end{enumerate}
 
 The first alternative is a dense exchange below the target
-size. For the second, all old positive crossing assignments
-gain at least \(1/q_0\), since the light forward growth at \(s\)
-is the smaller of the two rates and the heavy forward growth
-at \(x-1\) is the larger. We use the domination-or-exchange
-argument in Section~\ref{sec:growth}. The fourth alternative
+size. For the second, if \(s=p\), every initially positive
+assignment uses the light factor at \(s\). If \(s>p\), the
+light forward rate at \(s\) is the smaller of the two rates.
+Both rates at \(x-1\) are defined, and the heavy forward rate
+there is the larger. The checked inequality therefore gives
+every initially positive assignment a fractional increase of
+at least \(1/q_0\). The argument in Section~\ref{sec:growth}
+then gives domination or exchange. The fourth alternative
 is the coefficient argument above.
 
 For the signed alternative the formal proof invokes an
 additional certificate on the same domain. It gives the dense
 alternative, an exact patch, a growth test at \((l,h,a)\),
-or the following stronger test at \((l,B_*)\).
+or a sufficient scalar payment test at \((l,B_*)\).
 For growth the conditions are
 \(p\le l\le s\le h\), \(l+2\le a\le x\), and
 \[
@@ -2662,7 +2674,7 @@ For growth the conditions are
 This implies the pointwise growth condition because \(1+1/((d-1)s)\)
 and \(g(x)/g(x-1)\) are bounded above by their counterparts at
 \(l,a\), while \(f(s+1)/f(s)\ge f(h+1)/f(h)\).
-For the stronger payment let \(p\le l\le s\), \(B_*\ge x\),
+For the scalar payment let \(p\le l\le s\), \(B_*\ge x\),
 \(D_*=g(l)f(B_*)\), and \(N_*=g(B_*)f(l)\).
 It checks \(g(l)>0\), \(N_*\le2D_*\), and either \(B_*<dp\) or
 \[
@@ -2673,7 +2685,8 @@ Indeed \(\rho=N_*/D_*\) bounds \(w(x)/w(s)\) by adjacent-width
 ratio monotonicity. The case \(B_*<dp\) has no contained
 loss. Otherwise each \(t\le x-2\) and each \(a_i\in A(t+1)\)
 satisfy \(t\le B_*-2\) and \(a_i\le\lceil B_*/d\rceil\).
-Also \(R_p\le3/2\), so \(x<3s\) in the near range and
+The multiplier \(R_p\) of \eqref{eq:near} is at most \(3/2\),
+so \(x<3s\) in the near range and
 \(a_i\le\lceil x/d\rceil\le s\). Replacing the factors in
 the checked inequality by these bounds and using \(f(l)\le
 f(s)\) gives \eqref{eq:payment}. If \(\rho=2\), that inequality
