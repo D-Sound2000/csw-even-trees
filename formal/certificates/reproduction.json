@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "source_generation_only": true,
+  "inputs": {
+    "formal/certificates/make_clipped.py": "5b11f2b0541137378c35c7cb50f3956171b18bf4b82abd22ded16a3ba009a3e2",
+    "formal/certificates/make_corners.py": "49a9ef9cd602b7134950cef2a54b18a6d440f8a8efa9836b6781b2bee2c84ba8",
+    "formal/certificates/make_edges.py": "0f6d9b6a3bee04fdb15ee7e619f1d23981dfa3fecefdcc5c58bbf86809d708bc",
+    "formal/certificates/make_low.py": "00076f3c7d0248355fe457597feb47a3f4eb59d50c6c9a444ab005a995478de6",
+    "formal/certificates/make_third.py": "b605938d9975b16614829d326b45ec9cc0a1b2a279804806a9c9e3b366924827",
+    "formal/certificates/materialize.py": "74a018dd0fd6aab9b8c6cd9815a7d938d3e6693694f33fa1dd0f4d42a1d44b08",
+    "formal/certificates/prepare_sparse.py": "10b5047a360e3bb36f1b2e6f44dae23925b64935657737542e8347a59985729b",
+    "formal/certificates/third_data.py": "02a9110f94dfe75b29353bc31bd5532f58be7cc08f5398ae212eb4b1cdd5a9b0",
+    "runs/dary/W3/postreview/certificate/root/low-certificates.json": "ad0fe64dcbfea54cc8d414af9546f4f43af19eb380d6eb678c8b5192082d1b7a",
+    "runs/dary/W3/postreview/certificate/sparse/fixtures.json": "ccee8b71474ba0065eb5662126b9fa32aa12ab921c9315fd5b7d800bfa322579",
+    "runs/dary/W3/postreview/certificate/sparse/sparse-profile.cjs": "abbc53ccad6b2c06004aafe2d7b321da87721749a6ebe083b6c82a5b1d3c6a59",
+    "runs/dary/W3/postreview/certificate/sparse/split-modules.cjs": "e975498c9b9c864825336c63074bc9cdc60b34c4a24102f1906820fa3f008a38",
+    "runs/dary/W3/postreview/certificate/sparse/tp2-sparse.cjs": "5d654891f6b1869e8a186189cf2e609cd0552622d47609e521e4c7a893a0e050"
+  },
+  "module_count": 1347,
+  "source_manifest_sha256": "f82ed1036cc6d3a45e0623d622e83a368af172dc1be5f5bae23ce75017f505f0"
+}

@@ -46,6 +46,15 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(output)] + dependencies))
     done = set()
+    generated = output / "generated"
+
+    def generated_source(relative):
+        if not generated.exists():
+            subprocess.run(
+                [sys.executable, "-B", str(FORMAL / "certificates" / "materialize.py"), str(generated)],
+                cwd=FORMAL, env=env, check=True,
+            )
+        return generated / relative.with_suffix(".lean")
 
     def imports(source):
         for line in source.read_text().splitlines():
@@ -60,6 +69,9 @@ def main():
         relative = Path(*name.split("."))
         root = csw if name.split(".")[0] == "CSW" else FORMAL
         source = root / relative.with_suffix(".lean")
+        if name.startswith("Dary.") and not source.is_file():
+            source = generated_source(relative)
+            root = generated
         for dependency in imports(source):
             build(dependency)
         target = output / relative.with_suffix(".olean")
