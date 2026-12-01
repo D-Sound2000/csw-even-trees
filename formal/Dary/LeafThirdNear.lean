@@ -3,7 +3,7 @@ import Dary.LeafThirdCurvature
 namespace Dary.Root.Triple
 open Dary.Profile Dary.Carry
 
-private theorem states_pos {d : Nat} (hd : 2≤d) (xs : List Nat) :
+theorem states_pos {d : Nat} (hd : 2≤d) (xs : List Nat) :
     ∀ z∈xs.map (state d hd), PositiveRow z := by
   intro z hz
   obtain ⟨x,_,rfl⟩ := List.mem_map.mp hz
@@ -115,7 +115,7 @@ private theorem pay_envelope {d s : Nat} (hd : 4≤d) (hs : 30≤s) (mid : List 
 def pairDifference (L : Nat→RRow) (s t : Nat) (tail : List RRow) (b : Nat) : ℚ :=
   rationalMarks (L (s+1)::L t::tail) b-rationalMarks (L s::L (t+1)::tail) b
 
-private theorem pair_step {d : Nat} (hd : 2≤d) (s t : Nat) (tail : List RRow) (b : Nat) :
+theorem pair_step {d : Nat} (hd : 2≤d) (s t : Nat) (tail : List RRow) (b : Nat) :
     let L := state d hd
     let D := deriv d hd
     let X := quad (D s) (D t)
@@ -126,11 +126,15 @@ private theorem pair_step {d : Nat} (hd : 2≤d) (s t : Nat) (tail : List RRow) 
   rw [state_inc hd (t+1),state_inc hd t,state_inc hd s,deriv_inc hd t]
   rcases b with _ | (_ | b) <;> simp only [rationalMarks,applyQ,sumRow,quad] <;> ring1
 
-theorem large_transfer {d b s x : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d)
-    (hs : 30≤s) (gap : s+2≤x) (hx : x≤2*s+3) (mid : List Nat)
-    (hl : mid.length+2=d) (hmin : ∀ t∈mid,s≤t) :
-    let C:=evenCount d (show 2≤d by omega)
-    let L:=natRow d (show 2≤d by omega)
+/-- A pointwise bound on the within-branch curvature by the moving-pair
+difference telescopes to the exact source-compatible natural-number gain. -/
+theorem transfer_of_pointwise {d b s x : Nat} (hd : 2≤d) (gap : s+2≤x) (mid : List Nat)
+    (one : ∀ t : Nat, s≤t → t<x-1 →
+       targetU d hd b (t+1)-targetU d hd b t ≤
+       pairDifference (state d hd) s (t+1) (mid.map (state d hd)) b -
+       pairDifference (state d hd) s t (mid.map (state d hd)) b) :
+    let C:=evenCount d hd
+    let L:=natRow d hd
     let k:=2*d+b
     C k s+C k x+marks (L s::L x::mid.map L) b ≤
       C k (s+1)+C k (x-1)+marks (L (s+1)::L (x-1)::mid.map L) b := by
@@ -140,25 +144,6 @@ theorem large_transfer {d b s x : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d)
   let T:=mid.map L
   let U:=targetU d hd2 b
   let R:=fun t => pairDifference L s t T b
-  let a:=s/2+1
-  let H:ℚ:=(a:ℚ)+1
-  have hH : 0≤H := by dsimp [H]; positivity
-  have hcap : H≤(3/5)*(s:ℚ) := by
-    have hc : 5*(a+1)≤3*s := by dsimp [a];omega
-    have hh : (5:ℚ)*((a:ℚ)+1)≤3*(s:ℚ) := by exact_mod_cast hc
-    dsimp [H]; linarith
-  have bound := pay_envelope hd hs mid hl hmin hH hcap b
-  have one (t : Nat) (ht : s≤t) (tx : t<x-1) : U (t+1)-U t ≤ R (t+1)-R t := by
-    have hmul := Nat.mul_le_mul_right a hd
-    have hns : t≤d*a := by dsimp [a] at hmul ⊢;omega
-    have env := target_curvature hd hb bd t a hns
-    have loc := local_gain hd hs ht
-    let DX := quad (deriv d hd2 s) (deriv d hd2 t)
-    let MX := quad (state d hd2 s) (accel d hd2 t)
-    have tp := apply_le (x:=gainFloor (alpha d) (s:ℚ)) (y:=⟨DX.c-MX.c, DX.m-MX.m,DX.h-MX.h⟩)
-      (states_pos (d:=d) hd2 mid) loc.1 loc.2.1 loc.2.2 b
-    rw [show R (t+1)-R t = _ from pair_step hd2 s t T b]
-    exact env.trans (bound.trans tp)
   have tel (v : Nat) (s_le : s≤v) (x_le : v≤x-1) : U v-U s ≤ R v-R s := by
     induction v,s_le using Nat.le_induction with
     | base => simp
@@ -194,5 +179,40 @@ theorem large_transfer {d b s x : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d)
       (marks (natRow d hd2 (s+1)::natRow d hd2 (x-1)::mid.map (natRow d hd2)) b:ℤ) -
       marks (natRow d hd2 s::natRow d hd2 x::mid.map (natRow d hd2)) b := by exact_mod_cast done
   omega
+
+theorem large_transfer {d b s x : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d)
+    (hs : 30≤s) (gap : s+2≤x) (hx : x≤2*s+3) (mid : List Nat)
+    (hl : mid.length+2=d) (hmin : ∀ t∈mid,s≤t) :
+    let C:=evenCount d (show 2≤d by omega)
+    let L:=natRow d (show 2≤d by omega)
+    let k:=2*d+b
+    C k s+C k x+marks (L s::L x::mid.map L) b ≤
+      C k (s+1)+C k (x-1)+marks (L (s+1)::L (x-1)::mid.map L) b := by
+  let hd2 : 2≤d := by omega
+  let C:=evenCount d hd2
+  let L:=state d hd2
+  let T:=mid.map L
+  let U:=targetU d hd2 b
+  let R:=fun t => pairDifference L s t T b
+  let a:=s/2+1
+  let H:ℚ:=(a:ℚ)+1
+  have hH : 0≤H := by dsimp [H]; positivity
+  have hcap : H≤(3/5)*(s:ℚ) := by
+    have hc : 5*(a+1)≤3*s := by dsimp [a];omega
+    have hh : (5:ℚ)*((a:ℚ)+1)≤3*(s:ℚ) := by exact_mod_cast hc
+    dsimp [H]; linarith
+  have bound := pay_envelope hd hs mid hl hmin hH hcap b
+  have one (t : Nat) (ht : s≤t) (tx : t<x-1) : U (t+1)-U t ≤ R (t+1)-R t := by
+    have hmul := Nat.mul_le_mul_right a hd
+    have hns : t≤d*a := by dsimp [a] at hmul ⊢;omega
+    have env := target_curvature hd hb bd t a hns
+    have loc := local_gain hd hs ht
+    let DX := quad (deriv d hd2 s) (deriv d hd2 t)
+    let MX := quad (state d hd2 s) (accel d hd2 t)
+    have tp := apply_le (x:=gainFloor (alpha d) (s:ℚ)) (y:=⟨DX.c-MX.c, DX.m-MX.m,DX.h-MX.h⟩)
+      (states_pos (d:=d) hd2 mid) loc.1 loc.2.1 loc.2.2 b
+    rw [show R (t+1)-R t = _ from pair_step hd2 s t T b]
+    exact env.trans (bound.trans tp)
+  exact transfer_of_pointwise hd2 gap mid one
 
 end Dary.Root.Triple

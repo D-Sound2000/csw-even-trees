@@ -76,6 +76,39 @@ theorem shrink {A h H : ℚ} (ha : 0≤A) (hh : 0≤h) (hH : 0≤H) (hs : 3*h≤
   change _ ≤ ((2/3)*((2/3)*((4/9)*((4/9)*1))))*envelope A H (m+2) b at mono
   exact mono.trans (mul_le_mul_of_nonneg_right (by norm_num) (env_nonnegative ha hH _ _))
 
+/-- With one static third-arity slot a half-scale recursive argument
+already supplies the ninth of the budget left by the carry. -/
+theorem shrink_half {A h H : ℚ} (ha : 0≤A) (hh : 0≤h) (hH : 0≤H)
+    (hs : 2*h≤H) (b : Nat) : envelope A h 1 b ≤ (1/9)*envelope A H 1 b := by
+  let U := derivMax A H
+  let L := stateMax A H
+  have hc : h≤(1/2)*H := by linarith
+  have hsq := mul_le_mul hc hc hh (by positivity)
+  have hcu := mul_le_mul hsq hc hh (by positivity)
+  have u : rowLE (derivMax A h) (scaleRow (1/2) U) := by
+    constructor
+    · exact hc
+    · change A*h^2≤(1/2)*(A*H^2)
+      nlinarith only [mul_le_mul_of_nonneg_left hsq ha,mul_nonneg ha (sq_nonneg H)]
+  have l : rowLE (stateMax A h) (scaleRow (1/4) L) := by
+    constructor
+    · change h^2/2≤(1/4)*(H^2/2); nlinarith only [hsq]
+    · change A*h^3/3≤(1/4)*(A*H^3/3)
+      nlinarith only [mul_le_mul_of_nonneg_left hcu ha,mul_nonneg ha (pow_nonneg hH 3)]
+  let Z : List (ℚ×RRow) := [(1/2,U),(1/2,U),(1/4,L)]
+  have mono : envelope A h 1 b ≤ rationalMarks ((Z.map fun x => scaleRow x.1 x.2)++[]) b := by
+    apply mono_coeff (.cons u (.cons u (.cons l .nil)))
+    intro z hz
+    change z∈[derivMax A h,derivMax A h,stateMax A h] at hz
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at hz
+    rcases hz with rfl | rfl |rfl
+    · exact deriv_pos _ _ ha hh
+    · exact deriv_pos _ _ ha hh
+    · exact value_pos _ _ ha hh
+  rw [scaled_slots] at mono
+  change _ ≤ ((1/2)*((1/2)*((1/4)*1)))*envelope A H 1 b at mono
+  exact mono.trans (mul_le_mul_of_nonneg_right (by norm_num) (env_nonnegative ha hH _ _))
+
 theorem state_upper {d : Nat} (hd : 3≤d) (n : Nat) {H : ℚ} (h : (n:ℚ)≤H) :
     rowLE (state d (by omega) n) (stateMax (alpha d) H) := by
   have hn : 0≤(n:ℚ) := by positivity
@@ -102,18 +135,23 @@ theorem deriv_upper {d : Nat} (hd : 3≤d) (n : Nat) {H : ℚ} (h : (n:ℚ)+1≤
     have cmp : (n:ℚ)*(n+2)≤H^2 := by nlinarith only [sq]
     exact upper.trans (by nlinarith only [mul_le_mul_of_nonneg_left cmp (alpha_pos hd).le])
 
-theorem carry_budget {d : Nat} (hd : 4≤d) (q : Nat) {H : ℚ} (hb : (q:ℚ)+2≤H)
+theorem ratio_ternary_or_more {d : Nat} (hd : 3≤d) : beta d ≤ (8/3)*alpha d := by
+  by_cases eq : d=3
+  · subst d; norm_num [beta,alpha]
+  · exact (ratio_bound (by omega)).trans (mul_le_mul_of_nonneg_right (by norm_num) (alpha_pos hd).le)
+
+theorem carry_budget {d : Nat} (hd : 3≤d) (q : Nat) {H : ℚ} (hb : (q:ℚ)+2≤H)
     (tail : List RRow) (ht : ∀ v ∈ tail, PositiveRow v) (b : Nat) :
     rationalMarks (accel d (by omega) q :: state d (by omega) (q+1) :: tail) b ≤
     (8/9)*rationalMarks (derivMax (alpha d) H :: derivMax (alpha d) H :: tail) b := by
   let A := alpha d
   let V := stateMax A H
   let X := derivMax A H
-  let W : RRow := (1,(5/2)*A*H)
+  let W : RRow := (1,(8/3)*A*H)
   have hA : 0≤A := (alpha_pos (by omega)).le
   have hH : 0≤H := by linarith [show 0≤(q:ℚ) by positivity]
   have hq := tripleW_upper (d:=d) (by omega) q
-  have hbeta := ratio_bound hd
+  have hbeta := ratio_ternary_or_more hd
   have acc : rowLE (accel d (by omega) q) W := ⟨le_rfl,hq.trans
     (mul_le_mul hbeta hb (by positivity) (by dsimp [A]; positivity))⟩
   have st : rowLE (state d (by omega) (q+1)) V := state_upper (by omega) _ (by push_cast; linarith)

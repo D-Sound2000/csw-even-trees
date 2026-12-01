@@ -3,7 +3,7 @@ import Dary.LeafThirdEnvelope
 namespace Dary.Root.Triple
 open Dary.Profile Dary.Carry
 
-private theorem floor_shrink (q s : Nat) (hn : q≠0) (hs : q+1≤s) :
+private theorem floor_shrink (q s : Nat) (hs : q+1≤s) :
     3*((q+2)/3+1)≤2*(s+1) := by omega
 
 private theorem statePos {d : Nat} (hd : 2≤d) (n : Nat) : PositiveRow (state d hd n) := by
@@ -31,7 +31,7 @@ private theorem inc_cross {d : Nat} (hd : 2≤d) (q : Nat) (xs : List RRow) (b :
 
 /-- An envelope for the second difference of every target in the third block.
 The bound holds for any integer upper estimate s on the ceiling of n/d. -/
-theorem target_curvature {d b : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d) (n s : Nat) (hs : n≤d*s) :
+theorem target_curvature_general {d b : Nat} (hd : 3≤d) (hb : 1≤b) (bd : b≤d) (n s : Nat) (hs : n≤d*s) :
     let U := targetU d (show 2≤d by omega) b
     U (n+1)-U n ≤ envelope (alpha d) ((s:ℚ)+1) (d-2) b := by
   let hd2 : 2≤d := by omega
@@ -100,12 +100,12 @@ theorem target_curvature {d b : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d) (n s
     have ea : siblings d n=List.replicate (d-1) a := by simp [siblings,show n%d=d-1 from hr',a,q]
     have eb : siblings d (n+1)=List.replicate (d-1) a := by simp [siblings,hq,hr,a,q]
     have inner : U (q+1)-U q ≤ (1/9)*envelope A H (d-2) b := by
-      by_cases hz : q=0
-      · have he (i : Nat) (hi : i≤2) : evenCount d hd2 (2*d+b) i=0 :=
+      by_cases hz : q≤3
+      · have he (i : Nat) (hi : i≤5) : evenCount d hd2 (2*d+b) i=0 :=
           evenCount_past _ _ (by omega)
-        have ut : U 0=0 ∧ U 1=0 := by
-          simp [U,targetU,increment,he 0 (by omega),he 1 (by omega),he 2 (by omega)]
-        rw [hz,ut.1,ut.2]
+        have ut : U q=0 ∧ U (q+1)=0 := by
+          simp [U,targetU,increment,he q (by omega),he (q+1) (by omega),he (q+1+1) (by omega)]
+        rw [ut.1,ut.2]
         have nonneg := env_nonnegative hA hH (d-2) b
         dsimp only [A]; linarith only [nonneg]
       let v := (q+2)/3
@@ -115,13 +115,20 @@ theorem target_curvature {d b : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d) (n s
         have hh := Nat.mul_le_mul_right v (show 3≤d by omega)
         change (q+2)%3+3*v=q+2 at hrem
         omega
-      have ih := target_curvature hd hb bd q v hv
+      have ih := target_curvature_general hd hb bd q v hv
       change U (q+1)-U q≤envelope A ((v:ℚ)+1) (d-2) b at ih
       apply ih.trans
+      by_cases dsmall : d=3
+      · have hm : d-2=1 := by omega
+        rw [hm]
+        apply shrink_half hA (by positivity) hH
+        have hn : 2*(v+1)≤s+1 := by dsimp [v]; omega
+        dsimp only [H]
+        exact_mod_cast hn
       apply shrink hA (by positivity) hH _ (by omega)
       change 3*((v:ℚ)+1)≤2*((s:ℚ)+1)
       simpa only [v, Nat.cast_add, Nat.cast_mul, Nat.cast_one] using
-        (show (3:ℚ)*(((q+2)/3:Nat)+1)≤2*((s:ℚ)+1) by exact_mod_cast floor_shrink q s hz ha)
+        (show (3:ℚ)*(((q+2)/3:Nat)+1)≤2*((s:ℚ)+1) by exact_mod_cast floor_shrink q s ha)
     have split := form (n+1)
     have prior := form n
     rw [hq,eb,List.map_replicate] at split
@@ -160,6 +167,11 @@ theorem target_curvature {d b : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d) (n s
 termination_by n
 decreasing_by
   apply Nat.div_lt_self _ (by omega)
-  exact lt_of_lt_of_le (Nat.pos_of_ne_zero hz) (Nat.div_le_self n d)
+  exact lt_of_lt_of_le (show 0<q by omega) (Nat.div_le_self n d)
+
+theorem target_curvature {d b : Nat} (hd : 4≤d) (hb : 1≤b) (bd : b≤d) (n s : Nat) (hs : n≤d*s) :
+    let U := targetU d (show 2≤d by omega) b
+    U (n+1)-U n ≤ envelope (alpha d) ((s:ℚ)+1) (d-2) b :=
+  target_curvature_general (by omega) hb bd n s hs
 
 end Dary.Root.Triple
