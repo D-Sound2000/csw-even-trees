@@ -18,7 +18,6 @@
 \newcommand{\dd}{\Delta}
 \newcommand{\coef}[1]{[z^{#1}]}
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
-\input{status}
 \hypersetup{pdftitle={Finite extremality of even d-ary trees},pdfauthor={Dhruv Soundarapandian}}
 \title{Finite extremality of even \(d\)-ary trees}
 \author{Dhruv Soundarapandian}
@@ -33,6 +32,14 @@ Dossou-Olory and Wagner asked whether the even rooted \(d\)-ary tree on \(n\) le
 
 \section{The finite problem}
 A rooted \(d\)-ary tree has between two and \(d\) children at each internal vertex. Children are unordered. For a nonempty leaf set \(L\), take the minimal connected subtree spanning \(L\), root it at the most recent common ancestor of those leaves, and suppress any vertex with only one remaining child. A singleton induces a leaf. Write \(c(D,T)\) for the number of distinct subsets inducing the rooted shape \(D\). Thus two different subsets can contribute the same shape. An automorphism of \(D\) does not supply an extra copy.
+
+A rooted isomorphism of host trees induces a bijection of their leaf
+sets. It carries the minimal subtree spanning each selected subset to
+the minimal subtree spanning its image and preserves unary suppression.
+It therefore carries inducing subsets bijectively to inducing subsets,
+so the count is independent of the ordering used to represent the
+children. Every subset counted by \(c(D,T)\) has \(|D|\) leaves,
+where \(|D|\) denotes the leaf count of the pattern.
 
 For \(m=1\), \(\E_m\) is a leaf. For \(2\le m\le d\) it is an \(m\)-star. For \(m=dp+b>d\), \(0\le b<d\), its root has \(d-b\) children of shape \(\E_p\) and \(b\) of shape \(\E_{p+1}\).
 \begin{theorem}\label{thm}
@@ -417,20 +424,27 @@ For the unrestricted theorem, the normalized input is
 comparison \file{Dary.CertFiniteOrder.normalized_cells} is separately
 audited. The bounded third-block proof uses
 \file{Dary.CertThird.bounded_third}.
-The recorded clean-checkout replay confirms the transitive
-dependencies of the count theorem and the exact numerical
-certificates. The only kernel axioms used are
-\texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. The receipt and axiom report are recorded
-in \file{verification/first-clean/}. \ReviewStatus
+Two independent clean source checkouts reproduced the unrestricted
+Lean 4.19.0 kernel verification at this revision. Each verified 1,900
+project modules and passed all 11 transitive axiom checks. The only
+axioms reported were \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. The respective records are
+\href{https://github.com/D-Sound2000/csw-even-trees/tree/54e9cdffe94abf706f02c27a4ea893bd4105b840/verification/first-clean}{\file{verification/first-clean/}}
+and
+\href{https://github.com/D-Sound2000/csw-even-trees/tree/54e9cdffe94abf706f02c27a4ea893bd4105b840/verification/second-clean}{\file{verification/second-clean/}}.
+The frozen revision also passed the hosted GitHub Actions kernel job on
+Ubuntu 24.04 with the official Lean 4.19.0 Linux release. That job
+compiled the same 1,900 project modules and accepted all 11 axiom
+reports.
+\href{https://github.com/D-Sound2000/csw-even-trees/actions/runs/46579095689}{GitHub Actions verification run}.
 
 \paragraph{Prior finite binary work.}
-On November 19, 2026, \file{mxym} posted a proof claim for the
+On November 19, 2026, \texttt{mxym} posted a proof claim for the
 finite binary case, with Python and C++ certificate checks and an
 internal AI review \cite{mxym}. Its stated scope is all \(n\ge k\ge1\)
 at \(d=2\). The binary input in the present Lean proof comes from
 the CSW research repository at revision
-\file{8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e} \cite{csw}.
+\texttt{8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e} \cite{csw}.
 
 \paragraph{Contributions.}
 Dossou-Olory and Wagner posed the conjecture and supplied the
