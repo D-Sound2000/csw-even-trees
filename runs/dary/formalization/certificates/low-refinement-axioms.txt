@@ -1,0 +1,2 @@
+'Dary.CertLow.Room.all_rooms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.Room.low_root' depends on axioms: [propext, Classical.choice, Quot.sound]
