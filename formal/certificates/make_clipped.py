@@ -40,7 +40,7 @@ def main():
         def emit(nm,partials):
             nonlocal prev
             code=[f"import Dary.{prev}", "import Dary.CertBounds",
-                  "", "namespace Dary.CertLow.Clipped", "open Dary.Profile Dary.CertNormalized (join)", *partials,
+                  "", "namespace Dary.CertLow.Clipped", "open Dary.Profile", "open Dary.CertNormalized (join)", *partials,
                   "end Dary.CertLow.Clipped"]
             (dest/(nm+".lean")).write_text("\n".join(code)+"\n")
             prev=nm
