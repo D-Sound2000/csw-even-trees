@@ -1,3 +1,7 @@
+# Authorship and contributions
+
+**Dhruv Soundarapandian** is the named author of the d-ary manuscript and exposition, the research director, and a co-designer of the research pipeline. The byline credits his responsibility for the project. The record below identifies the origins of particular mathematical arguments, implementations and reviews.
+
 Dhruv Soundarapandian commissioned this investigation, chose the d-ary conjecture, supplied the candidate root-partition reduction and the research and verification instructions, and explicitly authorized using and adapting his co-designed CSW workflow. His instruction enabled this run. Codex operates the pipeline and implements the adaptations. Work orders, handles, results and checks are kept in runs/dary. Credit for a mathematical deduction is recorded separately from authorization, implementation, and review. No professional peer review or human mathematical sign-off is implied.
 
 ## Second window, November 30
@@ -13,3 +17,19 @@ Dhruv Soundarapandian explicitly authorized a further two hours, preserved the a
 The computational worker C3 derived the tilted increment inequality that closes the mixed carry at every arity at least four. A3 derived the unused-slot star estimates and an analytic outer threshold of twelve. B3 derived and executed the unscaled finite comparison and the affine middle-slot certificate. The coordinating AI derived the uniform large-minimum estimate, the all-static-factor amplification, and the arbitrary-depth normalized comparison, implemented the proof-critical normalized tests, and assembled the unrestricted inference and technical dossier. The previous windows supplied the ternary theorem, low-width theorems, local and ratio inductions, and far-root alternative.
 
 A3initial and B3initial performed new source-first reviews of the inherited cofinite and ternary proofs before undertaking their new assigned investigations. V3outer reviewed the all-arity local carry and the analytic outer threshold. U3one, U3two and U3three each reconstructed the journal statement before receiving the frozen mathematical submission. Their separate signed-off scopes, objections, implementations and verdicts are recorded in their own folders. These roles are AI mathematical research and review. Dhruv's personal review of the earlier binary paper does not constitute human signoff on this d-ary work.
+
+## Research direction and formal verification
+
+Dhruv Soundarapandian is the research director and a co-designer of the CSW research pipeline. He instructed the team to reconstruct that pipeline from the binary result and apply it to the unrestricted conjecture of Dossou-Olory and Wagner. His contributions include a proposed mathematical reduction, the allocation of research effort at two turning points, and the criteria for accepting a resolution.
+
+| Stage | Dhruv's documented contribution |
+| --- | --- |
+| Research design | Selected Conjecture 1.1. Required the exact paper statement, every bounded-degree host, independent literal and recursive counters, exact arithmetic, separate structural and independent research workers, source-first review, checkpoint decisions and a reproducible Git ledger. |
+| Mathematical proposal | Supplied the candidate reduction to a balanced root partition, including zero-padding, repeated branch sizes, unused host branches, and induction on target and host sizes. Asked the team to establish its equivalence with the paper's conjecture. |
+| First strategic pivot | Approved focusing on ternary trees while retaining all arities as the objective. Directed the team to use target sizes 10, 11 and 12 to find an induction for arbitrary target size. Assigned structural, computational and independent verification roles. |
+| Second strategic pivot | Recognized the cofinite-arity result as a route to the unrestricted problem. Directed threshold reduction and unification with the ternary proof, with arity four as a diagnostic. Assigned complementary work on the mixed determinant at a carry and the precise finite inequalities controlling the threshold. |
+| Verification and release | Authorized the return to Lean after independent mathematical review. Required actual induced leaf-subset counts, both certificates in kernel-checked deductions, a transitive axiom and dependency audit, independent clean reproductions, preservation of the frozen candidate, and separate authorization for public release. |
+
+These instructions enabled and directed the investigation. The ledger credits the Codex coordinator and named AI workers for the specific inequality proofs, finite reductions, experimental software, certificate generators and Lean implementation they produced. The source and certificate sign-offs on the d-ary formalization are internal independent AI reviews. Human mathematical sign-off, external peer review and publication have separate records.
+
+The original instructions and decisions are preserved in the [first-window authorization](runs/dary/authorization.md), [second-window authorization](runs/dary/authorization-2.md), [third-window authorization](runs/dary/W3/authorization.md), and [third-window checkpoint](runs/dary/W3/checkpoint-30.md).

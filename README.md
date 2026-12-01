@@ -1,12 +1,31 @@
-# Finite extremality for even d-ary trees
+# Finite extremality of even d-ary trees
 
-Three source-first mathematical reviewers accepted the computer-assisted proof of Conjecture 1.1 of Dossou-Olory and Wagner for every integer arity d≥2, every 1≤k≤n, and every n-leaf rooted host whose internal outdegrees lie in {2,…,d}. Independent exact computations and three full-target receipts are archived. The degree-d bound includes hosts with fewer children and permits ties. The new d-ary result has received internal AI mathematical review. External peer review, human mathematical signoff, and priority remain open. See the formal status below before attributing any Lean results to this all-arity proof.
+**Author: Dhruv Soundarapandian.** Research direction and pipeline co-design by Dhruv Soundarapandian. Mathematical derivations, certificate generation, Lean implementation, and internal mathematical reviews by the Codex research team, with individual contributions recorded in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+For every integer $d\ge 2$ and all $1\le k\le n$, among all rooted $n$-leaf trees with between two and $d$ children at each internal vertex, the even tree $E_n^d$ attains the maximum number of distinct $k$-leaf subsets inducing $E_k^d$. Other trees may tie. This is the finite extremality statement of Dossou-Olory and Wagner, Conjecture 1.1.
+
+| Read or verify | Resource |
+|---|---|
+| Manuscript and proof | [PDF](manuscript/finite-extremality.pdf) · [editable TeX](manuscript/finite-extremality.tex) |
+| Exposition | [PDF](manuscript/even-trees-explained.pdf) · [editable TeX](manuscript/even-trees-explained.tex) |
+| Lean declarations | [Dary.lean](formal/Dary.lean) · [fixed theorem and axiom queries](formal/audit/Unrestricted.lean) |
+| First clean checkout | [Exit-0 receipt](verification/first-clean/receipt.json) · [complete log](verification/first-clean/verification.log) · [final kernel audit](verification/first-clean/final-audit.log) |
+| Compiled proof and supporting evidence | [Compiled modules and restore instructions](verification/first-clean/artifacts/README.md) · [Supporting evidence](verification/first-clean/artifacts/EVIDENCE.md) |
+| Citation and contributions | [CITATION.cff](CITATION.cff) · [contribution ledger](ATTRIBUTION.md) |
+
+### Lean verification
+
+The first clean checkout completed on November 30, 2026. Lean 4.19.0 verified the unrestricted source at `c9d1bc8a6623fd62427d174da7f64527605b89ef`, checking all 1,900 project modules and passing all 11 transitive axiom queries. The final theorem reaches 247,262 constants, including the required finite certificates. The complete inventory of 241,729 imported project theorem records uses exactly `propext`, `Classical.choice`, and `Quot.sound`. The original recovery retained 1,180 individually verified same-checkout objects and compiled 720 others. At the time of this publication update, on December 1, 2026, the second independent clean checkout was in progress.
+
+For verification commands, see [formal/README.md](formal/README.md). The first clean run, the three source-first AI reviews of the mathematical argument, and external human review are separate records. No external human review has been recorded. A prior public proof claim for the binary case appeared in [mxym/math#181](https://github.com/mxym/math/pull/181) on November 19, 2026. The present formal theorem covers all arities.
+
+### Research archive
 
 - [Proof dossier (PDF)](manuscript/finite-extremality.pdf) and [frozen unrestricted argument](runs/dary/W3/unrestricted.md)
 - [Review 1](runs/dary/reviews/U3one/verdict.md), [review 2](runs/dary/reviews/U3two/verdict.md), [review 3](runs/dary/reviews/U3three/verdict.md), and [full-target receipts](runs/dary/W3/recovery/)
 - [Third-window strategic checkpoint](runs/dary/W3/checkpoint-30.md), [literature check](runs/dary/W3/priority.md), and [contributor record](ATTRIBUTION.md)
 - Run `python3 verify_unrestricted.py` in a Git checkout to verify the frozen submission and three scoped receipts. Add `--full --independent` to reproduce the substantial exact certificate suites and separately implemented scans.
-- [Lean formalization status](formal/README.md)
+- [Lean verification evidence](formal/README.md)
 
 - [120-minute checkpoint and verification status](runs/dary/checkpoint-120.md)
 - [Frozen ternary proof](runs/dary/ternary/proof.md) and [terminal comparison](runs/dary/S2/terminal-compact.md)

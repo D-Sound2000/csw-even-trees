@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript and consult ATTRIBUTION.md for the mathematical, computational and review contributions."
+title: "Finite extremality of even d-ary trees"
+type: software
+authors:
+  - family-names: Soundarapandian
+    given-names: Dhruv
+repository-code: "https://github.com/D-Sound2000/csw-even-trees"
+url: "https://github.com/D-Sound2000/csw-even-trees/tree/dary-first-lean-verified"
+preferred-citation:
+  type: manuscript
+  title: "Finite extremality of even d-ary trees"
+  authors:
+    - family-names: Soundarapandian
+      given-names: Dhruv
+  year: 2026
+  url: "https://github.com/D-Sound2000/csw-even-trees/blob/dary-first-lean-verified/manuscript/finite-extremality.pdf"
