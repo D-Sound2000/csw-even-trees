@@ -1,0 +1,48 @@
+name: Unrestricted d-ary Lean verification
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.19.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --proto '=https' -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          test "$(stat -c %s "$archive")" = 343842845
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          bindir="$RUNNER_TEMP/lean-4.19.0-linux/bin"
+          test "$("$bindir/lean" --githash)" = 6caaee842e9495688c1567e78c0e68dbb96942aa
+          echo "$bindir" >> "$GITHUB_PATH"
+      - name: Prepare pinned mathematics and binary proof dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none https://github.com/leanprover-community/mathlib4 "$RUNNER_TEMP/mathlib"
+          git -C "$RUNNER_TEMP/mathlib" checkout --detach c44e0c8ee63ca166450922a373c7409c5d26b00b
+          git clone --filter=blob:none https://github.com/D-Sound2000/csw-even-trees "$RUNNER_TEMP/csw"
+          git -C "$RUNNER_TEMP/csw" checkout --detach 8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e
+          cd "$RUNNER_TEMP/mathlib"
+          lake exe cache get
+          lake env python3 -c 'import os; print("DARY_DEPENDENCY_PATH=" + os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))' >> "$GITHUB_ENV"
+      - name: Compile the unrestricted source theorem and audit its transitive axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 formal/audit/clean_build.py Unrestricted --csw "$RUNNER_TEMP/csw" --out "$RUNNER_TEMP/dary-build" 2>&1 | tee "$RUNNER_TEMP/kernel.log"
+      - name: Preserve the verification log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kernel-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/kernel.log
