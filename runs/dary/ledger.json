@@ -2,7 +2,7 @@
   "format": 1,
   "target": "Finite even d-ary tree extremality, Conjecture 1.1",
   "source": "AJC 81 (2021), p. 5",
-  "phase": "checkpoint",
+  "phase": "finished",
   "active_seconds": 14400,
   "limit_seconds": 14400,
   "worker_limit": 3,
@@ -2550,6 +2550,24 @@
       "actor": "ledger",
       "kind": "checkpoint-due",
       "limit_seconds": 14400
+    },
+    {
+      "sequence": 113,
+      "epoch": 1796094318.099962,
+      "actor": "coordinator",
+      "kind": "checkpoint-report",
+      "report": {
+        "path": "W3/postreview/checkpoint-120.md",
+        "sha256": "905a38aca6141cdd17f21e491330641229d5871a1d89437719b873ad404176b5"
+      }
+    },
+    {
+      "sequence": 114,
+      "epoch": 1796094324.229467,
+      "actor": "coordinator",
+      "kind": "finished",
+      "outcome": "verified",
+      "reason": "Close the prior mathematical discovery window on its three accepted independent internal reviews and frozen mathematical replay. The continued Lean verification is recorded separately and remains open."
     }
   ],
   "approvals": [
@@ -2574,7 +2592,7 @@
   "novelty": "unchecked",
   "human_review": "pending",
   "external_validation": "none",
-  "outcome": null,
+  "outcome": "verified",
   "interpretation": {
     "path": "target.md",
     "sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5"
@@ -2582,5 +2600,8 @@
   "wall_start": 1796093003.518978,
   "steady_start": 2195184.858747708,
   "window_serial": 4,
-  "report": null
+  "report": {
+    "path": "W3/postreview/checkpoint-120.md",
+    "sha256": "905a38aca6141cdd17f21e491330641229d5871a1d89437719b873ad404176b5"
+  }
 }
