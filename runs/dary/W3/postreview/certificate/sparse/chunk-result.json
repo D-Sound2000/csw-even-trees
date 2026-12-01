@@ -1,0 +1,8 @@
+{
+  "originalModules": 29,
+  "shardedModules": 199,
+  "declarations": 43006,
+  "splitBlocks": 170,
+  "maxDeclarationsInNewBlock": 256,
+  "maxSourceCharacters": 103551
+}

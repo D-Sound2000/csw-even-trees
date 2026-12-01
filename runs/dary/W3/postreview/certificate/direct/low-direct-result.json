@@ -1,0 +1,50 @@
+[
+  {
+    "d": 4,
+    "pairs": 205428,
+    "residueChecks": 821712,
+    "zeroSlack": 1560
+  },
+  {
+    "d": 5,
+    "pairs": 219348,
+    "residueChecks": 1096740,
+    "zeroSlack": 2358
+  },
+  {
+    "d": 6,
+    "pairs": 192808,
+    "residueChecks": 1156848,
+    "zeroSlack": 2322
+  },
+  {
+    "d": 7,
+    "pairs": 283280,
+    "residueChecks": 1982960,
+    "zeroSlack": 4078
+  },
+  {
+    "d": 8,
+    "pairs": 187499,
+    "residueChecks": 1499992,
+    "zeroSlack": 3542
+  },
+  {
+    "d": 9,
+    "pairs": 252728,
+    "residueChecks": 2274552,
+    "zeroSlack": 5328
+  },
+  {
+    "d": 10,
+    "pairs": 331375,
+    "residueChecks": 3313750,
+    "zeroSlack": 7623
+  },
+  {
+    "d": 11,
+    "pairs": 424812,
+    "residueChecks": 4672932,
+    "zeroSlack": 10490
+  }
+]
