@@ -1,0 +1,84 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\evensidemargin}{.125in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.4in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.6em}
+\raggedbottom\pagestyle{plain}
+\input{status}
+\font\titleface="[lmroman10-bold]" at 20pt
+\font\headface="[lmroman10-bold]" at 13pt
+\font\subface="[lmroman10-regular]" at 13pt
+\font\codeface="[lmmono9-regular]" at 10pt
+\hypersetup{pdftitle={Why the even tree maximizes copies},pdfauthor={Dhruv Soundarapandian}}
+\newcommand{\nodeat}[2]{\put(#1,#2){\makebox(0,0){$\scriptstyle\bullet$}}}
+\newcommand{\joint}[2]{\put(#1,#2){\makebox(0,0){$\scriptstyle\bullet$}}}
+\newcommand{\titleline}[1]{\par\vspace{.4em}{\headface #1}\par\vspace{-.2em}}
+\begin{document}
+
+{\titleface Why the even tree maximizes copies}\par
+{\subface A guide to Conjecture 1.1 of Dossou-Olory and Wagner}\par
+{\bfseries Dhruv Soundarapandian}\par
+
+Choose any \(k\) leaves of a tree. Keep the branches that connect them, start at their nearest common ancestor, and contract any vertex with just one surviving child. Different selections can produce the same rooted shape. Which tree with \(n\) leaves gives the most selections that produce an even tree?
+
+An even tree distributes its leaves as evenly as possible at every fork. With a limit of \(d\) children per vertex, it uses \(d\) branches whenever it has more than \(d\) leaves. Their sizes differ by at most one. At sizes between two and \(d\), the tree is a star. A single leaf is the size-one tree. Write \(E^d_m\) for the even tree with \(m\) leaves.
+
+\titleline{A six-leaf example}
+Set \(d=3\). The target \(E^3_4\) has two leaf children and one child bearing a pair of leaves. Consider two hosts of the same size.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(396,94)
+% Even ternary host with three 2-leaf branches.
+\qbezier(92,88)(72.5,75)(53,62)\qbezier(92,88)(92,75)(92,62)\qbezier(92,88)(111.5,75)(131,62)
+\qbezier(53,62)(48,51)(43,40)\qbezier(53,62)(58,51)(63,40)
+\qbezier(92,62)(87,51)(82,40)\qbezier(92,62)(97,51)(102,40)
+\qbezier(131,62)(126,51)(121,40)\qbezier(131,62)(136,51)(141,40)
+\joint{92}{88}\joint{53}{62}\joint{92}{62}\joint{131}{62}
+\nodeat{43}{40}\nodeat{63}{40}\nodeat{82}{40}\nodeat{102}{40}\nodeat{121}{40}\nodeat{141}{40}
+\put(92,16){\makebox(0,0){Even host \((2,2,2)\)}}
+% Comparison host with a 4-leaf even child and two leaf children.
+\qbezier(293,88)(276,76)(259,64)\qbezier(293,88)(294,71.5)(295,55)\qbezier(293,88)(309,71.5)(325,55)
+\qbezier(259,64)(251,56)(243,48)\qbezier(259,64)(260.5,54)(262,44)\qbezier(259,64)(268,54)(277,44)
+\qbezier(243,48)(239.5,40.5)(236,33)\qbezier(243,48)(246.5,40.5)(250,33)
+\joint{293}{88}\joint{259}{64}\joint{243}{48}
+\nodeat{236}{33}\nodeat{250}{33}\nodeat{262}{44}\nodeat{277}{44}\nodeat{295}{55}\nodeat{325}{55}
+\put(293,16){\makebox(0,0){Comparison host \((4,1,1)\)}}
+\end{picture}
+\end{center}
+
+In the even host, take both leaves of one branch and one leaf from each other branch. There are \(3\cdot2\cdot2=12\) choices. Each choice uniquely determines which branch contributes its pair.
+
+In the comparison host, a selection using all three branches takes both singleton leaves and two of the four leaves in the large branch. This gives \(\binom42=6\) choices. Taking all four leaves of the large branch gives one more. A selection meeting just two root branches has only two children at its induced root, so these seven exhaust its copies.
+
+\titleline{The finite theorem}
+For every \(d\ge2\) and \(1\le k\le n\), the even host \(E^d_n\) maximizes the number of copies of \(E^d_k\) over all \(n\)-leaf rooted trees whose internal vertices have between two and \(d\) children. Ties can occur. Every pair of leaves induces the same two-leaf tree, for instance, so every host has \(\binom n2\) copies at \(k=2\).
+
+\newpage
+{\titleface How the proof works}\par
+
+\titleline{Replace a host by its branch sizes}
+A selected set lies inside one root branch or spans several. Suppose a smallest counterexample exists, minimizing target size first and then host size. For subsets inside a branch, the host size falls. For subsets spanning branches, each branch receives a smaller target. In either case the induction hypothesis bounds each contribution by what an even branch of the corresponding size could provide. This reduces the first counterexample to an integer partition of \(n\), with an explicit score for each list of branch sizes.
+
+\titleline{Move one leaf}
+Write \(x\) and \(s\) for the largest and smallest branch sizes. If \(x\ge s+2\), moving one leaf from \(x\) to \(s\) reduces the sum of the squared branch sizes by \(2(x-s-1)\). The obstacle is that the total score can decrease. The proof therefore establishes a disjunction. Either the old score is already bounded by the even host, or the move preserves or increases it. In the second case the move gives a purported counterexample with a smaller integer sum of squares. A counterexample minimizing that sum cannot satisfy either alternative.
+
+\titleline{Cover every size}
+For \(k=dp+b>d\) the target's branches have sizes \(p\) and \(p+1\). Comparing counts for these adjacent sizes controls how the crossing copies change under a move. In the difficult middle ranges, repeated division by powers of \(d\) sends arbitrarily large parameters to a finite collection of cells. The proof bounds the rounding error at every depth. Each checked cell therefore settles an entire family of original host and target sizes. The proof combines a binary theorem, ternary arguments, and uniform higher-arity estimates.
+
+\titleline{What Lean checked}
+The frozen formalization counts finite sets of leaf positions and tests whether the induced shape matches the target under independent permutations of children. Its main theorem has no cutoff on \(d,k\), or \(n\). The transitive axiom report lists {\codeface propext}, {\codeface Classical.choice}, and {\codeface Quot.sound}. \ReviewStatus
+
+\small
+Dhruv Soundarapandian co-designed the pipeline, proposed the root-partition reduction, selected ternary cases to guide the induction, and directed the pivot to eliminating the cofinite threshold. Codex agents produced the attributed derivations, certificate implementations, and Lean development and assisted with this exposition. Three independent AI reviewers accepted the frozen mathematical argument. No external human mathematical review is recorded.
+
+An earlier \href{https://github.com/mxym/math/pull/181}{binary proof claim by mxym}
+was published on November 19, 2026, with Python and C++ certificates and an internal AI review. Its stated scope is \(d=2\). This Lean development imports the binary theorem from the \href{https://github.com/D-Sound2000/csw-even-trees}{CSW research repository}.
+
+A.~A.~V.~Dossou-Olory and S.~Wagner, \emph{Further results on the inducibility of \(d\)-ary trees}, Australas. J. Combin. 81 (2021), 1--24. \href{https://ajc.maths.uq.edu.au/pdf/81/ajc_v81_p001.pdf}{Journal article}.
+\end{document}
