@@ -4,7 +4,7 @@ import Dary.RootScale
 namespace Dary.CertStarTilt
 open Profile Root.Scale
 
-private theorem under_floor {d p s x : Nat} (hd : 12≤d) (hp : 3≤p)
+theorem under_floor {d p s x : Nat} (hd : 12≤d) (hp : 3≤p)
     (near : (d-1)*p*x < (d-1)*(p+1)*(s+p)+x)
     (dense : d*(p+1)≤2*x) : (d-2)*p≤2*s+1 := by
   let A:=d-1
@@ -58,7 +58,7 @@ private theorem rounded {P p s x j S X a b : Nat}
   have final : P*(a*(X-1))<P*(b*(S+j+2)) := by nlinarith only [left,bound,right]
   exact Nat.lt_of_mul_lt_mul_left final
 
-private theorem far_ratio {A p s x a b : Nat} (ha : 0<a) (hp : 0<A*p)
+theorem far_ratio {A p s x a b : Nat} (ha : 0<a) (hp : 0<A*p)
     (near : A*p*x < A*(p+1)*(s+p)+x)
     (ratio : a*(A*(p+1))≤b*(A*p-1)) : a*x<b*(s+p) := by
   have eq : A*p-1+1=A*p := by omega
