@@ -28,12 +28,14 @@ def generate(destination):
         edges = tmp / "edges"
         clipped = tmp / "clipped"
         third = tmp / "third"
+        rooms = tmp / "rooms"
         fixture = ARCHIVE / "sparse/fixtures.json"
         commands = [
             ["node", ARCHIVE / "sparse/split-modules.cjs", fixture, sparse],
             [sys.executable, SCRIPTS / "prepare_sparse.py", sparse],
             [sys.executable, SCRIPTS / "make_corners.py", fixture, normal],
             [sys.executable, SCRIPTS / "make_low.py", ARCHIVE / "root/low-certificates.json", sparse, low],
+            [sys.executable, SCRIPTS / "make_low_room.py", sparse, low, rooms],
             [sys.executable, SCRIPTS / "make_edges.py", sparse, low, edges],
             [sys.executable, SCRIPTS / "make_clipped.py", normal, low, clipped],
             [sys.executable, SCRIPTS / "make_third.py", third],
@@ -41,7 +43,7 @@ def generate(destination):
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
         for command in commands:
             subprocess.run(command, env=env, check=True)
-        for folder in [sparse,normal,low,edges,clipped,third]:
+        for folder in [sparse,normal,low,edges,clipped,third,rooms]:
             for old in sorted((folder/"Dary").glob("*.lean")):
                 new = output / old.name
                 if new.exists() or (SCRIPTS.parent / "Dary" / old.name).exists():
