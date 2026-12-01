@@ -5,6 +5,8 @@ proof, Lean 4.19.0, and the pinned mathlib dependency path. Only mathematics
 dependencies may come from the external cache.
 """
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -50,10 +52,20 @@ def main():
 
     def generated_source(relative):
         if not generated.exists():
+            record = json.loads((FORMAL / "certificates" / "reproduction.json").read_text())
+            for path, digest in record["inputs"].items():
+                actual = hashlib.sha256((FORMAL.parent / path).read_bytes()).hexdigest()
+                if actual != digest:
+                    raise ValueError(f"Archived certificate input hash mismatch: {path}")
             subprocess.run(
                 [sys.executable, "-B", str(FORMAL / "certificates" / "materialize.py"), str(generated)],
                 cwd=FORMAL, env=env, check=True,
             )
+            manifest = (generated / "sources.json").read_bytes()
+            if hashlib.sha256(manifest).hexdigest() != record["source_manifest_sha256"]:
+                raise ValueError("Materialized certificate source manifest differs from the archived hash")
+            if len(json.loads(manifest)) != record["module_count"]:
+                raise ValueError("Materialized certificate source count differs from the archived count")
         return generated / relative.with_suffix(".lean")
 
     def imports(source):
