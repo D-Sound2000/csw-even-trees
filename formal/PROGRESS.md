@@ -1,0 +1,17 @@
+# Unrestricted Lean formalization
+
+The fixed acceptance statement in `audit/Unrestricted.lean` quantifies over every arity at least two, every positive target width, every host size at least that width, and every source tree of the stated size satisfying the recursive arity predicate. Copies count subsets of distinct leaf positions whose suppressed induced tree has the same unordered rooted shape as the target. The final top-level declaration is pending.
+
+| Kernel-checked component | Scope and qualification |
+| --- | --- |
+| Binary input, star, and cherry blocks | Actual extremality for all binary hosts, and for every arity at least three through target width twice the arity |
+| Root reduction and induction | Equivalence with the padded partition problem, lexicographic descent, and the direct-or-improve alternative at each pair of extremes |
+| Far partitions and vanishing crossings | Actual-score comparison at every root satisfying the explicit cutoff, and every root with an undersupported slot |
+| Local mixed determinants and curvature payment | Every arity at least three and every earlier supported width under strict smaller-target hypotheses |
+| Growth, grafts, and digit localization | Source clone/deletion and rounded dilation, factorial and geometric bounds, multi-level localization and uniform rational perturbation bounds |
+| Normalized and small-region corner tables | Closed theorems over the literal even-on-even profile. The extension from corner bounds to applicable root alternatives and the final case split are separate obligations |
+| Source translation | Equivalence of the leaf-subset count inequality and greatest attainable rational density in the source domain |
+
+The baseline for discovery is commit `0c0cff874213ae32c5f6d827b18b3248b24bf991`. Its review receipts and proofs are preserved. The ternary local repair has an additional source-first review in `runs/dary/formal-review`. The independent review of the final compiled theorem, complete axiom audit, two clean unrestricted builds and publication artifacts await that theorem. Logs for partial checks record the exact checked revision and declarations.
+
+Dhruv Soundarapandian chose the target and strategy, authorized the research windows and instructed the team to reconstruct and reuse the CSW pipeline. The formalization, repaired local arguments, proof generators and internal AI reviews were carried out by the coordinating and worker AI agents. The owner’s strategy and authorization enabled this work. The discovery record retains the provenance of the individual mathematical arguments.
