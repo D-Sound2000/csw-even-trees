@@ -10,14 +10,18 @@ For every integer $d\ge 2$ and all $1\le k\le n$, among all rooted $n$-leaf tree
 | Exposition | [PDF](manuscript/even-trees-explained.pdf) · [editable TeX](manuscript/even-trees-explained.tex) |
 | Lean declarations | [Dary.lean](formal/Dary.lean) · [fixed theorem and axiom queries](formal/audit/Unrestricted.lean) |
 | First clean checkout | [Exit-0 receipt](verification/first-clean/receipt.json) · [complete log](verification/first-clean/verification.log) · [final kernel audit](verification/first-clean/final-audit.log) |
+| Second clean checkout | [Exit-0 receipt](verification/second-clean/receipt.json) · [final kernel audit](verification/second-clean/final-audit.log) · [joint verification summary](verification/second-clean/final-verification.json) |
+| Hosted kernel verification | [GitHub Actions run on the frozen proof revision](https://github.com/D-Sound2000/csw-even-trees/actions/runs/46579095689) · [hosted CI record](verification/second-clean/hosted-CI.md) |
 | Compiled proof and supporting evidence | [Compiled modules and restore instructions](verification/first-clean/artifacts/README.md) · [Supporting evidence](verification/first-clean/artifacts/EVIDENCE.md) |
 | Citation and contributions | [CITATION.cff](CITATION.cff) · [contribution ledger](ATTRIBUTION.md) |
 
 ### Lean verification
 
-The first clean checkout completed on November 30, 2026. Lean 4.19.0 verified the unrestricted source at `c9d1bc8a6623fd62427d174da7f64527605b89ef`, checking all 1,900 project modules and passing all 11 transitive axiom queries. The final theorem reaches 247,262 constants, including the required finite certificates. The complete inventory of 241,729 imported project theorem records uses exactly `propext`, `Classical.choice`, and `Quot.sound`. The original recovery retained 1,180 individually verified same-checkout objects and compiled 720 others. At the time of this publication update, on December 1, 2026, the second independent clean checkout was in progress.
+Two independent clean checkouts passed the unrestricted Lean 4.19.0 build on frozen revision `c9d1bc8a6623fd62427d174da7f64527605b89ef`. Each verified all 1,900 project modules, accepted all 11 transitive axiom reports, and exited with status 0. The first local audit reached 247,262 constants from the count theorem and the second reached 247,251. Both found all nine required proof dependencies. The differing reachable names are confined to Mathlib and Batteries. Across 241,729 imported project theorem records the transitive axioms were `propext`, `Classical.choice`, and `Quot.sound`. The first checkout completed on November 30, 2026, after reusing 1,180 verified objects from that checkout and compiling its remaining 720 modules. The second checkout completed on December 1, 2026, using a separate project output and dependency cache. [First clean build](verification/first-clean/) · [Second clean build](verification/second-clean/)
 
-For verification commands, see [formal/README.md](formal/README.md). The first clean run, the three source-first AI reviews of the mathematical argument, and external human review are separate records. No external human review has been recorded. A prior public proof claim for the binary case appeared in [mxym/math#181](https://github.com/mxym/math/pull/181) on November 19, 2026. The present formal theorem covers all arities.
+GitHub Actions also passed the unrestricted kernel workflow on the frozen revision using Ubuntu and Lean 4.19.0. That run compiled all 1,900 project modules, accepted the 11 axiom checks, and found the nine required dependencies. [Hosted kernel job](https://github.com/D-Sound2000/csw-even-trees/actions/runs/46579095689/job/142408850152) · [Reproduction instructions](formal/README.md)
+
+Three independent AI reviewers reviewed the mathematical argument. No external human mathematical review is recorded. A prior public proof claim for the binary case appeared on November 19, 2026. The present formal theorem covers all arities. [Binary proof claim](https://github.com/mxym/math/pull/181)
 
 ### Research archive
 
