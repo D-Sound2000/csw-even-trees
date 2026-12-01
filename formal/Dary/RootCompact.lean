@@ -4,23 +4,10 @@ import Dary.RootAmplifiedTransfer
 import Dary.RootFreeTransfer
 import Dary.CarryDenseTransfer
 import Dary.CertCompactGeometry
-import Dary.CertNormalizedAll
+import Dary.CertFinite
 
 namespace Dary.Root.Compact
 open Profile Carry Scale CertNormalized CertFiniteOrder
-
-private theorem ordered_band {d K j : Nat} (hd : 3≤d) (prior : EarlierColumns d (by omega) K)
-    (hj : 0<j) (hlt : j+1<K) : OrderedBand (evenCount d (by omega)) j := by
-  refine ⟨fun n h=>(evenCount_positive_iff _ _ _).mpr h.le,
-    fun n h=>(evenCount_positive_iff _ _ _).mpr h,?_,?_,?_⟩
-  · intro u v _ le
-    have val := (Dense.scalar_exchanges hd prior hj hlt le).1
-    simpa only [Ratio,Nat.mul_comm] using val
-  · intro u v _ le
-    have val := (Dense.scalar_exchanges hd prior hj hlt le).2
-    simpa only [Ratio,Nat.mul_comm] using val
-  · intro u v _ le
-    exact source_order hd prior hlt u v le
 
 private theorem digit_floor {d : Nat} (hd : 3≤d) (hi : d≤11) :
     1≤digitLo d ∧ 24≤d*digitLo d := by
@@ -72,8 +59,7 @@ theorem normalized_step {d k s y : Nat} (hd : 3≤d) (hi : d≤11) (hk : 3≤k)
   have xh := compact_top (P:=P) hd Major minJ (Nat.zero_lt_succ y) near
   simp only [Nat.add_one_sub_one] at xh
   have row := compact_rows (d:=d) Ppos ter other
-  have cert := all_corners hd hi lo high hs row sx xh
-  have choice := choice_of_corner (by omega : 2≤d) sx (ordered_band hd prior minJ (by omega)) cert
+  have choice := CertFiniteOrder.normalized_choices hd hi lo high hs row sx xh
   change terminalChoice F d J S X at choice
   rcases choice with dense|⟨support,growth|pay⟩
   · right

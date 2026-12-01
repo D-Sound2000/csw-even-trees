@@ -38,6 +38,23 @@ def main():
             print(f"{name} depends on unapproved axioms {sorted(extra)}", file=sys.stderr)
             return 1
     print(f"Accepted {len(expected)} transitive kernel axiom reports for {args.scope}.")
+    if args.scope == "Unrestricted":
+        required = [
+            "Dary.BinaryInput.binary_extremality",
+            "Dary.SparseTP.residual",
+            "Dary.CertFiniteOrder.normalized_choices",
+            "Dary.CertFiniteOrder.low_cells",
+            "Dary.CertLow.Room.all_rooms",
+            "Dary.CertThird.bounded_third",
+            "Dary.Root.Coverage.ternary_base_verified",
+            "Dary.Root.Coverage.ternary_low_verified",
+            "Dary.Root.Coverage.tail_verified",
+        ]
+        prefix = subprocess.check_output(command + ["--print-prefix"], cwd=ROOT, text=True).strip()
+        return subprocess.run(command + [
+            "--trust=0", "--run", str(ROOT / "audit/KernelDependencies.lean"),
+            "Dary", "Dary.finite_even_tree_extremality", *required,
+        ], cwd=ROOT, env=dict(os.environ, LEAN_SYSROOT=prefix)).returncode
     return 0
 
 

@@ -1,5 +1,6 @@
 import Dary.CertRoomAll
-import Dary.CertRoomTransfer
+import Dary.CertLowDispatch
+import Dary.CertFinite
 
 namespace Dary.CertLow.Room
 open Profile Root
@@ -16,7 +17,9 @@ theorem low_root {d k s x : Nat} (hd : 4≤d) (hi : d≤11)
   by_cases far : (d-1)*(k/d+1)*(s+k/d)+x ≤ (d-1)*(k/d)*x
   · exact FarRoot.far_step (by omega) (by omega) prior (by omega) hlt mid len (fun u hu=>(range u hu).1) ps gap far
   have near:=Nat.lt_of_not_ge far
-  exact step_of_corner hd prior hlt hp mid len range ps gap near
-    (all_rooms hd hi hp high ps sh gap (CertFiniteOrder.low_top (by omega) (by omega) near))
+  have top := CertFiniteOrder.low_top (by omega : 3≤d) (by omega : 1≤k/d) near
+  exact step_of_low_cell hd prior hlt hp mid len range ps gap near
+    (CertFiniteOrder.low_cells hd hi hp high ps sh gap top)
+    (fun _ => all_rooms hd hi hp high ps sh gap top)
 
 end Dary.CertLow.Room

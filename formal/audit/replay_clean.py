@@ -40,6 +40,7 @@ def main():
     parser.add_argument("--csw", required=True, help="The repository containing the pinned binary proof")
     parser.add_argument("--out", required=True, type=Path, help="A new directory")
     parser.add_argument("--revision", default="HEAD")
+    parser.add_argument("--second-dependency-path", help="Use independent mathematics objects for the second build.")
     parser.add_argument("--scope", default="Unrestricted", choices=["Scope", "Cofinite", "Unrestricted"])
     args = parser.parse_args()
     revision = git("-C", PROJECT, "rev-parse", "--verify", args.revision + "^{commit}")
@@ -60,12 +61,16 @@ def main():
         command = [sys.executable, "-B", str(dary / "formal/audit/clean_build.py"), args.scope,
                    "--csw", str(csw), "--out", str(checkout / "build")]
         print(f"{label} checkout at {revision}, log {log}", flush=True)
+        local_env = env.copy()
+        if label == "second" and args.second_dependency_path:
+            local_env["DARY_DEPENDENCY_PATH"] = args.second_dependency_path
         with log.open("w") as f:
-            run = subprocess.run(command, stdout=f, stderr=subprocess.STDOUT, env=env)
+            run = subprocess.run(command, stdout=f, stderr=subprocess.STDOUT, env=local_env)
         dirty = git("-C", dary, "status", "--porcelain", "--untracked-files=all")
         dirty_csw = git("-C", csw, "status", "--porcelain", "--untracked-files=all")
         record = dict(scope=args.scope, dary_revision=revision, csw_revision=CSW_REVISION,
-                      compiler=version, started=start, finished=now(), exit=run.returncode,
+                      compiler=version, dependency_path=local_env["DARY_DEPENDENCY_PATH"],
+                      started=start, finished=now(), exit=run.returncode,
                       source_clean=not (dirty or dirty_csw),
                       log_sha256=hashlib.sha256(log.read_bytes()).hexdigest())
         (checkout / "receipt.json").write_text(json.dumps(record, indent=2) + "\n")
