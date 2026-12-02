@@ -1,0 +1,11 @@
+# Independent interpretation before the candidate packet
+
+L. J. Lander and T. R. Parkin, *Counterexample to Euler’s conjecture on sums of like powers*, Bulletin of the American Mathematical Society 72 (1966), p. 1079. The sentence following the displayed equation states Euler’s lower bound on the number of summands for exponents greater than two. [Primary source, p. 1079](https://www.ams.org/bull/1966-72-06/S0002-9904-1966-11654-3/S0002-9904-1966-11654-3.pdf)
+
+For every integer exponent \(n>2\), every integer number of summands \(k\ge2\), and all positive integer bases \(a_1,\ldots,a_k,b\), if \(\sum_{i=1}^k a_i^n=b^n\), then \(k\ge n\).
+
+The short note leaves the base domain and exclusion of the one-term identity implicit. I interpret a sum as a sum of at least two positive integer powers. This excludes both \(b^n=b^n\) and padding by zero. The number of terms counts occurrences. There is no stated distinctness, ordering, coprimality, or upper bound on the bases.
+
+The negation requires one integer \(n>2\), an integer \(k\) with \(2\le k<n\), and positive integers \(a_1,\ldots,a_k,b\) satisfying the displayed equation exactly. A valid identity with \(k\ge n\) satisfies the implication. Proving minimality of a witness is a separate question.
+
+The primary source itself displays an answer, with four fifth powers on the left and a fifth power on the right. The interpretation is independent of the worker and candidate packet, but the source reveals the historical example.

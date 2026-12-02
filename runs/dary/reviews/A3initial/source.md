@@ -1,0 +1,9 @@
+# A3initial independent source interpretation
+
+Dossou-Olory and Wagner, *Further results on the inducibility of d-ary trees*, Australasian Journal of Combinatorics 81 (2021), pp. 1–24, sources/paper.pdf. The finite claim is Conjecture 1.1 on printed p. 5, with definitions on pp. 1–4.
+
+Fix arbitrary integers d≥2 and k≥1. For every integer n≥1 and every finite unordered rooted tree T of n leaves in which every internal vertex has between 2 and d children inclusive, the number c(E_k^d,T) of k-element subsets of T's leaves that induce a rooted-isomorphic copy of E_k^d is at most c(E_k^d,E_n^d). Root each induced tree at the least common ancestor of the selected leaves and suppress all unary nodes of their minimal connecting subtree. Count subsets with multiplicity one, without embeddings or branch orders. The even tree E_1^d is a single vertex (Fig. 2), E_m^d for 2≤m≤d is the m-star, and for m=ds+b>d with 0≤b<d its root joins d−b branches E_s^d and b branches E_{s+1}^d. Tournament over all admissible hosts includes E_n^d, so dominance suffices and ties are allowed.
+
+For n≥k this count formulation follows by multiplying the printed equality of maximum density I_d(E_k^d;n) with density in E_n^d by their common positive denominator binom(n,k). For n<k all counts vanish while the literal ratio is 0/0 unless a convention is supplied. The count interpretation follows from the lead-in on p. 4; these pairs cannot provide a substantive counterexample. The precise negation requires a single finite integral triple d≥2, n≥k≥1 and admissible n-leaf T with a strict excess over the correct even benchmark. A proof covers every triple and all host shapes, with no restriction to strict d-arity, distinctness of maximizer, or asymptotic regime. Paper Theorem 1.2 treats the limit and supplies no finite resolution.
+
+Written independently from the paper before receipt of the candidate.

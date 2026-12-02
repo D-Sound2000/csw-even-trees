@@ -1,0 +1,7 @@
+'Dary.CertNormalized.all_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertNormalized.cell_of_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.degree_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.source_of_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.pointwise_of_corner' depends on axioms: [propext, Quot.sound]
+'Dary.SparseTP.original_tp2_families_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertFiniteOrder.certified_order' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+{"verdict":"accept","kind":"general-proof","computational":true,"argument":"reviews/B3initial/argument.md","assumptions":"reviews/B3initial/assumptions.md","adversarial":"reviews/B3initial/adversarial.md","checker":"reviews/B3initial/checker-v2.py","input":"reviews/B3initial/input-v1.json","reproduction":"reviews/B3initial/control-v2.json"}

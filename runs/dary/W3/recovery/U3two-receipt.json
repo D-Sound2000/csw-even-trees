@@ -1,0 +1,9 @@
+{
+  "target": "Finite even d-ary tree extremality, Conjecture 1.1",
+  "verifier": "U3two",
+  "kind": "general-proof",
+  "interpretation_sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5",
+  "candidate_sha256": "ced506d84833d925181aa716631ec7b7942d93f379da7c5e922b4152d42ad2a0",
+  "manifest_sha256": "0595021009da6a6ffe503cf51b9cb1828912c2d67c201eeaae8a4d492c3b8add",
+  "computational_replay": true
+}

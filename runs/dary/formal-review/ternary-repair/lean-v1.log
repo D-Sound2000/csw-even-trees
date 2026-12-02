@@ -1,0 +1,3 @@
+Lean (version 4.19.0, arm64-apple-darwin25.4.0, Release)
+Checking CarryTernaryRoom
+Dary/CarryTernaryRoom.lean:1:0: error: object file '/var/folders/v8/jkk86x9j1hq0yxyxtytdy6nw0000gn/T/tmp.RrrwfI1VtF/Dary/CarryStatic.olean' of module Dary.CarryStatic does not exist

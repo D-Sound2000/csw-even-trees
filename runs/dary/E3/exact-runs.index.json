@@ -1,0 +1,120 @@
+{
+  "archive_sha256": "2f856139637dca086edbb3e44762339b29575fc2060e70a7e6dde207cf4b5988",
+  "groups": {
+    "actual": {
+      "program": "genuine.py",
+      "program_sha256": "832c63f83b2fbcd51fe0304c64aba3bf10f5933902d6ac5fc6230ad6588d7ce5",
+      "jobs": 360
+    },
+    "spaced": {
+      "program": "genuine.py",
+      "program_sha256": "832c63f83b2fbcd51fe0304c64aba3bf10f5933902d6ac5fc6230ad6588d7ce5",
+      "jobs": 1271
+    },
+    "basehaz": {
+      "program": "basehaz.py",
+      "program_sha256": "35ba63a89a4b969488c382f410670b8fa836cbbdaf46c48ed5df8117c789f147",
+      "jobs": 308
+    },
+    "basehaz2": {
+      "program": "basehaz2.py",
+      "program_sha256": "6192f40db98d433bae3f58a8993e74e676dcd75884c817b1f5cd071dade56df1",
+      "jobs": 14
+    },
+    "basehaz_shard": {
+      "program": "basehaz_shard.py",
+      "program_sha256": "9fd896aad7264e8e27e6bd544e8f4571de57de4677f8b52cb14b9c116fbc6fb6",
+      "jobs": 117
+    },
+    "constant": {
+      "program": "constant.py",
+      "program_sha256": "ad830bfa4c5743936ee90020065000e248090a62bd5d11acad6f9a8896b0df13",
+      "jobs": 84
+    },
+    "constant_r": {
+      "program": "constant_r.py",
+      "program_sha256": "2228d66e4d1dc288cfac59227107b9c266ce1831790cd3991fafc5211cf8074a",
+      "jobs": 126
+    },
+    "hazard": {
+      "program": "hazard.py",
+      "program_sha256": "375c31fbb9d190fb1ed9aa16a19311dc29c31d975b8c3940039e0ba892f37693",
+      "jobs": 689
+    },
+    "onehigh": {
+      "program": "onehigh.py",
+      "program_sha256": "8c8cf66f04ac296cfb4cdfe05555d6e88e8677d6886c8ff4f41a9e2928876997",
+      "jobs": 1285
+    },
+    "poly-pilot": {
+      "program": "poly.py",
+      "program_sha256": "79b73ed464a68e41a8b03d6667cd99c5ee5b6e2bd1119f04897ed1f2ef27a21e",
+      "jobs": 37
+    },
+    "poly-pilot2": {
+      "program": "poly2.py",
+      "program_sha256": "7b1a5b8d15a7056c37544e288519ecea4f0a74948a5c9ccfe3f1dad53b55001e",
+      "jobs": 37
+    },
+    "poly-pilot3": {
+      "program": "poly3.py",
+      "program_sha256": "50b3c24aeb0549445037fb9d334c30e458e6f12990a6098848ae1793b1baeb56",
+      "jobs": 37
+    },
+    "powers": {
+      "program": "powers.py",
+      "program_sha256": "7322ed051945555172bee75593317429ba970848c46c96647c41426313bd55c5",
+      "jobs": 56
+    },
+    "ramp": {
+      "program": "ramp.py",
+      "program_sha256": "d60e7fcc3dd1a48dcce65f762bc1484a73496dbac1bd4a3762c8a004fef99257",
+      "jobs": 69
+    },
+    "sample": {
+      "program": "probe.py",
+      "program_sha256": "cd5de3ceba3dc83b5e3b0a82f66a9a4ebd9ee77d6e01b6a18212217194d42722",
+      "jobs": 69
+    },
+    "sample2": {
+      "program": "probe2.py",
+      "program_sha256": "7f38d5415d6454d047c1caf5761078e7f88b54ab9cfe2df3595f832d525ae91f",
+      "jobs": 69
+    },
+    "sample3": {
+      "program": "probe3.py",
+      "program_sha256": "d93a8b123bfb456cbf6d0813cbc44edcfed3f671c6f13bf5471cdd0068cb5afb",
+      "jobs": 69
+    },
+    "slope": {
+      "program": "slope.py",
+      "program_sha256": "4f76919fa949791257ab34609b72b834b42fe90c25f0389258eac6067641acd2",
+      "jobs": 323
+    },
+    "smooth": {
+      "program": "smooth.py",
+      "program_sha256": "cf82bc39c1762348686f94697022f5b1cb5e81c8719957bfd5fe602e826035de",
+      "jobs": 60
+    },
+    "top2": {
+      "program": "poly3.py",
+      "program_sha256": "50b3c24aeb0549445037fb9d334c30e458e6f12990a6098848ae1793b1baeb56",
+      "jobs": 404
+    },
+    "topmix": {
+      "program": "topmix.py",
+      "program_sha256": "3b0e149affe406b9c5a19de31537a406c7df065e65dd8ba9eb10d0c5d41dd537",
+      "jobs": 570
+    },
+    "tpbase": {
+      "program": "tpbase.py",
+      "program_sha256": "7873a616b16a0e9faa242ebd40d5ca076e9e64e58123c4e2e5a670604ced0c59",
+      "jobs": 1
+    },
+    "unitbase": {
+      "program": "unitbase.py",
+      "program_sha256": "4dab4f7f32318d7ef2e84086eb8ef74bad1f16711015ca50c1354d305851f7cc",
+      "jobs": 308
+    }
+  }
+}

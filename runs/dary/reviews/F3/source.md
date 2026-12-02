@@ -1,0 +1,11 @@
+# F3 independent interpretation, packet 1
+
+Source: A. A. V. Dossou-Olory and S. Wagner, *Further results on the inducibility of d-ary trees*, Australas. J. Combin. 81 (2021), 1–24, [primary PDF](../../../../sources/paper.pdf). No candidate or other review was inspected to prepare this statement.
+
+Pages 1–2 define a finite rooted, non-plane tree with each internal vertex having between 2 and d children inclusive. Leaves are counted by subsets, without multiplicity from embeddings or child order. A chosen k-leaf subset induces the minimal connecting subtree rooted at its lowest common ancestor, suppressing unary vertices. Its shape is compared up to rooted isomorphism. The count is c(D,T), and its density for n >= k is c(D,T)/binom(n,k). Equation (3), p.3, defines I_d(D;n) as the maximum of this density over all n-leaf d-ary T. The strictly d-ary optimization there is a different quantity, i_d, indexed by internal vertices.
+
+Page 4 defines E_n^d: E_1^d is a leaf (Figure 2 agrees), E_n^d for 2 <= n <= d is the n-leaf star. For n=ds+b>d, 0<=b<d, the root has d-b copies of E_s^d and b copies of E_{s+1}^d. Multiplicity does not order the children.
+
+Conjecture 1.1, p.5, quantifies every pair of fixed integers d>=2 and k>=1 and every integer n>=1. For n>=k it asserts for every n-leaf d-ary T that c(E_k^d,T)<=c(E_k^d,E_n^d). Equality with the maximum does not assert uniqueness. For 1<=n<k both counts are zero; the printed density expression has a zero denominator under the displayed definition, so the count statement is the meaningful all-n interpretation. The precise combinatorial negation requires d>=2, n>=k>=1 and an admissible T with a strict count advantage. A tie, a maximizing strict tree among strict trees alone, or indiscriminate comparison across different n does not decide the conjecture.
+
+The full ternary specialization fixes only d=3, and retains every k>=1, every n>=k, and every rooted tree with internal degrees 2 or 3. Both odd and even n are admissible. Showing the inequality for some fixed k or bounded n proves only that restriction. A single ternary violator would imply the original universal conjecture is false. Theorem 1.2 on p.5 concerns limiting inducibility, so it does not decide finite ternary maximality. The source presents the finite assertion as a conjecture and gives its asymptotic counterpart.

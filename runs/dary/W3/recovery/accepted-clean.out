@@ -1,0 +1,34 @@
+Frozen mathematical submission matched on 47116 files
+{
+  "target": "Finite even d-ary tree extremality, Conjecture 1.1",
+  "verifier": "U3one",
+  "kind": "general-proof",
+  "interpretation_sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5",
+  "candidate_sha256": "ced506d84833d925181aa716631ec7b7942d93f379da7c5e922b4152d42ad2a0",
+  "manifest_sha256": "21d1f5523f6f817b4cc75b796ace8700616dce56eb1a798977f4222832c64dad",
+  "computational_replay": true
+}
+{
+  "target": "Finite even d-ary tree extremality, Conjecture 1.1",
+  "verifier": "U3two",
+  "kind": "general-proof",
+  "interpretation_sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5",
+  "candidate_sha256": "ced506d84833d925181aa716631ec7b7942d93f379da7c5e922b4152d42ad2a0",
+  "manifest_sha256": "0595021009da6a6ffe503cf51b9cb1828912c2d67c201eeaae8a4d492c3b8add",
+  "computational_replay": true
+}
+{
+  "target": "Finite even d-ary tree extremality, Conjecture 1.1",
+  "verifier": "U3three",
+  "kind": "general-proof",
+  "interpretation_sha256": "484429a242424d54185b1d79a00bfe92674cd04e02a28cf8f9719b0f1bf200c5",
+  "candidate_sha256": "ced506d84833d925181aa716631ec7b7942d93f379da7c5e922b4152d42ad2a0",
+  "manifest_sha256": "0c5bb2a926ea89637f4d0f452e1263339b9dd8934748be46f1436195e673471a",
+  "computational_replay": true
+}
+[8, 8, 42, [78, 245, 18, 105, 0]]
+["passed", [18585, 22354, 26223, 30190, 34354, 38613, 42966, 47514, 52155, 56889, 61817, 66838, 71953, 77259, 82658, 88152, 93837, 99616, 105489], 1117462, 19, 28]
+[16384, [true, true, true, true, true, true, true, true, true, true, true, true, true, true]]
+[16384, true, true, true, true, true, true, true, true]
+{"arity": 4, "independent_mixed_choices": 130, "on_support_boundary": 20, "ordered_carry_checks": 260, "strict_carry": 170, "terminal_constants": 6, "weighted_control_slack": 6, "zero_support": 110}
+All requested mathematical evidence checks passed.

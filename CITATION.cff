@@ -1,9 +1,17 @@
 cff-version: 1.2.0
-message: "Cite this research software and companion proof archive. Dhruv Soundarapandian is credited for project direction, workflow co-design and personal proof review. See CONTRIBUTIONS.md for implementation, proof and manuscript attribution."
+message: "Please cite this manuscript and consult ATTRIBUTION.md for the mathematical, computational and review contributions."
+title: "Finite extremality of even d-ary trees"
 type: software
-title: "Balanced leaf-induced patterns in finite binary trees: formal proof and research pipeline"
 authors:
-  - given-names: Dhruv
-    family-names: Soundarapandian
-version: "1.0.0"
+  - family-names: Soundarapandian
+    given-names: Dhruv
 repository-code: "https://github.com/D-Sound2000/csw-even-trees"
+url: "https://github.com/D-Sound2000/csw-even-trees"
+preferred-citation:
+  type: manuscript
+  title: "Finite extremality of even d-ary trees"
+  authors:
+    - family-names: Soundarapandian
+      given-names: Dhruv
+  year: 2026
+  url: "https://github.com/D-Sound2000/csw-even-trees/blob/main/manuscript/finite-extremality.pdf"

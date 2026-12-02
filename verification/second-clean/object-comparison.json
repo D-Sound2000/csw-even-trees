@@ -1,0 +1,1292 @@
+{
+  "comparisons": {
+    "equal_source_sha256": 1900,
+    "equal_direct_import_names": 1900,
+    "equal_direct_import_sha256s": 1729,
+    "equal_object_sha256": 1754,
+    "different_object_with_equal_direct_import_sha256s": 7
+  },
+  "different_objects": [
+    {
+      "module": "Dary.Binary",
+      "first": "392182701a94028c67ac9626814362204c295248197a6f682469c429d0a37edc",
+      "second": "8c091ab55925b8fce8b855c5e0511bf8cba8f492ca05a8d0306063f16d3a431c",
+      "direct_import_digest_differences": [
+        "Dary.RootNumeric"
+      ]
+    },
+    {
+      "module": "Dary.CarryAlgebra",
+      "first": "a878984624922d426db75c011dc1f4e51740da6d24a74b5f07c8a31a11491b00",
+      "second": "703b94e09460d01305ed057f5fcfa85e8244f160a239820265fc14688bcd1d38",
+      "direct_import_digest_differences": [
+        "Dary.CarryTilt"
+      ]
+    },
+    {
+      "module": "Dary.CarryAmplify",
+      "first": "b85a34425d8f7fafe9d1c4eff306651459c64425c99d071ba54d33520a764e7d",
+      "second": "793fd944dbe4108b3722f829de17e9c776e45001f22bb975c2c3b4ef88ad83d3",
+      "direct_import_digest_differences": [
+        "Dary.CarryLocal"
+      ]
+    },
+    {
+      "module": "Dary.CarryBase",
+      "first": "9f75d0b1bb3de8e3a12f5e661819fff844e98c44351c82370dc713c9cd36a001",
+      "second": "8b417c8beb5a1b56e4647216dfc3bfa9a4a3f9ec2fd6cd5cf606c9d5bd4ccb57",
+      "direct_import_digest_differences": [
+        "Dary.CarryNonstarCenter",
+        "Dary.LeafIncrement"
+      ]
+    },
+    {
+      "module": "Dary.CarryConvex",
+      "first": "36303adfb4d41bcce3b8fa9d5f24745bd70086fdb53c53a90ee4d023c1f5e4dc",
+      "second": "65d4058cb88464c1ed94f629615104fd0c7008ac1e7eddb121645281d0619bc4",
+      "direct_import_digest_differences": [
+        "Dary.CarryIncrement"
+      ]
+    },
+    {
+      "module": "Dary.CarryCurvature",
+      "first": "7a40b836e1c2ae87dc3005d9f0e407a43632261cc44118edc120fe811163af97",
+      "second": "b5dad96f6976256cb1168aad2daa1c9beade59f78c1555b60a325a7dbfefb9e1",
+      "direct_import_digest_differences": [
+        "Dary.CarryProfile"
+      ]
+    },
+    {
+      "module": "Dary.CarryData",
+      "first": "e1d4c352385f7af4de187c14ca9db285f2ce418cad34bec736ea3ccecc66641a",
+      "second": "1e4aad513a821b92d668f541c4c15962325d83bc5868e5cbc66c195c82cb5836",
+      "direct_import_digest_differences": [
+        "Dary.RootFar"
+      ]
+    },
+    {
+      "module": "Dary.CarryDense",
+      "first": "5931566d4911c9260b4c2488c5381c595774dce68ec99d69558e4848f2e58e22",
+      "second": "a672838c76819f470bde2bdd2e920a131271a144cf2ce097182f836277f8c60e",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseBase"
+      ]
+    },
+    {
+      "module": "Dary.CarryDenseBase",
+      "first": "d478ab370a7915699e405b47ae70ea50bb57ff0c143e0dc8d9a76219256ca53c",
+      "second": "89b8533ea46660cc4bf16ee84d604842eeb282d04c032ab10ef8f35d750c2b02",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseBaseRows"
+      ]
+    },
+    {
+      "module": "Dary.CarryDenseBaseRows",
+      "first": "46f6bf156bf2ecbe0f8c718f1455272bb964da1694510079cfd6276909f98984",
+      "second": "62a69433012ca0ff3fd5451916c4a162ddc860b09401b309373ff9e9b0fe025a",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseLift",
+        "Dary.LeafTripleMoments"
+      ]
+    },
+    {
+      "module": "Dary.CarryDenseLift",
+      "first": "e0c02fcd2c2dbd7bfcf1a714f4a3ec8df72568995dd1de10d17c3ab0f30cf8f7",
+      "second": "198f7c56767bb7092337344410f8f61b42705b99f0ffa929f2326fa570263790",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseOrder"
+      ]
+    },
+    {
+      "module": "Dary.CarryDenseOrder",
+      "first": "26776bab73c85467d8fd970f176ee04e41e62b9d805e4b1de83d60091316b635",
+      "second": "f455717d0192e740f724e55d828d4c1f354d0cf423576549c7f047390a977499",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2"
+      ]
+    },
+    {
+      "module": "Dary.CarryDenseTransfer",
+      "first": "18a968962d9afb9d4c6e66d7b83939904283827cc88c1962badd8ceed9a19175",
+      "second": "20f4073c8b7ed2f153ed8e4ab539b2e5b0ab40ce55a32753fe1ced4026ff53aa",
+      "direct_import_digest_differences": [
+        "Dary.CarryDense"
+      ]
+    },
+    {
+      "module": "Dary.CarryHomogeneous",
+      "first": "804bb480bb87375d19c3f1d7c68ca84ac6b67f97831672074cd2e97af86a9456",
+      "second": "2ea09a77ea82bdc35ca17390e3a7a1855230570a366d7aa46f0b2f14aae8634c",
+      "direct_import_digest_differences": [
+        "Dary.CarryHomogeneousPay"
+      ]
+    },
+    {
+      "module": "Dary.CarryHomogeneousFar",
+      "first": "9fc124771bd085b5d6c2ccdaea0732eb40eb52354095ed2519cc4c3583441628",
+      "second": "e21ce7e7f947a67916034880086e18508d85877364cf2ae7e8edcf8c14b81825",
+      "direct_import_digest_differences": [
+        "Dary.CarryHomogeneousGeometry",
+        "Dary.CarryProductBudget"
+      ]
+    },
+    {
+      "module": "Dary.CarryHomogeneousGeometry",
+      "first": "2d1176d730186ff0c02492f18d7cda29eaaaad609946d0b1be7b949c7685ddde",
+      "second": "01674aae57a19dbe34c67a49e46af7f920f97dfed0144dd7e8b33b4c6558ec6a",
+      "direct_import_digest_differences": [
+        "Dary.RootGeometry"
+      ]
+    },
+    {
+      "module": "Dary.CarryHomogeneousPay",
+      "first": "d6bba01f01781d0b50e25fb01650c8be9d5c8c5792aafa74c1fdbc7886e9cd37",
+      "second": "fb8a4a99c10bf3cb5b87eab67b5d093f5bf723d45721264ba62443ce918c7852",
+      "direct_import_digest_differences": [
+        "Dary.CarryHomogeneousFar",
+        "Dary.RootPaidSource"
+      ]
+    },
+    {
+      "module": "Dary.CarryIncrement",
+      "first": "b00801f39dcdef26b2c1fc5020fedfa4220c8f9b410b7bec77e6ed095ed88ee8",
+      "second": "95b28c2fe916ac34c206ef5bea782940bfdd470b831aacfe6dcd5c77b0e341e9",
+      "direct_import_digest_differences": [
+        "Dary.CarryTable"
+      ]
+    },
+    {
+      "module": "Dary.CarryLocal",
+      "first": "1ee7ed4c5795fa18e4613e3df3fa0fa2d90387fc1f813d6b148933547a1216a0",
+      "second": "4ac48c07d56a66f5c293c9d74c197ce6593330d7671e5beac8786dd6a0fc8758",
+      "direct_import_digest_differences": [
+        "Dary.CarryProjection"
+      ]
+    },
+    {
+      "module": "Dary.CarryMarkedSlot",
+      "first": "9bfb3e721f93966a982598b1f00af482a305964261e28a545c4e76dc87a06215",
+      "second": "a0c345a09f52b668d282411db8b5ee9ea9870befd9f25c6ed3c8a226f527992d",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.CarryNewton",
+      "first": "d56e655e683a23d2bda78ac4df77c149c8f77f7c23b57d28d2ff1dd4ed508a7c",
+      "second": "e2a000859f7af8429ace1ce2a7ea632448096c05d9a7ebd5b8bad9e42a0675c5",
+      "direct_import_digest_differences": [
+        "Dary.CarryAmplify"
+      ]
+    },
+    {
+      "module": "Dary.CarryNoncarry",
+      "first": "c7ba99a369eabf4723ef343367ffa4285ba163c26aea27cd4bcefeeac7e80e0c",
+      "second": "38fdbc7653d4ea7f8937975cc45a8d31f0ff21e3dc275ca8a313eb94ada4eff8",
+      "direct_import_digest_differences": [
+        "Dary.CarryAlgebra"
+      ]
+    },
+    {
+      "module": "Dary.CarryNonstar",
+      "first": "38e1925e27c6778e3daca06b4c59f46346ddf3d679dcdb2907d552a9adf4246b",
+      "second": "977ceda5585974343d65ce4318883f9309232a82b7c9417f52dcbf2170406728",
+      "direct_import_digest_differences": [
+        "Dary.CarryMarkedSlot"
+      ]
+    },
+    {
+      "module": "Dary.CarryNonstarCenter",
+      "first": "d3b495f668ad6814befa1192ec362f1c93fb5dd3230f6e622e98ecd13fbb8a68",
+      "second": "36d9d7bab2634420ba5c2f7e38f1a17e49eeede1bbbcd61f080622855f187c8d",
+      "direct_import_digest_differences": [
+        "Dary.CarryNonstarLocal",
+        "Dary.CarryStatic",
+        "Dary.RootFactorial"
+      ]
+    },
+    {
+      "module": "Dary.CarryNonstarLocal",
+      "first": "8773e3bd0097bbee3d998bf48a0bfe408b92a850a893b6ebe07c66681f834815",
+      "second": "5e3bd8cf4a57476781c69e3222af60109d3161dd96c64d37609a37a4d44136a9",
+      "direct_import_digest_differences": [
+        "Dary.CarryData"
+      ]
+    },
+    {
+      "module": "Dary.CarryProductBudget",
+      "first": "796722fb70e546f394c540516ba6cd22df0a6da64eae5f9696c21ba6fa1106fe",
+      "second": "473de81ebc970e43b02845cd8abb00729d6d4dcff6c2a1ed368f5cfde04b09fe",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseTransfer"
+      ]
+    },
+    {
+      "module": "Dary.CarryProfile",
+      "first": "beb4a04bcaec3f9f82476d48c7ee0c6139c45a1ce217bc78209e9f3885044c02",
+      "second": "8dfbf7aab1f9c85fe7af39ee000b061d9c20921ac01c3db6e07784c3b3993161",
+      "direct_import_digest_differences": [
+        "Dary.CarryAlgebra"
+      ]
+    },
+    {
+      "module": "Dary.CarryProjection",
+      "first": "31bdeb69c59a316da6b23b64b7713c931d674a5ffde837e4006125a67f0ff398",
+      "second": "080cd07da8dce478a8c8e8ccef6bd8a248d1ac7676748c72a8eebf1f18567c91",
+      "direct_import_digest_differences": [
+        "Dary.CarryCurvature"
+      ]
+    },
+    {
+      "module": "Dary.CarryStarCenter",
+      "first": "51eaf5090df0525b4a3d6ebad9c8f9cb43d1639b93369e9ef68708c5b23fe6f5",
+      "second": "f0809092c73eabeb7cbdd9da059a7b1e404a72a6a01bf8302448664e04407b82",
+      "direct_import_digest_differences": [
+        "Dary.CarryStarCenterPay"
+      ]
+    },
+    {
+      "module": "Dary.CarryStarCenterPay",
+      "first": "bdcfa9d23e96ab50b6da5561acaef9459bcc9cfd903330f6785d9b3616707b66",
+      "second": "70b45492e2f56f54e2bcb31f0862f92a1b06c1d3526cc8c4ce7a5c792f15024d",
+      "direct_import_digest_differences": [
+        "Dary.CarryBase",
+        "Dary.LeafStar"
+      ]
+    },
+    {
+      "module": "Dary.CarryStarLocal",
+      "first": "1fc76a4389e81bccbc8bc2eb81e36ae83c9cf15e94786dcf5dca815572f988e6",
+      "second": "a56fd826c6d9d2e9fc8fced651317284b5c6034ad11d8f1b2f6bce3898007eb2",
+      "direct_import_digest_differences": [
+        "Dary.CarryStarSlot"
+      ]
+    },
+    {
+      "module": "Dary.CarryStarSlot",
+      "first": "93d2e81c5dc5900e21bbb92389fae123f4b837f7a5d8a9b94ab6f50163858e2d",
+      "second": "7376211fac36506596071db03b6ca1652195ceabe31d616702a0e67c1ae5f6a1",
+      "direct_import_digest_differences": [
+        "Dary.CarryBase",
+        "Dary.LeafStar"
+      ]
+    },
+    {
+      "module": "Dary.CarryStatic",
+      "first": "a54d45a290144966917d93afd73df7d9f9e1dd84ce80cac165fdf7d087302b71",
+      "second": "5c6174300ff54f55b5d00dcbfb65fae42c7b2805c7e0c1dd5faeb65c52a0a39e",
+      "direct_import_digest_differences": [
+        "Dary.CarryData"
+      ]
+    },
+    {
+      "module": "Dary.CarryTP2",
+      "first": "6c09b5423fe2521ce6ebba138b26917237d1ee7c39bcc292a950362330edaca2",
+      "second": "a3d2a73e2d7286ef566ec26c71bd908db4caf65e12b0456d7a7cb1d270609288",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.CarryTP2Cross",
+      "first": "880e0632ffe5a006132ed2165c7379ec66831adba1de95139b21d29fe47418db",
+      "second": "dc495c4019e1f791446932b22dd54901db79b66793db057de6871d6faa8de4f8",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2Rows"
+      ]
+    },
+    {
+      "module": "Dary.CarryTP2Dense",
+      "first": "36a7a0fc46f0e7d657a8e70b826b7b5e4e7fdc126d058f4deb405265ae28e26d",
+      "second": "4c9bb9406653f1ce5905b6f1ad8391d13a87229974c1aaa9c9224d1b2a433566",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2Cross",
+        "Dary.CarryTP2Loss"
+      ]
+    },
+    {
+      "module": "Dary.CarryTP2Gap",
+      "first": "b769fdda408e68d2a8c9925d4ea40f60314b36c3354c606e0b5a20d400c59099",
+      "second": "b878976195ca66a95da134999fce232c2963026ed736398b5624dedff844b546",
+      "direct_import_digest_differences": [
+        "Dary.CarryNonstar",
+        "Dary.RootZoom"
+      ]
+    },
+    {
+      "module": "Dary.CarryTP2Loss",
+      "first": "37129925c2bc5e634c7b827482b07638c9b05676812dac11be81f0997a5df758",
+      "second": "979bef8b0a67bf6faf93e054c2890b0af9bb2b7be43806de0cf3f0c02978f2c7",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2Rows",
+        "Dary.CertTP2Threshold",
+        "Dary.RootLoss"
+      ]
+    },
+    {
+      "module": "Dary.CarryTP2Marginal",
+      "first": "88b8ab4fab12fd051b7544326850b3beee53ef3e9cea1520b08931b90cfb89ee",
+      "second": "84c1bcbcab5679dbb23908d2331cf338d4ac02c1d849e32dc421129907c11b52",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2Gap"
+      ]
+    },
+    {
+      "module": "Dary.CarryTP2Rows",
+      "first": "76626026cdd813a9b85601518112b17ed566cb846d0c8002580caecaaec84572",
+      "second": "f057ad82104b66b36ab80b037729bffca4350daecfd04838c09e773c16eb1650",
+      "direct_import_digest_differences": [
+        "Dary.CarryData",
+        "Dary.CarryTP2Marginal"
+      ]
+    },
+    {
+      "module": "Dary.CarryTable",
+      "first": "0ccd3d2775a762d969ccfa8a7b5f461a90b6f06b25e240edbc6b8fd8c690a380",
+      "second": "294f217539102ae98df90d3c7a8389b82f5f85a46e6900454f053a78bed6c200",
+      "direct_import_digest_differences": [
+        "Dary.CarryAmplify"
+      ]
+    },
+    {
+      "module": "Dary.CarryTail",
+      "first": "b40db6d5f3d23ea8d7288c6106a8e12ed827e9c8b70b9a0e3216bb73fdd8c5dc",
+      "second": "25eea222ff35ed92f2fcdff479913e84e91fad41a1b64c6d96b56f8db7cd534b",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailPayment"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailIncidence",
+      "first": "3be49834fc7404ab7caf809440820fe8722fac3d244e7595e7f12d43d25dac4f",
+      "second": "a9433517fed0083d017d0a5b78f876fa431e68c09ada4f5780d3ec7a8298bd1d",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailSpread"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailPayment",
+      "first": "e5ce974c1e564c39fd6a9a9c8e438ae0fe992f4fa868802267311cdfcdcc8e51",
+      "second": "4d481c4ec1df7dd3b74488e1af459be5efe7deda49fd0fc425667a2704b61951",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailIncidence",
+        "Dary.CarryTailWidth",
+        "Dary.RootAmplifiedTransfer",
+        "Dary.RootGeometry"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailPower",
+      "first": "e4b77f4bcb1518c9db2c3e19a126a16957b787665dee9d11ae54da2f6127914e",
+      "second": "c0fcc0bf3b0b7b205201813e2dfc556fdf2c61626085835ebac31e6794fdf2b4",
+      "direct_import_digest_differences": [
+        "Dary.RootPower"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailRates",
+      "first": "ac6a27d49c32bbea1fcae394a3e8a3796d18418e3f590c040dc37ecd2776bb5d",
+      "second": "3137d17fe98122de5d81617410caa82c617454f427a4a6bbe15078167808ef15",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailSpread",
+        "Dary.CertOuterRoot"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailSpread",
+      "first": "3414cf16a66bebe29bb03b413acec420a2a4f18fe0250e50af4d02a6a4fbf7d7",
+      "second": "4dbdf1d95654e3cecf5e7301ca74d760f272d5c7425770ebbd5b53635134ca13",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2",
+        "Dary.CarryTailPower",
+        "Dary.RootScaleBudget"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailWidth",
+      "first": "c8f1029555d4e81b8a4ce730545dd2834a3660694d4e1ba0092a2f89e8a81a6e",
+      "second": "59cbb28221c90aa88f6eeae9475e3c8b4340f975115442d35320bcdb264018ae",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailZoom"
+      ]
+    },
+    {
+      "module": "Dary.CarryTailZoom",
+      "first": "325ecd3646272d637007a52d98efd2e0d6617980732b96c38bdf2f5fed38b71b",
+      "second": "e3a35cdadd7bb02d6dd9fd16fc95c6de0830906b8694a3604e49896666f3a935",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailRates"
+      ]
+    },
+    {
+      "module": "Dary.CarryTernaryAssembly",
+      "first": "52e7f1aceba58d54bf42dbe3876e0f360a6985479aa584d817f8bd6d6c4ca347",
+      "second": "7040a74842491d432fdfc0e1dfa32bfca21bbd41e4ef83a13742b38a8e7a1c5e",
+      "direct_import_digest_differences": [
+        "Dary.CarryNonstarCenter",
+        "Dary.CarryTernaryRoom",
+        "Dary.CarryTernaryTilt"
+      ]
+    },
+    {
+      "module": "Dary.CarryTernaryCenter",
+      "first": "cc23747269aa58c4a7bb2c50550edcad475363815d985dfec5329e4a4916c46f",
+      "second": "5597ab507a711075f3c96d06f437d192eb9a4113d169779c21d464842eadc3d3",
+      "direct_import_digest_differences": [
+        "Dary.CarryTernaryAssembly"
+      ]
+    },
+    {
+      "module": "Dary.CarryTernaryRoom",
+      "first": "d14289e8f363d23112ad568cada1652a7766bf410f4c4ec80808139bc770d469",
+      "second": "62af1bc8a1a6938f69da98e788d00127940e29fbf9dba4293966abdc04adcdcc",
+      "direct_import_digest_differences": [
+        "Dary.CarryStatic",
+        "Dary.LeafIncrement"
+      ]
+    },
+    {
+      "module": "Dary.CarryTernaryTilt",
+      "first": "14ce37d36c161e469ff12aa16572fe2a598e3577bba814f25cc32eaff41e445e",
+      "second": "ad71a24b161afbf850b10ba54a2dde66e6180db00e20f79f525f32d7bae14fb9",
+      "direct_import_digest_differences": [
+        "Dary.CarryTilt"
+      ]
+    },
+    {
+      "module": "Dary.CarryTilt",
+      "first": "9453987772259b5069379b03d66798bb179ab752bc290763d0982e736a10d70a",
+      "second": "0df813b8e73878f9398953ca79c2db23f4a7b27ab93dbcace2600cd57780e8a2",
+      "direct_import_digest_differences": [
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Dary.CarryWindows",
+      "first": "baa92868806e99d2460f256655cbc2ddb5fe0f75331eb6d5c1a24ef49789e2db",
+      "second": "23520ef9a75191374345b043cca1291604a738a8e8319ed508cc37d42c13502d",
+      "direct_import_digest_differences": [
+        "Dary.CarryConvex"
+      ]
+    },
+    {
+      "module": "Dary.CertCompactGeometry",
+      "first": "670da1db7a8d5508d9b71ed47d0d45889972451b1f180ec9f535ffb591fc4121",
+      "second": "8979ef0b650fc2cc23e41636bd69dd386260b7e2bcc62c22d6dc2923c055ccac",
+      "direct_import_digest_differences": [
+        "Dary.CertOuterGeometry"
+      ]
+    },
+    {
+      "module": "Dary.CertConvolution",
+      "first": "c546f72dab2624bcc45a57a4edc816a94e3a3e6292d719ac3690310ca85aaa35",
+      "second": "61cb2161aa8c9e58e7c8447213379672d20f068c5a38d3748539e731bd20f81d",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.CertEnvelope",
+      "first": "33912fcf824092d01e61361cb2aa87c403285e2a28c28e9b010cf575d95ade0a",
+      "second": "02445228b3d71ba1e4365072a157e5c4ac35652edababda7115f652daedf5cb6",
+      "direct_import_digest_differences": [
+        "Mathlib.Tactic.GCongr.CoreAttrs",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Dary.CertLeadingDigits",
+      "first": "9e635d6ec10acfcd0eab1b1a6e4ca92f784a86ff51ae21eaf2a159aa8e2392c4",
+      "second": "d947d27532ced4be409d423dcd7fbccccb48f4d69331a368d9ea6ab7097125ef",
+      "direct_import_digest_differences": [
+        "Dary.CertStarTilt",
+        "Dary.LeafTripleBounds"
+      ]
+    },
+    {
+      "module": "Dary.CertLowEnvelope",
+      "first": "b9bfd3aee127a7dd5da5981ac96a6670141aa0d0a991830d5250fdb60d693a54",
+      "second": "c79f2198018212cbc183aaad0d8bfc7b653d934040f87a7cccd074d2eeeda6f5",
+      "direct_import_digest_differences": [
+        "Dary.CertEnvelope"
+      ]
+    },
+    {
+      "module": "Dary.CertOuterGeometry",
+      "first": "27b24b52d19b25724a4ff2fe74d1d97aa6342c03d51f838948b41893797a760a",
+      "second": "3939ab4d6b30cdf2cff24baa92e74ff0b968450e09dbe42832386bcd81e65aef",
+      "direct_import_digest_differences": [
+        "Dary.CertLeadingDigits",
+        "Dary.RootScale"
+      ]
+    },
+    {
+      "module": "Dary.CertOuterRoot",
+      "first": "bdf4c3b112495c01e40a21903d537876a32640b7dc12c8ba4800bd2d5bfefcd0",
+      "second": "9ebeb9b1be84cc26e3559ed224138db39341cf53bd1c947f59bc52688a00e5db",
+      "direct_import_digest_differences": [
+        "Dary.CertOuterGeometry",
+        "Dary.RootScaleBudget"
+      ]
+    },
+    {
+      "module": "Dary.CertPatchSource",
+      "first": "a4527afcf87ea100053b3675c200ba51c5b95145ed389d040e0070d9b4accde0",
+      "second": "8a891219ccf24228b7dfec2002675a145a14363eaee78e14b9c41ef0cad8b3ac",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.CertRoomSource",
+      "first": "47d83bf2b73884bca9e7c0ddd3faae662796b80d19bf5b7a7f802408c962ad12",
+      "second": "a28d03768fe1cb687234d6402927b1d3887c9e4061583df749b7f40423c00986",
+      "direct_import_digest_differences": [
+        "Dary.CarryProductBudget",
+        "Dary.CertOuterGeometry",
+        "Dary.RootGeometry",
+        "Dary.RootMultiscale"
+      ]
+    },
+    {
+      "module": "Dary.CertStarTilt",
+      "first": "f5f4c1cb6fd714e2a9fbdb19c422308957fdf423bc03b2eb9a6ac1c5f04c4585",
+      "second": "3c8b16137a89f99f6b76902f6d34b03aedfbc9bf60f2c0abb1d5c68e457c2cba",
+      "direct_import_digest_differences": [
+        "Dary.LeafStar",
+        "Dary.RootPower",
+        "Dary.RootZoom"
+      ]
+    },
+    {
+      "module": "Dary.CertTP2Cutoff",
+      "first": "b0afb67cb69a9bcadd79b8d448f382667479a86b87f06a9062895b7e3cc63624",
+      "second": "9fd1e500e864c8fdca9f9bebc32c2113a23ea647154159d222cd2d2b30a26f4a",
+      "direct_import_digest_differences": [
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Dary.CertTP2Reduction",
+      "first": "96d4e876051ce73e0f392d96b7bb99f050fb91f707da343e977fb167f7ae2a9d",
+      "second": "8ab9a0a88b379eff979b8b9703262e3857133aed84b1b8bb2c46aff25e8ee4ed",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.CertTP2Threshold",
+      "first": "b1f0ac6c98784d6619ea332a0b2ec2c5a57e6af8120bb12bea9b52a418a45886",
+      "second": "50dd23274e466ccf251d6482c5de264a7186ad3484dba4716e5d6af13dea27b3",
+      "direct_import_digest_differences": [
+        "Dary.CertTP2Cutoff",
+        "Mathlib.Data.Nat.Factorial.Basic"
+      ]
+    },
+    {
+      "module": "Dary.Far",
+      "first": "c711cf25a0047923d0563887eb0454ad2f2e89a5163be5ec26dd7fb074550435",
+      "second": "280f8fefaf9ed5e6554e101f2f9b8755ccd318984b2cc5509fa68e7928b9884c",
+      "direct_import_digest_differences": [
+        "Dary.ProfileEquations",
+        "Mathlib.Data.Rat.Lemmas",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "Dary.LeafAlignment",
+      "first": "5d55d62a5468ba3c85550167dd04e3f7a2f929254d7c8cd39d5d4c43d697f779",
+      "second": "30840c41ba03dda15e57e377ac3f1049058578cb3e4321b2edd80c569a736ea8",
+      "direct_import_digest_differences": [
+        "Dary.CarryConvex",
+        "Mathlib.Tactic.SplitIfs"
+      ]
+    },
+    {
+      "module": "Dary.LeafCherry",
+      "first": "c060eb21fbfc561082eb91d5cbbf50e7752250e5c0ffe760410306fa6669dbe9",
+      "second": "5e2d38f8e4df819676f8356ac9eb6cd2b1f4ab6c944ae65451591b2c9502bba6",
+      "direct_import_digest_differences": [
+        "Dary.LeafStar"
+      ]
+    },
+    {
+      "module": "Dary.LeafCherryTransfer",
+      "first": "68a44b2786895f185998e2928ce4a50cee7003f6c631fa62a2cdd88b046cb81b",
+      "second": "204474a9b1444427abed432fa4172668ca75b52d8e3ada6754117e7b9f6ecbbb",
+      "direct_import_digest_differences": [
+        "Dary.LeafCherry",
+        "Dary.RootFar"
+      ]
+    },
+    {
+      "module": "Dary.LeafClone",
+      "first": "f21fe183dc75f8e352e1347591e00966249b43081cfb622d2c76b311b9d59396",
+      "second": "8c44bb8b4d55bea1907fdbf98ad19f4e347f1f13a459acfd09020234489ba073",
+      "direct_import_digest_differences": [
+        "Dary.LeafGraft",
+        "Dary.LeafIncidence",
+        "Mathlib.Data.Sigma.Basic"
+      ]
+    },
+    {
+      "module": "Dary.LeafDisplay",
+      "first": "42e5f36e876a995e8cedc88a305ee545e610615479a0dbac2489adbe96c02745",
+      "second": "307e27f673cfa703082de452651f8226a9715a5c5db81cc662fcfad493666c9e",
+      "direct_import_digest_differences": [
+        "Dary.TreeCompact",
+        "Mathlib.Data.Sigma.Basic"
+      ]
+    },
+    {
+      "module": "Dary.LeafGraft",
+      "first": "fdb534a32ab4f7726aefecb066f2b74508bb0eb5168e32a3c86848b28cac28ad",
+      "second": "7a04fee33ed20f274d2633cb1c161b7f1bce3711ef9aa65fd87a57e8b21b14ad",
+      "direct_import_digest_differences": [
+        "Dary.LeafSingle"
+      ]
+    },
+    {
+      "module": "Dary.LeafGrowth",
+      "first": "b7c80757be0ffe0fdaeae956afe51817ab93f86c738bf3e70fc7ca5b6c529fd0",
+      "second": "c9b95bd3d407c8461a9fc2bfd85072c2c0faaae6cd4325caa3e5cc762ff23200",
+      "direct_import_digest_differences": [
+        "Dary.LeafClone"
+      ]
+    },
+    {
+      "module": "Dary.LeafIncidence",
+      "first": "d61e46ce38575467eba7a1bd71c885c64493c3552b901c03ea01d6b547523794",
+      "second": "27926b4b5e263349bc6d738f02b5d76a7b5692941b9ba51842a0d8edaeb46621",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize"
+      ]
+    },
+    {
+      "module": "Dary.LeafIncrement",
+      "first": "587a38847a15d753e2afc4fa308ff300cc742ba892fa8a25547255b614da261e",
+      "second": "0808e464e7795725f50bd8f4024101d3c0d232c3da18c179439e79406321b6da",
+      "direct_import_digest_differences": [
+        "Dary.Far",
+        "Dary.LeafAlignment",
+        "Dary.LeafPair",
+        "Dary.RootStarAlgebra"
+      ]
+    },
+    {
+      "module": "Dary.LeafInduction",
+      "first": "a04cc6eec5ba64bea0dab03e721ff3d61cada155c55f3b7c4632a488007c8fe1",
+      "second": "c4c21c97cc9ccedfa8efa45c91fbf0a072b5ac87810a73c5f99e59b469fc6461",
+      "direct_import_digest_differences": [
+        "Dary.LeafGrowth",
+        "Dary.LeafPair",
+        "Dary.RootNumeric"
+      ]
+    },
+    {
+      "module": "Dary.LeafPair",
+      "first": "20a885590c91cbd656108f4407d8cf2f3e5fc119a4627d9c27d78c8d3ca76917",
+      "second": "0e10abe0c174e06475afae3ddd2fb6075844182b98670be7e59f2c46649266fc",
+      "direct_import_digest_differences": [
+        "Dary.RootReduction",
+        "Dary.StarHost",
+        "Dary.TreeCompact"
+      ]
+    },
+    {
+      "module": "Dary.LeafRestriction",
+      "first": "ecda6cc986c80666e3e332ae13e228e611ed5c4a461b0729e60db5d5d6e88de4",
+      "second": "c3731ecf26cd71f0d6adac4c9f1b9d7abed4d617517bc6afa047e3b12f7a7ff9",
+      "direct_import_digest_differences": [
+        "Dary.TreeCore"
+      ]
+    },
+    {
+      "module": "Dary.LeafSingle",
+      "first": "d97750d7ac203773d77a90ceb27b6c667f215fe6c4a6f99a041986899d65096a",
+      "second": "785dcd3b9b4d0c9377e140f1a9068902e22bf22a36fd4d27c4c1bf9c9638bde5",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize",
+        "Dary.TreeEven"
+      ]
+    },
+    {
+      "module": "Dary.LeafSize",
+      "first": "6e5da7df4203067e74e958986a980a10ba821ad3d9bdd16ff7ae90a6e684d3ea",
+      "second": "33bcac874625a362e58443a134446087396e4419d16c063c8b75dfcf8eb96eb5",
+      "direct_import_digest_differences": [
+        "Dary.LeafRestriction",
+        "Mathlib.Data.List.Nodup"
+      ]
+    },
+    {
+      "module": "Dary.LeafStar",
+      "first": "e83043917f250c7b05d97853054606301977194383fbbabc01627ac774cdc64b",
+      "second": "46be61454bfddaa352a9818fba7b1329a2fa969626b00d1216d634b666882583",
+      "direct_import_digest_differences": [
+        "Dary.LeafIncrement",
+        "Dary.LeafInduction",
+        "Dary.RootStarPayment",
+        "Dary.RootTransfer"
+      ]
+    },
+    {
+      "module": "Dary.LeafTernaryBoxes",
+      "first": "fae5ccb2541f8fbb5fa4fd3f0ad3266d7eddcaa8774b18de24b799c0e507ab43",
+      "second": "c505d2747a85685fc669f10b0c1aa08cd93a1177d5512ccc56f06ede0ab862cb",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.LeafTernaryEndpoint",
+      "first": "ddc100ecb47ddade5519dd78756777a002c703f2ac26404fca03769dbfcc8bb5",
+      "second": "eaf0e3c9f7d8eab7260a34133397f0be44c6551694a471e1c7f5f4c1943cd209",
+      "direct_import_digest_differences": [
+        "Dary.RootAmplifiedTransfer",
+        "Dary.RootGeometry"
+      ]
+    },
+    {
+      "module": "Dary.LeafTernaryNear",
+      "first": "2be26fb6a42974bc9f84b15fc704b242bde708ad3bd6e907953d501404298d8f",
+      "second": "6e428db76f3d42139612642872d15ced96a8505a86c2434ec50e78c7c05a460f",
+      "direct_import_digest_differences": [
+        "Dary.LeafTernaryPay",
+        "Dary.LeafThirdNear"
+      ]
+    },
+    {
+      "module": "Dary.LeafTernaryPay",
+      "first": "e9757d282cd7d76f69bcdae5e9571e54e8a4712fa7b2765e34a24a77cb2cfac7",
+      "second": "94213bcd0ca8c098da197aa00a0b953696f09aa91ba0572bce5cedfdc5d8ec72",
+      "direct_import_digest_differences": [
+        "Dary.LeafThirdCurvature"
+      ]
+    },
+    {
+      "module": "Dary.LeafTernarySeedTail",
+      "first": "f5297714d0230d7bb78447fadc50c69663a7eee63b3a494d3f0648c750772f1d",
+      "second": "702cb1630f49e128cbf8664e82721110c47842da5f67a5cb684b3256b81e3e86",
+      "direct_import_digest_differences": [
+        "Dary.LeafTernaryEndpoint",
+        "Dary.LeafTernarySpread",
+        "Dary.RootRelative"
+      ]
+    },
+    {
+      "module": "Dary.LeafTernarySpread",
+      "first": "ebd63d69967aa9b1f54061a193c5d850b92b570deadc74a0a06132c24f0a2bb6",
+      "second": "38de752d8c0dfcd9636ffa2377eda1b8e3ed061088fecd421db7b07c1ffbe7d6",
+      "direct_import_digest_differences": [
+        "Dary.CarryTailPayment"
+      ]
+    },
+    {
+      "module": "Dary.LeafTernaryWide",
+      "first": "c3b5a07b1efe5a3a44e720238359eb5d2db80978b19f7e6d5bee8e714ac94f43",
+      "second": "96785b02ecbf595a26db38d4866cdd9ff83fd9f4f18d3a2e8d3b0e93b17e58c9",
+      "direct_import_digest_differences": [
+        "Dary.LeafTernarySeedTail"
+      ]
+    },
+    {
+      "module": "Dary.LeafThirdBlock",
+      "first": "d0454494caf7c81b943558ac24ebd0d826f6a623a5522380bac0feb2c54cc5a5",
+      "second": "8696d6a78200329afd1663969aff8b2c0e02512a28b690403d1de06d0f8c312d",
+      "direct_import_digest_differences": [
+        "Dary.LeafThirdNear",
+        "Dary.LeafThirdSmall"
+      ]
+    },
+    {
+      "module": "Dary.LeafThirdCurvature",
+      "first": "5acb0fbd9ba7f4add4c92673416954607a69e015c55570685a7747515064b760",
+      "second": "64922b82c3fab4ef9d5d9a249ff73bfd8eeea1f0962f7a5562a3999f50624374",
+      "direct_import_digest_differences": [
+        "Dary.LeafThirdEnvelope"
+      ]
+    },
+    {
+      "module": "Dary.LeafThirdEnvelope",
+      "first": "4047a26e23f7d6e525c6193e9edb367d29a70c682e92651e74f2dccfe23c01bc",
+      "second": "4c0a8ea77d89b2f15f3c791b8a7e5524395b77b003cafd998982f31605464bd4",
+      "direct_import_digest_differences": [
+        "Dary.LeafThirdPay"
+      ]
+    },
+    {
+      "module": "Dary.LeafThirdNear",
+      "first": "bed5c8435b81c09c27ff1162c0fe351a7fd49bbfc8944d5f7954fba8b18ac7b7",
+      "second": "f46253d7e50a92d87ec4dd228ee9324fffdeb7914d5b0608ccbc1fe4fa4ceb52",
+      "direct_import_digest_differences": [
+        "Dary.LeafThirdCurvature"
+      ]
+    },
+    {
+      "module": "Dary.LeafThirdPay",
+      "first": "50a29f1899b32e181a9e6dcec93ec5d25ee7285db9601900db6d4b079a4afa35",
+      "second": "47fabb54587525a3986bc226ee94ab097773097c1b082fddd9b2febfeae2bd31",
+      "direct_import_digest_differences": []
+    },
+    {
+      "module": "Dary.LeafThirdSmall",
+      "first": "71435bccaec08b8571a323f369e8ebca19e0667a948adbc0806ce2a0b5c49364",
+      "second": "ee848382a39a96cb853656274c96ea72fc3d5b94c86ef66c124ffeb4f97f81b9",
+      "direct_import_digest_differences": [
+        "Dary.LeafThirdPay"
+      ]
+    },
+    {
+      "module": "Dary.LeafTripleBounds",
+      "first": "10f441bac0b062537526ee0e9f7784336473b3b90f22146f0dbf067aed593d4c",
+      "second": "6ae7a2c0a4ebf0835d7cccb82fcd87af17118af3b3a23b6bf30a9eaa7bd77cf2",
+      "direct_import_digest_differences": [
+        "Dary.LeafTripleMoments"
+      ]
+    },
+    {
+      "module": "Dary.LeafTripleCurves",
+      "first": "ba2150b188af13b68e8c62a91cfb9def21b81360db784c65f9df831249db21e8",
+      "second": "910bddc43f80832025cadb9c3ba99a88abc335a95771f3ee5d51e2066cfa0b41",
+      "direct_import_digest_differences": [
+        "Dary.CarryBase",
+        "Dary.LeafTripleBounds"
+      ]
+    },
+    {
+      "module": "Dary.LeafTripleMoments",
+      "first": "0d500f796a8caf9de8ddd5df67feaa8eb845963b88e033d5653fb43d4f7fe143",
+      "second": "87657f958c51476e4d4d4f1ab2fedbe09a5f7d583c8b2df5667ca89a41539ab7",
+      "direct_import_digest_differences": [
+        "Dary.CarryAmplify",
+        "Dary.LeafCherryTransfer"
+      ]
+    },
+    {
+      "module": "Dary.Profile",
+      "first": "2329bb38ab501f8eff2737c9ed22b8e8948382f991734e1e59f2cb7ef8d64d8e",
+      "second": "5f2722a809654655383af25a432608675d4c8e0980eea41b1764d62da1a44d2a",
+      "direct_import_digest_differences": [
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "Dary.ProfileEquations",
+      "first": "40e5041bc2b928403abf474edb6819cc4d5aa5d44f2956b26508364b934d42c4",
+      "second": "da7ab30116ee31efb6430bfa594cbcfa1bbec02febd58057e39934639c007c2a",
+      "direct_import_digest_differences": [
+        "Dary.Profile",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Dary.ProfileFuel",
+      "first": "7ecd997d295fbe64ea2ae8abd17f7c354b828506a7e37f80fc0662888f044719",
+      "second": "43076abcc322144eec93027d2dd2f3b5d1d3e922c0d711ea3ee86be9f8c3eb32",
+      "direct_import_digest_differences": [
+        "Dary.ProfileEquations"
+      ]
+    },
+    {
+      "module": "Dary.ProfileTable",
+      "first": "82601c5cf44fb05151b43c1c4f6c65d8fc1023dfb5d74f435b340d9fee05fa5e",
+      "second": "aa3552c9922439bfd18750654029288f2c840b36a2ca5cab7dacef1ecbc659f4",
+      "direct_import_digest_differences": [
+        "Dary.ProfileEquations"
+      ]
+    },
+    {
+      "module": "Dary.RootAmplifiedTransfer",
+      "first": "26de6efcf84c701bc7dd26fba7661bcc8418d9fb05e4d45f4019fd56103bff9e",
+      "second": "1746d11a1f7863cadc1c4b7487bae8b5501866f00c539fb49c0baacda1a56eef",
+      "direct_import_digest_differences": [
+        "Dary.RootNormalizedPayment"
+      ]
+    },
+    {
+      "module": "Dary.RootBoxes",
+      "first": "270760fd522b0f9fc6d48a940721ef29d4f434d9032aa178262b35f718fc470d",
+      "second": "fdbd0d4033eba7e4086dac7163ddf5b9a0495797262afe095bff0184d22c8b4d",
+      "direct_import_digest_differences": [
+        "Mathlib.Data.Finset.Card"
+      ]
+    },
+    {
+      "module": "Dary.RootCoefficient",
+      "first": "2e65812604a33aa8616f3a191213d13a33fdb401e523680707c8da4836712234",
+      "second": "0463891868bc1ec9d673ac7aa85c4aed44a01c333358f90e2b1cf965f8fbe9a8",
+      "direct_import_digest_differences": [
+        "Dary.RootPaidSource"
+      ]
+    },
+    {
+      "module": "Dary.RootCompact",
+      "first": "54694c9456934f4d3f583958595e4fced4f2c3f15a8e8b45b7122db66b99a83c",
+      "second": "9487c89ddb4bc3f3b7ff4748973dca545f699b8c4e59b7c26f1e68c24734c33c",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseTransfer",
+        "Dary.CertCompactGeometry",
+        "Dary.RootAmplifiedTransfer",
+        "Dary.RootFreeTransfer",
+        "Dary.RootTerminalCredit",
+        "Dary.RootTerminalScale"
+      ]
+    },
+    {
+      "module": "Dary.RootCompactRoom",
+      "first": "4905c373dbdba1c6623829ddeb32bb1738f6af5a09bd1433c87b4c5f07972cbb",
+      "second": "270abbc07b8424b59539ed90f0b60baa3a4c80f4e83cc61a7ac48687de006727",
+      "direct_import_digest_differences": [
+        "Dary.RootCoefficient"
+      ]
+    },
+    {
+      "module": "Dary.RootCoverage",
+      "first": "460db7e7fefbf3b6e77a186f067f58af5d60f600d9d1f7500dce422ab1dc0e6e",
+      "second": "edc6392ee620c6d91549e37ee0c661e571894f9841c9613aab7766270082c41c",
+      "direct_import_digest_differences": [
+        "Dary.Binary",
+        "Dary.CarryHomogeneous",
+        "Dary.RootCompact",
+        "Dary.RootOuter"
+      ]
+    },
+    {
+      "module": "Dary.RootDilation",
+      "first": "fbd415c11aa30c43ccfa688b44875256002e0c6fbd68945ae076bb4680de01c3",
+      "second": "bbf410db806e0fcd574fb323a1444128f955f19787819100a9ed3d195a12d4a5",
+      "direct_import_digest_differences": [
+        "Dary.RootBoxes",
+        "Dary.RootFar",
+        "Mathlib.Logic.Function.Basic"
+      ]
+    },
+    {
+      "module": "Dary.RootFactorial",
+      "first": "058b9d10f36aec63054d328225d65e65f9f5b5cbe61e174769c0343be854c272",
+      "second": "ff9ea4b90132a2a8c65aadfbb79ec1d6da2d1b69c84232707d285ae4df33bdee",
+      "direct_import_digest_differences": [
+        "Dary.CarryWindows",
+        "Dary.RootNumeric"
+      ]
+    },
+    {
+      "module": "Dary.RootFar",
+      "first": "d028959493ee2daf6a86b728f6781ea31d13b6844d00f85bb5a2266d26ab5933",
+      "second": "87d018fc345a11efee0503b4f56c6fc53478042406e842dde45d4eec71313b66",
+      "direct_import_digest_differences": [
+        "Dary.Far",
+        "Dary.LeafIncrement",
+        "Dary.LeafInduction",
+        "Dary.RootTransfer"
+      ]
+    },
+    {
+      "module": "Dary.RootFreeTransfer",
+      "first": "c8b87a9d21be34912599439ee37635f82e13b088b0648f43b72b50fd6f66879e",
+      "second": "28eefd9dd297c47b348464bc3bfebbfbc299e982216dcf3ae859814476cb52a5",
+      "direct_import_digest_differences": [
+        "Dary.RootPaidSource"
+      ]
+    },
+    {
+      "module": "Dary.RootGeometric",
+      "first": "9f5cd6292339de857595439112374de41bc055f1cc5b7101e791cda0738dfb96",
+      "second": "360feccf257541338b81ef557376d847f1e6128faf395efa75a56a0f759e0113",
+      "direct_import_digest_differences": [
+        "Dary.RootDilation",
+        "Dary.RootFactorial"
+      ]
+    },
+    {
+      "module": "Dary.RootGeometry",
+      "first": "e1c9c4b1277e8d620d937d7f135e48cdc45ab4ad2d6204cd6322498393da1ffa",
+      "second": "a8f4fe0004abb4be000af4b9f5a18818d866ebbdccb4bb1cc7eb563a295f50a6",
+      "direct_import_digest_differences": [
+        "Dary.CarryStatic",
+        "Dary.RootScale"
+      ]
+    },
+    {
+      "module": "Dary.RootGrowthScale",
+      "first": "809fa7b50d1f61759da8f5b2376a6479f63e0ff8c7f5f8ac6e3481d15ddeffa6",
+      "second": "819c371b66fdfac59af80ca2749fb8ae9afd6c70957c8c0abdcf8f7e7f80ba2e",
+      "direct_import_digest_differences": [
+        "Dary.RootScale"
+      ]
+    },
+    {
+      "module": "Dary.RootLoss",
+      "first": "c1a0c1aba255ae7d0276833add46d8717fef44cfe2ed68b94d4bc7069a77c774",
+      "second": "b2a5fa382909be944c2ac2422e3d46272da21f722fe98ba83b2aa52ccd3cba4b",
+      "direct_import_digest_differences": [
+        "Dary.RootGeometric",
+        "Dary.RootPower"
+      ]
+    },
+    {
+      "module": "Dary.RootMarks",
+      "first": "892878ac8a1ba375948f0420134ecf9426b8be2505406bf61e7f4a5e2398eea5",
+      "second": "db360856d36e75029a2406401b1348a506db544af3dc51e18b7ac3f9b3e55cfd",
+      "direct_import_digest_differences": [
+        "Dary.RootSplit"
+      ]
+    },
+    {
+      "module": "Dary.RootMultiscale",
+      "first": "42a1d939bd994109059d2eb81de11cd7dc32dab12b723e6d9f7486d242e7d551",
+      "second": "235ad2221ad67fd81de8f1de3c4739ec23ba64c4cc9346d9d5533df20126aa42",
+      "direct_import_digest_differences": [
+        "Dary.CarryTP2",
+        "Dary.RootGrowthScale"
+      ]
+    },
+    {
+      "module": "Dary.RootNormalizedPayment",
+      "first": "9004a86c3ca53ddd433ef2560dbef3491fde0bad0afe94d34fdee9016648fe90",
+      "second": "d1929dfda188dc6bb7786882e4b86c95c37727c596759f2ecec82e7e91b1dd79",
+      "direct_import_digest_differences": [
+        "Dary.CarryProductBudget",
+        "Dary.RootCompactRoom",
+        "Dary.RootGeometry"
+      ]
+    },
+    {
+      "module": "Dary.RootNumeric",
+      "first": "a9134a003bfe8594bfb1c101b90870f9c1e0ca5eeb02d3f45be2bf9c748ff1ca",
+      "second": "39c9b76496222646a963f16729ab744cc36f1f7e8e347ff0d18f92d7f00a02e4",
+      "direct_import_digest_differences": [
+        "Dary.RootProfile",
+        "Dary.RootReduction"
+      ]
+    },
+    {
+      "module": "Dary.RootOuter",
+      "first": "b7f4d66ba007f89b3befa348017b6bc9dead3129cdf3983d560030a1f223c647",
+      "second": "d7a67acea31f21c35eea3e75e8d7bc04f06139a39dd31aba34ecbaf0077e760c",
+      "direct_import_digest_differences": [
+        "Dary.CarryDenseTransfer",
+        "Dary.CertOuterRoot",
+        "Dary.LeafThirdBlock",
+        "Dary.RootAmplifiedTransfer"
+      ]
+    },
+    {
+      "module": "Dary.RootPaidSource",
+      "first": "09aab51cc6092290190682c33b3e59b8d39f00fae6839650da79912627a81277",
+      "second": "fda17b085a53877562cf1a28320cecc4435c2d00efe2cf3c2f0cf6786b6f84b4",
+      "direct_import_digest_differences": [
+        "Dary.RootMultiscale"
+      ]
+    },
+    {
+      "module": "Dary.RootPower",
+      "first": "f90e85f836b16aacf866965f3501a9c0429fca59f086f7076d3ccc34b68eef2c",
+      "second": "15004089ec6776ed95683fb5cc08bf6a18c6daed9761bbfc1329bc26abb4c4b2",
+      "direct_import_digest_differences": [
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Dary.RootProfile",
+      "first": "051c7bc50cddfa862a0fb8422ad68f9bf2c437e1f9ada40408f19868d6b1a42c",
+      "second": "7c0a553a8f130ee6a30e38c72a6d6f2fe3481fc402b2514b1256e9146a0afcb7",
+      "direct_import_digest_differences": [
+        "Dary.LeafSingle",
+        "Dary.ProfileEquations",
+        "Dary.RootMarks",
+        "Dary.StarHost"
+      ]
+    },
+    {
+      "module": "Dary.RootReduction",
+      "first": "09b6155fcdab2c83ecb9e29642f1ca491c6293c382173e4dbcba0f30d7539926",
+      "second": "28a42cecfe091d170a84a486b707a599262f7682f6effd744bf8892a6e367357",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize",
+        "Dary.RootSource",
+        "Dary.TreeEven"
+      ]
+    },
+    {
+      "module": "Dary.RootRelative",
+      "first": "4eecd4002a89d66968de48ec5c85dc737006f3993e9cd0e6a19c1a802b68cbd8",
+      "second": "5df7a7a0435b3ff7ec2be1068c8e94b9df9eae3de3ae591a17d067f9cf82718a",
+      "direct_import_digest_differences": [
+        "Dary.RootMultiscale"
+      ]
+    },
+    {
+      "module": "Dary.RootScale",
+      "first": "65fed0ba8e6fd3b0286f8e5d3c1115dc59c0d3762a381f791020ef78413f4e03",
+      "second": "0a0331ae6014f30e00b40e0d79976ceac48e8bbc7e10f90b5c9dc291a468c1b8",
+      "direct_import_digest_differences": [
+        "Dary.RootLoss",
+        "Dary.RootZoom"
+      ]
+    },
+    {
+      "module": "Dary.RootScaleBudget",
+      "first": "640fa9a4c4f3be8d7cc26161f7b465bca407cc6118cf8247319a7642b5f677c0",
+      "second": "3373b3a04baf4b9f2cf465520b437fb4d2081ea9c3fc8a11e2b3e3ef669207c1",
+      "direct_import_digest_differences": [
+        "Dary.RootMultiscale",
+        "Mathlib.Data.Nat.Factorial.Basic"
+      ]
+    },
+    {
+      "module": "Dary.RootSource",
+      "first": "1915ae2c3cd2b1e29203b5b67ab3f7f7c7dc5078006ff4347e2eca7dc8d120ff",
+      "second": "a9a16ef9025f6f83a9ad10a0a4d94dd8b80125744461b98d269bdd679e5ce842",
+      "direct_import_digest_differences": [
+        "Dary.LeafRestriction",
+        "Dary.RootBoxes"
+      ]
+    },
+    {
+      "module": "Dary.RootSplit",
+      "first": "e9c6dbc430bb3fa2e48f6e6aa33c7e5416d78e3059531b1d7cf726a0eb7a4618",
+      "second": "c0c56553fd6a083f5cc1e17adf048f5f59a8620b55d8d0886bf8e34c7616b320",
+      "direct_import_digest_differences": [
+        "Dary.RootWeights"
+      ]
+    },
+    {
+      "module": "Dary.RootStarAlgebra",
+      "first": "5ea7647c4dda91f9f42973c0cb0ae14569bf5cfe738d0299d539c82c49bb4081",
+      "second": "66f3714208f6d20d84dea487137ea0f1047109707052b35180fb62fb80939121",
+      "direct_import_digest_differences": [
+        "Dary.RootNumeric",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Dary.RootStarPayment",
+      "first": "a69f4a7ec3f386425e8fe9f81d611b05a490928defb5ddbf6ffe6e1d96488e37",
+      "second": "13fecc23128ad5c200c0d52183bf50f46f5844d3c3171f93606e0d3b2b0ac321",
+      "direct_import_digest_differences": [
+        "Dary.RootStarAlgebra"
+      ]
+    },
+    {
+      "module": "Dary.RootTelescope",
+      "first": "036465e1036de3b28bec458b77a07762dfb095b2ffdd3a4dbe1d91076cb44ab3",
+      "second": "f0956f8f70ca68a0caee33b36f8c5c950eeabe82c31c5486020313e33d56b0c8",
+      "direct_import_digest_differences": [
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "Dary.RootTerminalCredit",
+      "first": "6f08f27d942a3159999b5ae7fe576feacce6dc6c5aec75f841f1c1c9fc4dc7c5",
+      "second": "c802973502641922e7e486a71a8978682596b5f11ba1876b905746825602efcc",
+      "direct_import_digest_differences": [
+        "Dary.RootGeometry",
+        "Dary.RootScaleBudget",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "Dary.RootTerminalScale",
+      "first": "05f97e875d05fc1d7f81b1c89950db6592e68720fdb119948d2ecb72ae8ac0da",
+      "second": "f74e45529439ff11f8c3e87eac090f0e0f3de09a7f769802c4ab4c7c214ff66a",
+      "direct_import_digest_differences": [
+        "Dary.CertEnvelope",
+        "Dary.CertOuterRoot",
+        "Dary.RootRelative"
+      ]
+    },
+    {
+      "module": "Dary.RootTransfer",
+      "first": "bc27c2f001b6c923ec3dca26b465ec429c724e0efe58c35f5854d6d8deb4fac9",
+      "second": "d99018a1e8f8e8a36da0f2c0bf15e13e26ad7d61cc9208ee3edfac07b3c80253",
+      "direct_import_digest_differences": [
+        "Dary.CarryTable",
+        "Dary.RootNumeric"
+      ]
+    },
+    {
+      "module": "Dary.RootWeights",
+      "first": "8e301b36738233e0d3b3a60d2ab14f752e8593a4b5ab8ab137f140decac347ae",
+      "second": "7b62775981b52f685c34b916c7f41626bdd7c93772c64ed5bffdedfb2768da9e",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize",
+        "Dary.RootSource",
+        "Dary.TreeEven"
+      ]
+    },
+    {
+      "module": "Dary.RootZoom",
+      "first": "e3899c111f3d4e31cb09572cb4a8ef94f1f7870c5456b31e410a7e9088de13a3",
+      "second": "daf548c19b27823103f71f83c1427dc3833ea92bc11a031e5fc673dec0b69ed8",
+      "direct_import_digest_differences": [
+        "Dary.LeafIncidence",
+        "Dary.RootFactorial"
+      ]
+    },
+    {
+      "module": "Dary.SourceDensity",
+      "first": "6bc95d8b0cf757de9396524dc5de27c9beb6ea05d6f9761bd8aaaaf78e6c0ac5",
+      "second": "aeccc0d2e8f5230ece054ce2fabec26fc8fcbd24d1ae1b0eca8ad4dfceec422b",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize",
+        "Dary.TreeEven",
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Ring.Cast",
+        "Mathlib.Data.Nat.Choose.Basic",
+        "Mathlib.Data.Rat.Lemmas",
+        "Mathlib.Order.Bounds.Defs"
+      ]
+    },
+    {
+      "module": "Dary.SourceSelections",
+      "first": "5302841c2504aa0aab186bade5d224fddac09cb4f0dac004a832220cd53a6392",
+      "second": "2c39cf053b2faa55a4fa6f74f2a5d81581d6e62cb353b7b1fb86c965868ec612",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize",
+        "Dary.SourceDensity"
+      ]
+    },
+    {
+      "module": "Dary.StarHost",
+      "first": "12c51b5ca24ed006e4de810c58b9f21f89828d00a6267a87c1fa666a5ed0cd72",
+      "second": "165e66500c5f2b44f63f27b28286ed5e1288379325cc174c6f938c8450f5b03c",
+      "direct_import_digest_differences": [
+        "Dary.LeafSize",
+        "Dary.TreeEven",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "Dary.TreeCompact",
+      "first": "f664061c3d74492856c0f18d054c13f6efb8f955fee6242c0c9a1d25eefacf41",
+      "second": "085cdd3b6f95cda2c32b9b7455c64aae41ba9ae0784cbbf38a35042b831fb978",
+      "direct_import_digest_differences": [
+        "Dary.LeafSingle"
+      ]
+    },
+    {
+      "module": "Dary.TreeCore",
+      "first": "b694c24fe7cd9a8caf040da17c87e0a9b61b09b62156bde10df6f2b6300f4b8c",
+      "second": "d86d4427a4c58a581621c2cf8a18880d0d4361274de41094cd1e2f0cfc5ddf81",
+      "direct_import_digest_differences": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.List.Perm.Basic"
+      ]
+    },
+    {
+      "module": "Dary.TreeEven",
+      "first": "7c5548a2418ce7b8cb5dfe0b1bb2a3215b0bbb006763069e8c816bd6c7db612b",
+      "second": "763d97cea520ed7aeef441eb585642b3ad71fd8f9f2a71f3cf4954187806ee3c",
+      "direct_import_digest_differences": [
+        "Dary.Profile",
+        "Dary.TreeCore"
+      ]
+    }
+  ],
+  "top_level_object_sha256": "2bdc552bb63ee791f4410fa2e2b4aeacaaceaa463a0b4d7703f26bddb33cc647",
+  "reachable_constants": {
+    "first": 247262,
+    "second": 247251
+  }
+}

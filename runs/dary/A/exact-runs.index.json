@@ -1,0 +1,95 @@
+{
+  "archive_sha256": "5ea36b2942f099cedd37d099a2877a8f993b284176dfbf954a250e64e94c4d69",
+  "groups": {
+    "scan1": {
+      "program": "recurrence.py",
+      "program_sha256": "e8f8fc046d9c630f59370bea3904d83e726b1726c3e4188526c57bcc086f28d9",
+      "jobs": 67
+    },
+    "bridge1": {
+      "program": "recurrence.py",
+      "program_sha256": "e8f8fc046d9c630f59370bea3904d83e726b1726c3e4188526c57bcc086f28d9",
+      "jobs": 246
+    },
+    "literal1": {
+      "program": "literal.py",
+      "program_sha256": "38ed4b633378fe478c5edc9204c0daf612127e891b446cd87cda15a1fa83b018",
+      "jobs": 24
+    },
+    "literal2": {
+      "program": "literal_per_host.py",
+      "program_sha256": "1eb095e578dd8f6052b9d2f94499516f988813cfce8b4fd4be5ed4793e6ae9f9",
+      "jobs": 80
+    },
+    "comparison1": {
+      "program": "compare.py",
+      "program_sha256": "349996c40003400fd92361b0eaf9de138bc0e14f37ae1db5533d2af6220a17d6",
+      "jobs": 21
+    },
+    "perhost1": {
+      "program": "per_host_check.py",
+      "program_sha256": "4aad5316c0de665b248b096605edc4182c0be494f19f94ba3e5bf82dcfac4638",
+      "jobs": 43
+    },
+    "gap1": {
+      "program": "gap.py",
+      "program_sha256": "9e1f641a1789c8573df9b44d34ea18e13ab85ef611595f99eeec50fc2ab07f33",
+      "jobs": 224
+    },
+    "jacobi1": {
+      "program": "jacobi.py",
+      "program_sha256": "a07413b54154a1036f2b0601abcb9959ed0563a55c25759f15a82a53df821ca8",
+      "jobs": 573
+    },
+    "spread1": {
+      "program": "spread.py",
+      "program_sha256": "8ee9c70064d56436f9ce6bdcac71a73ceb9af440f99a700746927ca0ff69b8ae",
+      "jobs": 150
+    },
+    "smoothing1": {
+      "program": "recurrence.py",
+      "program_sha256": "e8f8fc046d9c630f59370bea3904d83e726b1726c3e4188526c57bcc086f28d9",
+      "jobs": 1
+    },
+    "switch1": {
+      "program": "switch.py",
+      "program_sha256": "92b7bf8d5b4ce256b950b699cc8864e96289170d3033aa43251ce8b27b49aa0a",
+      "jobs": 183
+    },
+    "dichotomy1": {
+      "program": "dichotomy.py",
+      "program_sha256": "d7163335da47b236ff0d8b70dc19ea0e0082944e3837e84fe10ff009d6aed2b1",
+      "jobs": 873
+    },
+    "high1": {
+      "program": "higharity.py",
+      "program_sha256": "56f9bbfce012481fa637dab39da920a6361ff2683e3682c91af296daafed06e3",
+      "jobs": 1176
+    },
+    "near1": {
+      "program": "near.py",
+      "program_sha256": "e1fde9514fd0b654c3607126d7acd48d91c61c6068e20f17aaa2dbfba825d792",
+      "jobs": 706
+    },
+    "high2": {
+      "program": "higharity.py",
+      "program_sha256": "56f9bbfce012481fa637dab39da920a6361ff2683e3682c91af296daafed06e3",
+      "jobs": 669
+    },
+    "powers1": {
+      "program": "powers.py",
+      "program_sha256": "de77a0e0e5136926ae8835976ed2869e3d6446021a9aefd96a871efeb1d34c5d",
+      "jobs": 389
+    },
+    "lift1": {
+      "program": "lift.py",
+      "program_sha256": "9489f3ba09269895d0d6f805d4a39e296f47e9dd8d37f721807facb9c4db1310",
+      "jobs": 408
+    },
+    "star1": {
+      "program": "ternary_star_slack.py",
+      "program_sha256": "1087620f62e82fb7ab500d5106118a040829d9d4e3ab9b1bf17bcf463364587d",
+      "jobs": 1
+    }
+  }
+}

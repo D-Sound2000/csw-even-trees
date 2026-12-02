@@ -1,0 +1,7 @@
+'Dary.CertStarTilt.balanced_cross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertStarTilt.leading_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertStarTilt.outer_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertStarTilt.outer_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertFiniteOrder.compact_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.Room.mass_of_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.Room.step_of_corner' depends on axioms: [propext, Classical.choice, Quot.sound]

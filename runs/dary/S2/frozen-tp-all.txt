@@ -1,0 +1,2 @@
+b91641197fa2cf65c0be56195671188d4c7dc7a1145953cf077041c6d62de2ea  runs/dary/S2/tp-all.md
+d48aa425b724a36ebceeabe9067eeeb9388d18cde5b4dcaa843897277fea03e7  runs/dary/S2/tp-all.py

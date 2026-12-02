@@ -1,0 +1,2 @@
+e490720ff66801ab899ea473b5d36e2b0faf6376b703f11bb96398e7eea6e0ef  runs/dary/S2/terminal-compact.md
+5720f95512e00ea58a121562eae7295038520621aa99e88bd8356dc87b0725fc  runs/dary/S2/terminal-rigorous.py

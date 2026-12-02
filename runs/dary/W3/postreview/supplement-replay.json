@@ -1,0 +1,33 @@
+{
+  "scope": "Postreview arithmetic and emitted propositions; no Lean compilation claim",
+  "source": "Separate decode of a Git pack, walk of its tip tree and read of the recovered blobs",
+  "replay": {
+    "stdout": "Postreview arithmetic and generated-source coverage passed. Lean compilation is a separate check.",
+    "executedEntrypoints": [
+      "runs/dary/W3/postreview/compact-dary.cjs",
+      "runs/dary/W3/postreview/certificate/direct/low-direct.cjs",
+      "runs/dary/W3/postreview/certificate/sparse/tp2-sparse.cjs",
+      "runs/dary/W3/postreview/certificate/sparse/tp2-coverage-audit.cjs",
+      "runs/dary/W3/postreview/verify-postreview.cjs"
+    ]
+  },
+  "fingerprint_snapshot": {
+    "tip": "9c41c4cecf72bdb5edeed9dbec7af6c108b90f30",
+    "manifest_sha256": "9b1fdc40cbd3f9f68e12df1a84f4d6ad9e60ab5a524841f928e65ca102c67dfd"
+  },
+  "preserved_executable_inputs_unchanged": true,
+  "native_git_cli_replay_after_outage": "unavailable",
+  "original_mathematical_replay": "native clean checkouts before disconnection, recorded in the separate main archive",
+  "final_integrated_replay": {
+    "stdout": "Postreview arithmetic and generated-source coverage passed. Lean compilation is a separate check.",
+    "executedEntrypoints": [
+      "runs/dary/W3/postreview/compact-dary.cjs",
+      "runs/dary/W3/postreview/certificate/direct/low-direct.cjs",
+      "runs/dary/W3/postreview/certificate/sparse/tp2-sparse.cjs",
+      "runs/dary/W3/postreview/certificate/sparse/tp2-coverage-audit.cjs",
+      "runs/dary/W3/postreview/recovery/binary/binary-interface-check.cjs",
+      "runs/dary/W3/postreview/verify-postreview.cjs"
+    ]
+  },
+  "driver_extension": "Only the binary-interface replay was added to the previously pack-replayed driver. It passed in the final integrated replay."
+}

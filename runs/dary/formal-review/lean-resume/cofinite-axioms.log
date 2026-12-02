@@ -1,0 +1,5 @@
+'Audit.cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Telescope.amplified_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Scale.compact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.finiteExtremality_iff_paperDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 4 transitive kernel axiom reports for Cofinite.

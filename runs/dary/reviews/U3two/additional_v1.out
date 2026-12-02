@@ -1,0 +1,13 @@
+{"grouped_assignment": [157309, 538013, 63852, 810877], "rational_constants": "pass"}
+{"arity": 4, "local_noncarries_carries": [810, 270]}
+{"arity": 5, "local_noncarries_carries": [1056, 264]}
+{"arity": 6, "local_noncarries_carries": [1300, 260]}
+{"arity": 7, "local_noncarries_carries": [1545, 255]}
+{"arity": 8, "local_noncarries_carries": [1785, 255]}
+{"arity": 9, "local_noncarries_carries": [2033, 247]}
+{"arity": 10, "local_noncarries_carries": [2268, 252]}
+{"arity": 11, "local_noncarries_carries": [2530, 230]}
+{"arity": 12, "local_noncarries_carries": [2750, 250]}
+{"arity": 13, "local_noncarries_carries": [2997, 243]}
+{"arity": 14, "local_noncarries_carries": [3248, 232]}
+{"arity": 15, "local_noncarries_carries": [3472, 248]}

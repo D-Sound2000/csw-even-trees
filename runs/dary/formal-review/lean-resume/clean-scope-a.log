@@ -1,0 +1,140 @@
+Lean (version 4.19.0, arm64-apple-darwin25.4.0, Release)
+d-ary revision f974afe1c58395c44983e3eee7dce1a3b7f3fd34
+binary revision 8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e
+Checking CSW.Tree
+Checking CSW.Counts
+Checking CSW.Counting
+Checking CSW.Conformance
+Checking CSW.SeedData
+Checking CSW.Certificate
+Checking CSW.TableFacts
+'CSW.seed_certificate' depends on axioms: [propext, Quot.sound]
+'CSW.F_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSW.F_mono' depends on axioms: [propext, Quot.sound]
+Checking CSW.CloneGrowth
+'CSW.clone_lower_growth' depends on axioms: [propext, Quot.sound]
+Checking CSW.LeafOperations
+Checking CSW.Minors
+'CSW.Minors.crossing_factor' depends on axioms: [propext, Quot.sound]
+'CSW.Minors.crossing_product_bound' depends on axioms: [propext, Quot.sound]
+'CSW.Minors.crossing_adjacent_positive' depends on axioms: [propext, Quot.sound]
+'CSW.Minors.all_adjacent_of_large' depends on axioms: [propext, Quot.sound]
+'CSW.Minors.arbitrary_minors' depends on axioms: [propext, Quot.sound]
+Checking CSW.Growth
+'CSW.Growth.loss_doubling' depends on axioms: [propext, Quot.sound]
+'CSW.Growth.uniform' depends on axioms: [propext, Quot.sound]
+'CSW.Growth.uniform_floor' depends on axioms: [propext, Quot.sound]
+'CSW.Growth.adjacent_of_transfer' depends on axioms: [propext, Quot.sound]
+Checking CSW.GapBounds
+'CSW.Growth.crossing_gap' depends on axioms: [propext, Quot.sound]
+'CSW.Growth.high_host_half_gap' depends on axioms: [propext, Quot.sound]
+Checking CSW.Exchange
+Checking CSW.HostInduction
+'CSW.Exchange.switch' depends on axioms: [propext, Quot.sound]
+'CSW.Exchange.optimal_of_compatible' depends on axioms: [propext, Quot.sound]
+Checking CSW.TargetInduction
+'CSW.Exchange.count_moments' depends on axioms: [propext, Quot.sound]
+'CSW.Exchange.optimal_of_minors' depends on axioms: [propext, Quot.sound]
+'CSW.Exchange.conjecture_of_minor_step' depends on axioms: [propext, Quot.sound]
+Checking CSW.Assembly
+'CSW.base_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSW.conjecture_of_restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CSW.RatioErrors
+'CSW.Growth.restore_ratio' depends on axioms: [propext, Quot.sound]
+'CSW.Growth.crossing_gap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CSW.Theorem
+'CSW.finite_even_tree_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSW.balanced_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dary.BinaryInput
+Checking Dary.TreeCore
+Checking Dary.LeafRestriction
+Checking Dary.RootBoxes
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootBoxes.lean:66:6: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking Dary.RootSource
+Checking Dary.Profile
+Checking Dary.TreeEven
+Checking Dary.LeafSize
+Checking Dary.RootReduction
+Checking Dary.RootWeights
+Checking Dary.RootSplit
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootSplit.lean:124:8: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootSplit.lean:119:8: warning: 'change word (point 0 q : Fin (n + 1) → _) = [q]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootSplit.lean:125:8: warning: 'change word (point j.succ q) = [q]' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Checking Dary.RootMarks
+Checking Dary.ProfileEquations
+Checking Dary.LeafSingle
+Checking Dary.StarHost
+Checking Dary.RootProfile
+Checking Dary.RootNumeric
+Checking Dary.Binary
+Checking Dary.CarryTilt
+Checking Dary.CarryAlgebra
+Checking Dary.ProfileMultiplicity
+Checking Dary.CarryProfile
+Checking Dary.CarryCurvature
+Checking Dary.CarryProjection
+Checking Dary.CarryLocal
+Checking Dary.CarryAmplify
+Checking Dary.CarryTable
+Checking Dary.CarryIncrement
+Checking Dary.CarryConvex
+Checking Dary.LeafAlignment
+Checking Dary.RootStarAlgebra
+Checking Dary.TreeCompact
+Checking Dary.LeafPair
+Checking Dary.Far
+Checking Dary.LeafIncrement
+Checking Dary.LeafGraft
+Checking Dary.LeafIncidence
+Checking Dary.LeafClone
+Checking Dary.LeafDisplay
+Checking Dary.LeafDelete
+Checking Dary.LeafGrowth
+Checking Dary.LeafInduction
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/LeafInduction.lean:120:56: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/LeafInduction.lean:120:56: warning: 'omega' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Checking Dary.RootStarPayment
+Checking Dary.RootTransfer
+Checking Dary.LeafStar
+Checking Dary.RootFar
+Checking Dary.CarryAssembly
+Checking Dary.CarryWindows
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/CarryWindows.lean:86:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking Dary.RootFactorial
+Checking Dary.RootDirectLow
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootDirectLow.lean:70:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootDirectLow.lean:73:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootDirectLow.lean:74:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootDirectLow.lean:82:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootDirectLow.lean:85:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootDirectLow.lean:86:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Checking Dary.RootTelescope
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootTelescope.lean:29:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootTelescope.lean:38:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/dhruvsoundarapandian/Documents/Codex/2026-11-30/new-chat-2/work/formal-resume/scoped-a/dary/formal/Dary/RootTelescope.lean:49:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Audit.source_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.source_stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.finiteExtremality_of_numeric_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.numeric_at_of_extreme_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.FarRoot.far_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.DirectLow.certified_even_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Factorial.factorial_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.Root.Telescope.mixed_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 8 transitive kernel axiom reports for Scope.
+Checked 69 project modules from source.

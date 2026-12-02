@@ -1,0 +1,93 @@
+{
+  "F2": {
+    "offline_exit": 0,
+    "result": [
+      8,
+      8,
+      42,
+      [
+        78,
+        245,
+        18,
+        105,
+        0
+      ]
+    ],
+    "full_target_exit": 1,
+    "full_target_reason": "Resolution check failed: Full-target scope was not attested for the approved interpretation"
+  },
+  "F3": {
+    "offline_exit": 0,
+    "result": [
+      "passed",
+      [
+        18585,
+        22354,
+        26223,
+        30190,
+        34354,
+        38613,
+        42966,
+        47514,
+        52155,
+        56889,
+        61817,
+        66838,
+        71953,
+        77259,
+        82658,
+        88152,
+        93837,
+        99616,
+        105489
+      ],
+      1117462,
+      19,
+      28
+    ],
+    "full_target_exit": 1,
+    "full_target_reason": "Resolution check failed: Full-target scope was not attested for the approved interpretation"
+  },
+  "L2": {
+    "offline_exit": 0,
+    "result": [
+      16384,
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "full_target_exit": 1,
+    "full_target_reason": "Resolution check failed: Full-target scope was not attested for the approved interpretation"
+  },
+  "F2large": {
+    "offline_exit": 0,
+    "result": [
+      16384,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "full_target_exit": 1,
+    "full_target_reason": "Resolution check failed: Full-target scope was not attested for the approved interpretation"
+  },
+  "sealed_objects": 108,
+  "clean_candidate_commit": "5586dbf29a06d2b522c276e2543a44d6b5d95767"
+}

@@ -1,0 +1,13 @@
+# Z2 independent primary-source interpretation
+
+Dossou-Olory and Wagner, *Further results on the inducibility of d-ary trees*, Australasian Journal of Combinatorics 81(1), 2021, pp. 1–24. Source locations below refer to the printed pages, identical to the pages of [the local paper](../../../../sources/paper.pdf).
+
+A finite rooted tree is d-ary if each internal vertex has an integer number of children from 2 through d (p. 1). The child order is immaterial under root-preserving isomorphism (p. 6, Lemma 2.1 and the equivalence classes preceding it). The restriction that every vertex have exactly d children applies only to the separately defined strictly d-ary class. Size means leaf count. A copy counts one subset of k distinct leaves, only once, if its minimal connecting subtree rooted at their most recent common ancestor gives the target up to rooted isomorphism upon suppression of all unary vertices (pp. 1–2). For k=1 the induced tree is a single leaf. Write c(D,T) for this nonnegative integer and gamma(D,T)=c(D,T)/binom(n,k) for n at least k. Equation (3) on p. 3 defines the maximum I_d(D;n) over every d-ary host with n leaves.
+
+The even tree E_m^d has one leaf at m=1, as required by the no-unary convention and Fig. 2 on p. 4. For 2<=m<=d it is the star on m leaves. At m>d, writing m=ds+b with 0<=b<d, its root has d-b branches E_s^d and b branches E_(s+1)^d (p. 4). The empty tree of p. 6 is an optional expression for unoccupied branch slots and is outside the host domain.
+
+Conjecture 1.1 (p. 5) says that for every integer d>=2, every integer k>=1 and every n>=1 the even host E_n^d attains the finite density maximum for target E_k^d. Equivalently, for every such tuple and every n-leaf d-ary T, c(E_k^d,T)<=c(E_k^d,E_n^d); equivalence of count and density is literal when n>=k. The count inequality captures the p. 4 statement immediately before the conjecture and holds trivially when n<k (both sides zero). In the density formula on p. 2 the latter range would be 0/0 and no explicit numerical convention for it is given. Other trees may tie.
+
+A counterexample requires a specific d>=2, 1<=k<=n, and a legitimate n-leaf d-ary host T whose exact count strictly exceeds c(E_k^d,E_n^d). A proof must bind every degree pattern, host, and admissible parameter in its claimed range. Theorem 1.2 on p. 5, proved on p. 20, evaluates limiting inducibility. It does not resolve the finite inequalities or their uniqueness. The authors call finite optimality conjectural and the source does not present a full finite proof or counterexample.
+
+Prepared solely from the primary source and referee instructions before receipt of any candidate packet.

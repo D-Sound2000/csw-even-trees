@@ -1,0 +1,8 @@
+{
+  "verdict": "accept",
+  "kind": "general-proof",
+  "computational": false,
+  "argument": "reviews/A3initial/verdict.md",
+  "assumptions": "reviews/A3initial/verdict.md",
+  "adversarial": "reviews/A3initial/verdict.md"
+}

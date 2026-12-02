@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "411f1aaf31d30509b24e81e99d80eee9c95ac97d28f68cf9b2f16b03f87d786f",
+  "groups": {
+    "diag": {
+      "program": "diagnostic.py",
+      "program_sha256": "58956d350cebf86ac728040012a5f58fb995edd6d7dfa0cb473f79707399c9bb",
+      "jobs": 285
+    },
+    "occupation": {
+      "program": "occupied.py",
+      "program_sha256": "18994c55eacdc1d037f6438e4804c56869072d0559971724fb54769471cdca3b",
+      "jobs": 329
+    },
+    "block-certificate": {
+      "program": "block.py",
+      "program_sha256": "41295ede44560e1e7798037637c383cded5851918b57bd00fbe869bce7ac044a",
+      "jobs": 85
+    },
+    "constants-check": {
+      "program": "constants.py",
+      "program_sha256": "c6fea1c0ca465847195e82c2ce28655d54f334c5de739709e33d15bfaa850fa2",
+      "jobs": 1
+    }
+  }
+}

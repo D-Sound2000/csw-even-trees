@@ -1,0 +1,7 @@
+# Review assumptions and scope
+
+The source formalization was frozen before disclosure of the candidate. Host degrees range from 2 through d, children are unordered and each successful leaf subset counts once. The positive denominator interpretation is n>=k; below support, the equivalent count comparison is zero on both sides.
+
+The pre-reviewed inputs to this packet are the finite root recurrence and its partition equivalence, star/first-window finite extremality including width 2d, the published binary result where invoked, and the hierarchical ordered-sibling coefficient argument (including its hypotheses on the lower two columns). The source limit at even targets supplies the leading constants used in sampling/blow-up, and the genuine even-host root recurrence supplies the same constants. The unconditional increment and superadditivity facts are from the aligned-sibling proof included in the packet. I checked their needed uses, including the fact that sum of within counts is bounded for undersized slots and that adding y leaves supplies at least y U_k(x) beyond F_k(x)+F_k(y) for k>=2. The explicit finite numerical decisions were independently reimplemented.
+
+The combined conclusion is a set of partial results and bounded-parameter decision theorems. It does not settle the full conjecture over unbounded d,k,n. My judgement is an independent AI mathematical review and establishes no human approval, external peer review, formal verification or novelty.

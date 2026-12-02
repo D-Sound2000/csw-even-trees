@@ -1,0 +1,16 @@
+name = "dary"
+version = "0.1.0"
+defaultTargets = ["Dary"]
+
+[[lean_lib]]
+name = "Dary"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[require]]
+name = "csw"
+git = "https://github.com/D-Sound2000/csw-even-trees"
+rev = "8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e"

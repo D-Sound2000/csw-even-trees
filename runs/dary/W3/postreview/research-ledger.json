@@ -1,0 +1,74 @@
+{
+  "window": 3,
+  "ultimate": "Dossou-Olory and Wagner Conjecture 1.1 for all bounded-degree rooted hosts",
+  "budget_minutes": 120,
+  "strategic_checkpoint_minutes": 30,
+  "start_utc": "2026-11-30T18:32:54Z",
+  "planned_checkpoint_utc": "2026-11-30T20:32:54Z",
+  "native_ledger_after_desktop_disconnect": "unavailable",
+  "events": [
+    {
+      "utc": "2026-11-30T18:32:54Z",
+      "event": "Window opened with 120 active minutes. Dhruv directed uniform progress toward unrestricted finite extremality."
+    },
+    {
+      "utc": "2026-11-30T18:48Z",
+      "event": "Approximately 15 minutes into the window, the all-arity candidate was frozen; source-first independent full-target review followed."
+    },
+    {
+      "utc": "2026-11-30T19:01:37Z",
+      "event": "Durable main archive was created with the mathematical proof, Git history, manuscript, exact certificates and three reviews."
+    },
+    {
+      "utc": "2026-11-30T19:02:54Z",
+      "event": "30-minute strategic checkpoint. The complete proof had passed three source-first AI reviews. Decision: preserve it, retain the 90-minute continuation and prioritize concrete source-level Lean verification."
+    },
+    {
+      "utc": "2026-11-30T19:19Z",
+      "event": "Around this time, the desktop transport disconnected after partial Lean compiles. Subsequent source drafting, mathematical review, pure integer execution and record preservation continued."
+    },
+    {
+      "utc": "2026-11-30T19:30Z",
+      "event": "The two d=4..11 terminal domains were compressed to 2,185 intervals; independent replay still visited all original pairs and box cases."
+    },
+    {
+      "utc": "2026-11-30T19:43Z",
+      "event": "A source-first AI reviewer accepted the conditional analytical replacement for the ternary local seeds and uniform stars, and derived the higher-arity tilted-mean comparison."
+    },
+    {
+      "utc": "2026-11-30T19:53Z",
+      "event": "A portable Git snapshot with 54 files was independently decoded and checked against the recovered source text."
+    },
+    {
+      "utc": "2026-11-30T20:01Z",
+      "event": "A single coefficientwise root-transfer test passed all 2,097,278 low-width pairs. Independent implementations checked 16,819,486 residue inequalities and a separate worker audited their source implication."
+    },
+    {
+      "utc": "2026-11-30T20:07Z",
+      "event": "The inherited 35,972-cell determinant domain was recovered. Clone/delete pays 22,726 cells; two arithmetic implementations and the original reviewer confirmed the 13,246 finite remainder."
+    },
+    {
+      "utc": "2026-11-30T20:13Z",
+      "event": "The sparse source generator and independent coverage parser verified the exact 116 residual columns and the normalized endpoints. Formal compilation remained unavailable."
+    },
+    {
+      "utc": "2026-11-30T20:19Z",
+      "event": "Generation produced 43,006 unchanged arithmetic and range declarations in 199 bounded-size modules. The single-process build and axiom check were prepared for a fresh desktop run."
+    },
+    {
+      "utc": "2026-11-30T20:25Z",
+      "event": "The independent Git-object readback replay of all existing supplemental mathematical checks passed."
+    },
+    {
+      "utc": "2026-11-30T20:30Z",
+      "event": "The pinned binary source theorem and both fork recurrences were inspected; a positive-width adapter was drafted and 66,306 table comparisons passed."
+    },
+    {
+      "utc": "2026-11-30T20:32:54.101Z",
+      "event": "Scheduled 120-minute checkpoint. Final combined arithmetic driver passed, including the new binary interface check. Machine remained unavailable for the complete Lean proof or native Git ledger transition."
+    }
+  ],
+  "attribution": "Dhruv Soundarapandian provided instructions, target selection, the root-reduction hypothesis and research-direction decisions. AI workers and the coordinator derived and verified the mathematics internally.",
+  "status": "120-minute checkpoint reported; mathematical proof accepted; formal verification partial",
+  "checkpoint_reported_utc": "2026-11-30T20:32:54.101Z"
+}

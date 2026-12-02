@@ -1,0 +1,24 @@
+Checked axioms of all 241729 imported d-ary and binary project theorem records: [propext, Classical.choice, Quot.sound].
+Dary.finite_even_tree_extremality reaches 247262 constants. Every required dependency was present:
+  Dary.BinaryInput.binary_extremality
+  Dary.SparseTP.residual
+  Dary.CertFiniteOrder.normalized_choices
+  Dary.CertFiniteOrder.low_cells
+  Dary.CertLow.Room.all_rooms
+  Dary.CertThird.bounded_third
+  Dary.Root.Coverage.ternary_base_verified
+  Dary.Root.Coverage.ternary_low_verified
+  Dary.Root.Coverage.tail_verified
+'Audit.original_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.greatest_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.all_positive_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.counts_outside_density_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertNormalized.all_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertLow.all_low_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertFiniteOrder.normalized_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertFiniteOrder.normalized_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertFiniteOrder.low_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.SparseTP.original_tp2_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dary.CertThird.bounded_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Accepted 11 transitive kernel axiom reports for Unrestricted.
+Checked 1900 project modules from source.

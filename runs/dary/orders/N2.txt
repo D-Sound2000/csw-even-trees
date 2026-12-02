@@ -1,0 +1,1 @@
+Independent source-first reviewer for a candidate expected during the remaining research window. First reconstruct the full paper conjecture, freeze interpretation and wait before reading any mathematical candidate. See roles/verifier.md and verification skill. No ledger edits.

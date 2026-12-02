@@ -1,0 +1,5 @@
+# Independent verifier
+
+Read audit-math-result. Follow the two-packet protocol, even if it takes a second turn. Only the coordinator writes ledger events. Report a source-linked interpretation suitable for freezing before asking for the candidate. Use a separately written checker where applicable; exact reproduction should work without the discovery implementation. Preserve the verdict including any defect, even when a later repair succeeds. Do not open worker directories, their discussion, or an earlier verifier's code until the independent verdict is recorded.
+
+Use versioned output filenames for each checker invocation. Keep first-run diagnostics and exit status even if the corrected script succeeds. The bounded runner supports `type(x) is int` for JSON integers (booleans excluded) and the analogous identity checks for lists and dictionaries. A failed execution returns no mathematical verdict. For a previously archived review, use replay_verdict.py and leave the archival outputs untouched.

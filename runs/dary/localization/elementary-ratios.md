@@ -1,0 +1,5 @@
+# The polynomial localization needs no adjacent-target total-positivity theorem
+
+This strengthens the dependency statement in theorem.md. The same witness bound and large-branch transfer apply with only P(p), P(p+1) and the lower local pair at p, without the total-positivity hypothesis. The original least-target theorem follows either way. This simplification was derived by the coordinator after the first packet went to review.
+
+From deletion at p and cloning at p+1, w_u/w_(u+1)≤u(u+1)/((u+1)^2−p²), which is below the same u(u+1)/(u²−p²) cap used for w_(u+1)/w_u. Both directions of every apposite ratio therefore satisfy precisely the product bounds proved there. For either r=w or r=1/w, any two indices in [s,x] have max(r)/min(r)≤6/5, by applying the product bound to the intervening subinterval. Also r_zeta/r_s≤R. Consequently B_t≥3 min(r)−2 max(r)≥max(r)/2≥r_s/2≥r_zeta/(2R). The rest of the proof is unchanged. Child optimality justifies expanding an arbitrary host's crossing factors; within-copy induction uses a strictly smaller host. The local pair property itself is available under the ancestor chain in mixed-seed/theorem.md.

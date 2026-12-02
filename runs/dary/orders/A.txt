@@ -1,0 +1,1 @@
+A: literal enumeration and separately implemented exact partition recurrence; test ternary then higher degrees, boundaries, residues and counterexamples. Work in A.

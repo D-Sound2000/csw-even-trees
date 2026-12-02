@@ -1,0 +1,11 @@
+# Targeted literature check, 30 November 2026
+
+The publisher's source states the conjecture about finite hosts and proves the asymptotic extremality of the even trees. Its distinction between bounded-degree and strictly d-ary hosts is explicit. [Original article, Conjecture 1.1 and Theorem 1.2](https://ajc.maths.uq.edu.au/pdf/81/ajc_v81_p001.pdf)
+
+Czabarka, Dossou-Olory, Székely and Wagner studied convergence, star inducibility and comparison of asymptotic host classes. Brosch and Puges developed the flag algebra of rooted binary trees for inducibility bounds and profiles of growing hosts. The finite binary-tree deck paper addresses reconstruction and deck cardinalities. None of those papers supplies the present finite, all-target, all-arity maximization theorem. [Inducibility of d-ary trees](https://doi.org/10.1016/j.disc.2019.111671) · [Getting to the root of the problem](https://doi.org/10.1007/s10107-025-02305-1) · [Decks of rooted binary trees](https://doi.org/10.1016/j.ejc.2024.104076)
+
+Searches included the conjecture number, both original authors, the article title, exact phrases about even d-ary trees, inducibility, balanced tree profiles, maximum finite leaf-induced subtree counts, and full-text arXiv retrieval. This search located no earlier unrestricted finite proof. Coverage of the citation graph is incomplete. Publication priority and independent human assessment remain open.
+
+## A false shortcut for the local inequality
+
+Two log-concave sequences with nondecreasing ratio and nonnegative adjacent mixed determinant need not have a nonnegative separated mixed determinant. Take f=(1,6,30,60), g=(1,20,200,1800). The mixed adjacent slacks are 10 and 0. The separated slack at the inner positions 1 and 2 is 6·200+20·30−1·1800−1·60 = −60. All scalar neighboring minors and the ratio monotonicity hold. The pair is from the published Example 2.3; Definition 2.4 calls the stronger property partial synchronicity. This auxiliary example is about sequences, so it does not contradict finite tree extremality. The direct LOW verifier computes all three coefficients of the actual tree profiles. [Convolution preserves partial synchronicity of log-concave sequences](https://arxiv.org/abs/1507.08430)
