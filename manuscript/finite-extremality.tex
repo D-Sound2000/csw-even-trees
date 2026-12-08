@@ -17,12 +17,26 @@
 \newcommand{\K}{\mathcal K}
 \newcommand{\dd}{\Delta}
 \newcommand{\coef}[1]{[z^{#1}]}
-\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\code}[1]{\file{#1}}
+\newcommand{\pairing}[4]{%
+  \begin{picture}(82,36)
+    \qbezier[110](41,33)(30,27.5)(19,22)\qbezier[110](41,33)(52,27.5)(63,22)
+    \qbezier[60](19,22)(14,17)(9,12)\qbezier[60](19,22)(24,17)(29,12)
+    \qbezier[60](63,22)(58,17)(53,12)\qbezier[60](63,22)(68,17)(73,12)
+    \put(9,4){\makebox(0,0){$#1$}}\put(29,4){\makebox(0,0){$#2$}}
+    \put(53,4){\makebox(0,0){$#3$}}\put(73,4){\makebox(0,0){$#4$}}
+  \end{picture}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries #1}\enspace}
 \hypersetup{pdftitle={Finite extremality of even d-ary trees},pdfauthor={Dhruv Soundarapandian}}
 \title{Finite extremality of even \(d\)-ary trees}
 \author{Dhruv Soundarapandian}
-\thanks{Research direction and pipeline co-design by the author. Codex agents developed the credited mathematical arguments and Lean formalization and assisted with the manuscript. See the contribution statement.}
-\date{December 1, 2026}
+\email{dhruvsoundar@gmail.com}
+\date{December 8, 2026}
 \begin{document}
 
 \begin{abstract}
@@ -30,7 +44,17 @@ Dossou-Olory and Wagner asked whether the even rooted \(d\)-ary tree on \(n\) le
 \end{abstract}
 \maketitle
 
-\section{The finite problem}
+\section{Introduction}
+The finite extremal problem asks whether recursively balancing a host
+maximizes the number of copies of every even pattern. In the binary case,
+Czabarka, Sz\'ekely and Wagner posed this as Conjecture~1 of
+\cite{csw}; their Theorem~5 determines the limiting optimum.
+Dossou-Olory formulated the corresponding \(d\)-ary count conjecture
+in his thesis \cite[Conjecture~5.4.0.8]{thesis}.
+Dossou-Olory and Wagner stated its density version as
+Conjecture~1.1 of \cite{dw}. We prove the finite assertion for every
+arity, target size and host size in its stated domain.
+
 A rooted \(d\)-ary tree has between two and \(d\) children at each internal vertex. Children are unordered. For a nonempty leaf set \(L\), take the minimal connected subtree spanning \(L\), root it at the most recent common ancestor of those leaves, and suppress any vertex with only one remaining child. A singleton induces a leaf. Write \(c(D,T)\) for the number of distinct subsets inducing the rooted shape \(D\). Thus two different subsets can contribute the same shape. An automorphism of \(D\) does not supply an extra copy.
 
 A rooted isomorphism of host trees induces a bijection of their leaf
@@ -48,9 +72,48 @@ For every integer \(d\ge2\), all integers \(1\le k\le n\), and each \(d\)-ary ho
  c(\E_k,T)\ \le\ c(\E_k,\E_n).
 \]
 \end{theorem}
-Division by \(\binom nk\) yields the finite density formulation in Conjecture 1.1 of \cite{dw}. For \(n\ge k\) the denominator is positive. For \(n<k\), both counts vanish and the displayed quotient in the paper has denominator zero. At \(k=1,2\) all hosts attain equality. At \(n=k\) the even host contributes one. Hosts with binary vertices are permitted for all \(d\ge2\). In particular, there is no congruence condition on \(n\). The limiting inducibility of \(\E_k\) is determined in Theorem 1.2 of \cite{dw}; the same limiting value could coexist with a strict finite advantage at a single host size.
+Division by \(\binom nk\) yields the finite density formulation in Conjecture 1.1 of \cite{dw}. For \(n\ge k\) the denominator is positive. For \(n<k\), both counts vanish and the displayed quotient in the paper has denominator zero. At \(k=1,2\) all hosts attain equality. At \(n=k\) the even host contributes one. Hosts with binary vertices are permitted for all \(d\ge2\). In particular, no congruence condition is imposed on \(n\). The limiting inducibility of \(\E_k\) is determined in Theorem 1.2 of \cite{dw}; the same limiting value could coexist with a strict finite advantage at a single host size.
+
+The proof first reduces the theorem to a comparison of root partitions,
+with vacant child positions represented by zero capacities.
+An induction on adjacent target widths supplies the local inequalities
+for balancing two capacities. Growth estimates handle partitions far
+from balance; a scale reduction sends the remaining partitions to finite
+families of exact inequalities, checked by the Lean kernel.
+Appendix~\ref{app:binary} gives the full binary argument, so the proof
+does not require a separate extremality theorem from the repository.
+
+\paragraph{Related work.}
+Root decompositions underlie the inducibility results of
+Czabarka, Dossou-Olory, Sz\'ekely and Wagner \cite{dary} and
+Dossou-Olory and Wagner \cite{dw}. The latter authors also studied
+small patterns whose limiting densities are not covered by the even
+family \cite{small}. Brosch and Puges developed sums-of-squares bounds
+for limiting tree densities and listed the finite binary question among
+open problems \cite[\S6]{bp}.
+For binary hosts, Coronado, Mir, Rossell\'o and Valiente proved the
+\(k=4\) case through their rooted quartet index
+\cite[Theorem~17]{quartet}. Their local exchanges
+\cite[Lemmas~15--16]{quartet} also inform the five-leaf comb comparisons
+of Hollering and Sullivant \cite[\S5]{exchange}.
+Four-subtree exchanges occur in the clade-size extremum of Fischer,
+Hamann and Wicke \cite[Theorem~3.17 and Lemma~3.18]{fischer}.
+Clifton et al. \cite{decks} study decks and multidecks of rooted binary
+trees; the count under consideration is the multiplicity of a specified
+shape in a multideck.
+
+\paragraph{Prior finite binary work.}
+On November 19, 2026, \texttt{mxym} posted a proof claim for the
+finite binary case, with Python and C++ certificate checks \cite{mxym}.
+Its stated scope is all \(n\ge k\ge1\) at \(d=2\).
+We acknowledge this earlier binary proof claim; the binary argument
+appears in Appendix~\ref{app:binary}.
 
 \section{Root partitions and the induction}\label{sec:root}
+
+The decomposition into copies contained in a branch and copies crossing
+the root is the one used in \cite[Proposition~2 and Theorem~5]{csw}
+and \cite[\S\S2, 4]{dw}. We apply it to zero-padded root lists.
 
 Fix \(d\) and write \(F_i(u)=c(\E_i,\E_u)\) for \(i,u\ge1\).
 Set \(F_0(u)=1\) and \(F_i(0)=0\) for \(i\ge1\). The balanced
@@ -159,6 +222,10 @@ hypothesis and monotonicity handle \(U_i(q)\). It follows that
   \ge yU_i(x).
 \end{equation}
 
+Deletion and attachment of leaves were used to compare finite maximum
+densities in \cite[Theorem~3]{dary}; substitution at leaves also occurs
+in \cite[Theorem~5]{dary}. We use the following versions for the
+smaller extremal widths.
 For each smaller extremal width \(i\), replacing a leaf by a
 cherry preserves each old inducing subset and provides a second
 choice for any subset containing that leaf. The two choices
@@ -222,6 +289,9 @@ are extremal, for \(1\le j\) and \(j+1<k\) the local comparison is
 \end{equation}
 Appendix~\ref{app:local-regularity} gives the induction and
 the exact finite support of the adjacent-width determinant test.
+The adjacent minors express monotonicity of count ratios by cross
+multiplication. Such minors are standard in total positivity
+\cite{fz}; here their signs are proved directly for the count array.
 The middle coefficient of \(\K_Y\) needs its own estimate. Indeed,
 triples \((1,1,1)\) and \((1,2,4)\) have zero pure curvatures
 and mixed curvature \(-1\). Appendix~\ref{app:adjacent-determinant} proves that
@@ -299,472 +369,255 @@ In every case the putative minimizing violation is directly
 dominated or has a weakly improving exchange, contradicting
 its choice. This proves Theorem~\ref{thm}.
 
-\section{Computer-assisted verification}\label{sec:verification}
+\section{Reproducibility}\label{sec:verification}
 
-All counts used in the checks are the integer recurrence of
-Section~\ref{sec:root} (with the binary convention in Appendix~\ref{app:binary}). Ratio comparisons and the cubic
-lower bound for a positive power use exact rational arithmetic.
-Denominators are cleared by multiplication by positive integers,
-and the resulting numerical comparisons are checked by the Lean
-4.19.0 kernel. The finite inputs to the proof are as follows.
+The Lean~4 formalization \cite{lean} uses Mathlib \cite{mathlib} and is
+available in the repository \cite{repo} at
+\url{https://github.com/D-Sound2000/csw-even-trees}.
+The frozen proof revision is
+\begin{center}
+\texttt{c9d1bc8a6623fd62427d174da7f64527605b89ef}.
+\end{center}
+With Lean~4.19.0 and the pinned dependencies prepared as in the
+repository's \file{.github/workflows/lean.yml}, run from its root:
+\begin{quote}
+\small\ttfamily
+python3 formal/audit/clean\_build.py Unrestricted --csw "\$RUNNER\_TEMP/csw" --out "\$RUNNER\_TEMP/dary-build"
+\end{quote}
+The workflow prepares the pinned binary dependency checkout in
+\file{RUNNER_TEMP}/\file{csw} and sets \file{DARY_DEPENDENCY_PATH} to the pinned
+Mathlib dependency paths.
+The declarations \file{Audit.original_conjecture},
+\file{Audit.greatest_density}, and \file{Audit.all_positive_counts}
+in \file{formal/audit/Unrestricted.lean} give the count theorem,
+the greatest-density statement, and the finite-set count formulation.
+Their printed axiom dependencies are exactly \file{propext},
+\file{Classical.choice}, and \file{Quot.sound}.
+The frozen archive is \cite{archive},
+\href{https://doi.org/10.5281/zenodo.24706748}{doi:10.5281/zenodo.24706748}.
+The finite inequalities and their ranges are specified in
+Appendix~\ref{app:finite-inputs}.
 
-\begin{itemize}
-\item \textbf{Binary witnesses.} Appendix~\ref{app:binary} gives the
-finite step and gap checks and the induction that extends them to all
-widths and host sizes.
+\section{Use of AI tools}
 
-\item \textbf{Adjacent-width determinant.}
-Write \(D_j(n)=F_j(n)F_{j+1}(n+1)-F_{j+1}(n)F_j(n+1)\).
-For \(3\le d\le10\), \(d\le j\le20\) and
-\(\max(j+1,d(j-1))\le n<j^2\) the finite checks require \(D_j(n)\ge0\)
-if \(n<dj-1\), and otherwise
-\(2^j nD_j(n)\ge F_j(n)F_{j+1}(n)\).
-The analytic reduction in Appendix~\ref{app:adjacent-determinant}
-explains why the finite range suffices.
-
-\item \textbf{Dense pair comparison.} Let
-\(C_d(j)=\lceil w_d(j+1)/2\rceil\) with \(w_d\) as in
-Section~\ref{sec:local}. For \(d=3,\ 1\le j\le10\),
-\(d=4,\ 1\le j\le6\), and \(d=5,\ 1\le j\le3\),
-all three coefficients of the exchange polynomial are checked
-at \(0\le s\le x-2,\ x\le C_d(j)\). For \(d=4,5\) the
-bounded rows also check
-\(F_{j+1}(u)F_j(u+1)\le F_{j+1}(u+1)F_j(u)\) for
-\(0\le u<C_d(j)\). The pure crossing lift in
-Appendix~\ref{app:dense-pair} handles the larger rows.
-
-\item \textbf{Third target block.} For \(4\le d\le60\),
-\(2\le s\le29\) and \(\max(d+1,s+2)\le x\le2s+3\),
-the two moving factor differences for the columns \(F_2,F_3\)
-have all three coefficients nonnegative.
-For each \(1\le b\le d\), these coefficients multiplied by
-\(\bigl(F_2(s)+zF_3(s)\bigr)^{d-2}\) give a degree-\(b\)
-coefficient at least \(U_{2d+b}(x-1)-U_{2d+b}(s)\).
-This is the pointwise statement of \eqref{eq:seed-third-test},
-including the full-heavy residue \(b=d\). The interval payment
-test at the largest endpoint \(h\) checks only
-\(1\le b\le\min(d,h-2d)\). For the other residues the contained
-counts vanish. Monotonicity extends the checked interval payment
-to all endpoints and all unchanged capacities. The terminal
-point for \(d=60\) is \(s=29,\ x=61\).
-
-\item \textbf{Unscaled roots.} For \(4\le d\le11\),
-\(3\le p<d\lceil24/d\rceil\), \(p\le s<24p\), and
-\(s+2\le x\le T_d(p,s)\), the two finite disjunctions in
-Appendix~\ref{app:low} are checked. They cover every residue
-and every intermediate root capacity by coefficient and
-ratio bounds.
-
-\item \textbf{Scaled roots.} For \(3\le d\le11\),
-let \(J_0=\lceil24/d\rceil\). The terminal predicates in
-Appendix~\ref{app:normalized-tests} are checked for
-\(J_0\le J<dJ_0\), \(J\le S<S_{\rm stop}\), where
-\(S_{\rm stop}=13(J+1)+1\) at \(d=3\) and \(24(J+1)\)
-otherwise, and
-\[
- S\le X\le
- \left\lfloor
- \frac{(d-1)(dJ+1)(S+J+2)-1}{(d-1)dJ-1}
- \right\rfloor .
-\]
-The scale induction maps every remaining root in this
-range of arities to these tests, at arbitrary depth.
-No upper bound on the original host or target size is used.
-
-\item \textbf{Order for unscaled and scaled certificates.}
-These certificates use finite verification of monotonicity,
-scalar log-concavity, and adjacent-width determinant
-inequalities for a clipped profile. For \(3\le d\le11\),
-the tested adjacent columns are \(p,p+1\) with
-\(p_{\min}\le p<d\lceil24/d\rceil\), where \(p_{\min}=8\) at
-\(d=3\) and \(3\) otherwise. Let \(L\) be the maximum of
-\(p+2\), \(S_{\rm stop}+1\) (using \(J=p\)), \(24p+1\),
-the scaled upper endpoint at \(S=S_{\rm stop}\) plus 2,
-and \(T_d(p,24p)+2\). In the checks at \(0\le u\le L\)
-write \(f(u)=F_p(\min(u,L))\),
-\(g(u)=F_{p+1}(\min(u,L))\). The tests are
-\(f(u)\le f(u+1)\), \(g(u)\le g(u+1)\),
-\(g(u)f(u+1)\le g(u+1)f(u)\),
-\(f(u)f(u+2)\le f(u+1)^2\) for \(u\ge p\),
-and \(g(u)g(u+2)\le g(u+1)^2\) for \(u>p\),
-with positivity at the respective lower support bounds.
-Beyond \(L\) the two profiles are constant. Every argument
-in a pointwise terminal or unscaled test is at most \(L\).
-
-\item \textbf{Ternary checks.} The seed and unscaled ternary
-tests are specified in Appendix~\ref{app:seeds}. The finite
-bands are \(2\le s\le255,\ s+2\le x\le2s+3\) for target
-widths 7 through 9, and \(p\le s<256\) for \(p=3,4\) or
-\(p\le s<64p\) for \(5\le p<24\), in each case with
-\(s+2\le x\le T(p,s)\) from \eqref{eq:seed-ternary-endpoints}.
-The corresponding analytic bounds
-cover the larger minima.
-\end{itemize}
-
-The proof generators can combine tests by rectangular
-bounds before importing the resulting proofs. For example,
-a third-block rectangle uses a common nonnegative lower
-bound on each coefficient of \(\Delta_{s,x}\). The endpoint
-\(x\) of largest capacity bounds the contained loss for the
-whole interval by monotonicity of \(U_k\). The polynomial
-lower bound at the smallest intermediate capacity therefore
-applies to the whole rectangle. The finite order checks
-also justify propagation of growth and payment tests from
-corners by monotonicity of counts and their specified ratios.
-Thus the checks can use shared inequalities while proving
-the pointwise statements above.
-
-The archived source is commit
-\href{https://github.com/D-Sound2000/csw-even-trees/commit/c9d1bc8a6623fd62427d174da7f64527605b89ef}{%
-\texttt{c9d1bc8a6623fd62427d174da7f64527605b89ef}},
-with archival DOI \href{https://doi.org/10.5281/zenodo.24706748}{%
-\texttt{10.5281/zenodo.24706748}}.
-The binary step and gap propositions are proved by reduction in
-\href{https://github.com/D-Sound2000/csw-even-trees/blob/8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e/CSW/Certificate.lean}{\file{CSW/Certificate.lean}}
-at the pinned binary revision in \cite{csw}.
-For the unrestricted theorem, the normalized input is
-\file{Dary.CertFiniteOrder.normalized_choices}. The historical Boolean
-comparison \file{Dary.CertFiniteOrder.normalized_cells} is separately
-audited. The bounded third-block proof uses
-\file{Dary.CertThird.bounded_third}.
-Two independent clean source checkouts reproduced the unrestricted
-Lean 4.19.0 kernel verification at this revision. Each verified 1,900
-project modules and passed all 11 transitive axiom checks. The only
-axioms reported were \texttt{propext}, \texttt{Classical.choice},
-and \texttt{Quot.sound}. The respective records are
-\href{https://github.com/D-Sound2000/csw-even-trees/tree/54e9cdffe94abf706f02c27a4ea893bd4105b840/verification/first-clean}{\file{verification/first-clean/}}
-and
-\href{https://github.com/D-Sound2000/csw-even-trees/tree/54e9cdffe94abf706f02c27a4ea893bd4105b840/verification/second-clean}{\file{verification/second-clean/}}.
-The frozen revision also passed the hosted GitHub Actions kernel job on
-Ubuntu 24.04 with the official Lean 4.19.0 Linux release. That job
-compiled the same 1,900 project modules and accepted all 11 axiom
-reports.
-\href{https://github.com/D-Sound2000/csw-even-trees/actions/runs/46579095689}{GitHub Actions verification run}.
-
-\paragraph{Prior finite binary work.}
-On November 19, 2026, \texttt{mxym} posted a proof claim for the
-finite binary case, with Python and C++ certificate checks and an
-internal AI review \cite{mxym}. Its stated scope is all \(n\ge k\ge1\)
-at \(d=2\). The binary input in the present Lean proof comes from
-the CSW research repository at revision
-\texttt{8734ea5f952845dd9e5f48aa14e6ea2bdeb9933e} \cite{csw}.
-
-\paragraph{Contributions.}
-Dossou-Olory and Wagner posed the conjecture and supplied the
-leaf-induced counting recurrence. Dhruv Soundarapandian co-designed
-the research pipeline and directed this investigation. He proposed
-reducing the problem to a balanced root partition with zero-padded slots;
-selected ternary targets 10, 11, and 12 as diagnostics for a general
-induction; and directed the transition from successive fixed arities
-to eliminating the cofinite threshold.
-
-The Codex research ledger assigns the homogeneous curvature and
-propagation arguments and the cofinite local and outer criteria to S2;
-the ternary 10--12 calculation and effective column bound to E2; and
-the all-arity third-block argument to I2. C3 derived the mixed-carry
-inequality, A3 the unused-slot estimates and analytic threshold at
-twelve, and B3 the unscaled comparison and affine certificate. The
-coordinating AI derived the deletion localization, uniform large-minimum
-bound, amplification, and arbitrary-depth normalized comparison, and
-implemented the normalized tests. Codex agents carried out the
-formalization. The three completed source-first reviews of the frozen
-mathematical submission are attributed to U3one, U3two, and U3three
-in the ledger. They were independent AI reviews. No external human
-mathematical review is recorded.
+The author selected the problem, designed and directed a multi-agent AI
+pipeline using OpenAI Codex agents, and set the verification standard.
+AI agents developed the mathematical arguments, wrote the Lean~4
+formalization, and drafted the manuscript.
+The author's contributions included the root-partition reduction with
+zero-padded slots, choosing ternary targets 10--12 as diagnostics, and
+eliminating the cofinite threshold.
+The author reviewed the proof and revised the manuscript and takes
+responsibility for its content.
+Correctness of the main theorem is certified by the Lean kernel using
+only the standard axioms.
+No external human mathematical review had taken place at the time of
+writing.
 
 \appendix
 
 \section{The binary case}\label{app:binary}
 
-We give the binary argument from the pinned CSW source \cite{csw}. In this
-appendix write $E_n=E^2_n$, let $c_s(T)=c(E_s,T)$, and put
-$F_s(n)=c_s(E_n)$ for $s,n\ge1$. For the certificate in this appendix,
-extend the table by $F_s(0)=F_0(n)=0$. Every width used in the argument about
-trees is positive.
+We give the binary proof in the notation of Theorem~\ref{thm}, with
+\(d=2\). The earlier binary proof claim of \texttt{mxym} is acknowledged
+in the introduction \cite{mxym}.
+In this appendix write \(E_n=E^2_n\),
+\(c_s(T)=c(E_s,T)\), and \(F_s(n)=c_s(E_n)\) for positive
+indices. Write \(U\oplus V\) for the join at a new root.
+Thus \(E_1\) is a leaf and
+\(E_n=E_{\lfloor n/2\rfloor}\oplus E_{\lceil n/2\rceil}\)
+for \(n\ge2\).
+For the binary certificate only, extend the table by
+\(F_s(0)=F_0(n)=0\); the zero-width convention of
+Section~\ref{sec:root} is not used in this appendix.
 
-For $s\ge2$, let $\mathcal O_s$ consist of the distinct orderings of
-$(\lfloor s/2\rfloor,\lceil s/2\rceil)$. Write $U\oplus V$ for the tree
-with children $U,V$. Partition the selected subsets by the root children
-they meet to obtain
-\begin{equation}\label{eq:binary-join}
- c_s(U\oplus V)=c_s(U)+c_s(V)
-   +\sum_{(p,q)\in\mathcal O_s}c_p(U)c_q(V).
+For $s\ge2$, let $\OO_s$ contain the distinct orderings of $(\fl{s/2},\ce{s/2})$. Partitioning by the root children met by the selected leaves gives
+\begin{equation}
+ c_s(U\oplus V)=c_s(U)+c_s(V)+\sum_{(p,q)\in\OO_s}c_p(U)c_q(V). \label{eq:binary-join}
 \end{equation}
-A subset meeting both children has a unique restriction in each of them.
-When $p=q$ there is one assignment, and when $p<q$ there are two.
-Also $F_1(n)=n$, $F_s(n)=0$ for $n<s$, and $F_s(s)=1$.
-Deleting a leaf from a larger child of $E_n$, recursively doing the same
-within that child, produces $E_{n-1}$ for $n\ge2$. Hence $F_s(n)$ is
-nondecreasing and is positive precisely on $n\ge s$ for $s\ge1$.
+We have $F_1(n)=n$, $F_s(n)=0$ for $n<s$, and $F_s(s)=1$. Recursively delete a leaf from a larger child (either in a tie) to see that $E_n$ contains $E_{n-1}$ as a restriction for $n\ge2$. Hence $F_s(n)$ is nondecreasing and positive for $n\ge s$.
 
-Let $P(s)$ assert $c_s(T)\le F_s(n)$ for every $n$-leaf host $T$.
-It holds for $s=1,2,3$ because there is one unordered full binary
-shape at each of these sizes. If there is a least failing $k$, put
-$H=\lceil k/2\rceil<k$. We can use $P(s)$ for $1\le s\le H$
-at every host size.
+For example, $E_6=E_3\oplus E_3$ has $\binom32^2=9$ copies of $E_4$. The alternative $E_2\oplus E_4$ has six crossing copies and one inside its larger child, giving seven. In both cases each distinct choice of leaves contributes once.
 
-\subsection{The four-subtree switch}
+Let $P(s)$ assert the theorem at target size $s$, for all host sizes. If a least failing target $k$ exists, then $k\ge4$, since every nonempty subset of at most three leaves induces the unique shape of its size. Write $H=\ce{k/2}<k$. We may apply $P(s)$ for $s\le H$ even at host sizes larger than the host under consideration.
 
-For $1\le i\le h\le H$ and $1\le u\le v$ write
+\subsection{A four-subtree switch}\label{app:binary-2}
+For $1\le i\le h$ and $1\le u\le v$, put
 \[
- \mathcal D_{i,h}(u,v)=F_i(u)F_h(v)-F_h(u)F_i(v).
+ \D_{i,h}(u,v)=F_i(u)F_h(v)-F_h(u)F_i(v).
 \]
-Suppose first that all these minors are nonnegative. We derive $P(k)$ by
-induction on host size. For $n<k$ the two counts vanish. For a fork with
-child sizes $a\le b$, optimize both children in \eqref{eq:binary-join}.
-Use host-size induction on the contained $k$-counts and $P(s)$ for each
-crossing factor, as its width is at most $H$. The resulting tree is
-$E_a\oplus E_b$ and agrees with $E_n$ if $b-a\le1$.
+We first show that $P(k)$ follows if $\D_{i,h}(u,v)\ge0$ whenever $h\le H$. Local comparisons of four subtrees also occur for quartets and five-leaf patterns \cite{quartet,exchange,fischer}.
 
-If $a\ge2$ and $b-a\ge2$, its balanced-grandchild sizes are
+Induct on the host size $n$. The count vanishes if $n<k$. At a root with child sizes $a\le b$, replace its children by $E_a,E_b$. This can only increase the right side of \eqref{eq:binary-join}. Use the host induction for the two $c_k$ terms and smaller-target extremality for each factor in a crossing product. If $b-a\le1$ the new tree is $E_n$.
+
+Suppose $b-a\ge2$ and $a\ge2$. The four balanced grandchildren then have sizes
 \[
- A=\lfloor a/2\rfloor\le B=\lceil a/2\rceil\le
- C=\lfloor b/2\rfloor\le D=\lceil b/2\rceil .
+ A=\fl{a/2}\ \le\ B=\ce{a/2}\ \le\ C=\fl{b/2}\ \le\ D=\ce{b/2}.
 \]
-Switch the pairing from $AB\mid CD$ to $AD\mid BC$, with juxtaposition
-denoting a join. The new root is centered since
+Switch the root pairing from $AB\mid CD$ to $AD\mid BC$, where juxtaposition denotes a join. The four positions in each diagram stand for the same four subtrees.
+\begin{center}
+\setlength{\unitlength}{1pt}%
+\pairing{A}{B}{C}{D}\hspace{1em}\raisebox{15pt}{$\longrightarrow$}\hspace{1em}\pairing{A}{D}{B}{C}
+\end{center}
+\noindent The new root is centered because
 $(A+D)-(B+C)=(D-C)-(B-A)\in\{-1,0,1\}$.
-The induced shape is unchanged for a subset meeting only one or two of
-the four grandchildren.
+We compare the target count before reoptimizing either new child.
 
-For three occupied grandchildren, let $h$ be the selected width in the
-lone occupied grandchild on one side of the root, and $g$ the selected
-width on the other. For each $(h,g)\in\mathcal O_k$ put
-$K(i,l)=\sum_{(x,y)\in\mathcal O_g}F_x(i)F_y(l)$. It is symmetric.
-The counts from the occupied triples $ABC$ and $ACD$ satisfy
+Subsets meeting only one or two grandchildren induce the same shape in both pairings. For three occupied grandchildren, let $h$ be the selected size in the lone occupied grandchild on one side and $g$ the combined size on the other side. For each $(h,g)\in\OO_k$, set
+\[
+ K(i,l)=\sum_{(x,y)\in\OO_g}F_x(i)F_y(l).
+\]
+This expression is symmetric. The gains from the triples $ABC$ and $ACD$ sum to
 \begin{align*}
- &F_h(C)K(A,B)+F_h(A)K(C,D)\\
- &\qquad\le F_h(A)K(B,C)+F_h(C)K(A,D).
+ &F_h(A)K(B,C)-F_h(C)K(A,B)+F_h(C)K(A,D)-F_h(A)K(C,D)\\[-2pt]
+ &\hspace{2.6em}=\sum_{(x,y)\in\OO_g}\D_{x,h}(A,C)\,[F_y(D)-F_y(B)].
 \end{align*}
-Indeed, expanding the right side minus the left gives
-$\sum_{(x,y)\in\mathcal O_g}\mathcal D_{x,h}(A,C)(F_y(D)-F_y(B))$.
-The corresponding difference for the other two triples is
-$\sum_{(x,y)\in\mathcal O_g}\mathcal D_{x,h}(B,D)(F_y(C)-F_y(A))$.
-Here $x\le h$ because the two root widths differ by at most one, $h\ge2$,
-and $x\le\lceil g/2\rceil\le h$. Both sums are nonnegative by the
-minor assumption and monotonicity.
+The other two triples give $\sum_{(x,y)\in\OO_g}\D_{x,h}(B,D)[F_y(C)-F_y(A)]$. In each case $x\le h$, since $g\ge2$ and the top sizes differ by at most one. The minor hypothesis and monotonicity make both sums nonnegative.
 
-With four occupied grandchildren, all assigned widths agree for $k=4r$.
-For $k=4r+1$ or $k=4r+3$ exactly one width differs from the other three,
-and both pairings permit all four positions for it. For $k=4r+2$ each
-pair needs one $r$ and one $r+1$. With
-$M(i,l)=F_r(i)F_{r+1}(l)+F_{r+1}(i)F_r(l)$, the comparison is
+With four occupied grandchildren, all four assigned sizes agree if $k=4r$. For $k=4r+1$ or $4r+3$, precisely one size differs from the others and either pairing permits all four placements. If $k=4r+2$, each pair needs one $r$ and one $r+1$. Put $X_t=F_r(t)$, $Y_t=F_{r+1}(t)$ and $M(i,l)=X_iY_l+Y_iX_l$. Then
 \[
- M(A,B)M(C,D)\le M(A,D)M(B,C).
+ M(A,D)M(B,C)-M(A,B)M(C,D)
+ =\D_{r,r+1}(A,C)\D_{r,r+1}(B,D)\ge0.
 \]
-In the expansion of the difference, the remaining terms form the
-product $\mathcal D_{r,r+1}(A,C)\mathcal D_{r,r+1}(B,D)$,
-which is nonnegative.
-This accounts for every subset in the switch.
 
-If $a=1$ and $b-a\ge2$, both target root children still have at least
-two leaves. Every old successful subset therefore avoids the singleton.
-Rotating $(1,(C,D))$ to $((1,C),D)$ preserves those subsets and centers
-the root, since $D-C$ is zero or one. After either operation, optimize
-the two new children with the same induction hypotheses in
-\eqref{eq:binary-join}. They have strictly fewer than $n$ leaves. The
-resulting tree is $E_n$, proving the claimed implication from the minors.
+It remains to treat $a=1$. Both root children of $E_k$ have at least two leaves, so every old copy avoids the singleton. Rotating $(1,(C,D))$ to $((1,C),D)$ preserves those copies and centers the root. In either case use \eqref{eq:binary-join} and the same induction hypotheses to optimize the two new children. The resulting host is $E_n$.
 
-\subsection{Growth bounds from smaller targets}
+\subsection{Deletion, leaf expansion and cloning}\label{app:binary-3}
+Assume $P(s)$ for $1\le s\le H$ and take all host sizes $m,n$ in this section to be positive. Write $\Delta F_s(m)=F_s(m+1)-F_s(m)$ and, on positive support, $G_s(m)=F_s(m+1)/F_s(m)$. The following three estimates control the growth of balanced-host counts. Deletion averages and expansions of leaves also occur in the study of $d$-ary inducibility \cite{dary}.
 
-Assume $P(s)$ for $1\le s\le H$ and put
-$\Delta F_s(m)=F_s(m+1)-F_s(m)$. A successful $s$-subset of $E_{m+1}$
-survives exactly $m+1-s$ single-leaf deletions if $s\le m+1$.
-The resulting hosts each have at most $F_s(m)$ copies. Thus, for
-$m\ge1$,
-\begin{equation}\label{eq:binary-delete}
- (m+1-s)F_s(m+1)\le(m+1)F_s(m),\qquad
- \Delta F_s(m)\le\frac{s}{m+1}F_s(m+1).
+\lead{Deleting one leaf.} Each successful $s$-subset of $E_{m+1}$ survives exactly $m+1-s$ single-leaf deletions when $s\le m+1$. Each resulting $m$-leaf host has at most $F_s(m)$ copies. Thus $(m+1-s)F_s(m+1)\le(m+1)F_s(m)$ and
+\begin{equation}
+ \Delta F_s(m)\le\frac{s}{m+1}F_s(m+1). \label{eq:binary-delete}
 \end{equation}
-If $s>m+1$ both counts are zero.
+For $s>m+1$ both counts vanish. In particular $G_s(m)\le(m+1)/(m+1-s)$ whenever $m\ge s$.
 
-Let $n=2m+e$ with $m\ge1$ and $e\in\{0,1\}$. Doubling every leaf
-of $E_m$ to a cherry yields $2^s$ choices of one twin per successful
-subset. If $e=1$, attach one more leaf at the root. Alternatively,
-double all but $2-e$ leaves of $E_{m+1}$. This yields at least
-$2^{s-2+e}$ lifts per successful subset, because at least $s-2+e$
-of its selected leaves are doubled. Projection to the original leaves
-recovers the original subset in both constructions. By $P(s)$ on the
-two constructed $n$-leaf hosts,
-\begin{equation}\label{eq:binary-lift}
- F_s(m)\le2^{-s}F_s(n),\qquad
- F_s(m+1)\le2^{2-e-s}F_s(n).
+\lead{Expanding several leaves.} Let $n=2m+e$ with $e\in\{0,1\}$ and $m\ge1$. Replace each leaf of $E_m$ by a cherry. Each successful $s$-subset lifts in $2^s$ ways by choosing one twin at each selected leaf. Attach a singleton at the root if $e=1$. Alternatively, start with $E_{m+1}$ and leave $2-e$ leaves undoubled. At least $s-2+e$ selected leaves are doubled, giving at least $2^{s-2+e}$ lifts of each copy. Projection to the original leaves recovers the original subset. Applying $P(s)$ to these $n$-leaf hosts gives
+\begin{equation}
+ F_s(m)\le 2^{-s}F_s(n),\qquad F_s(m+1)\le 2^{2-e-s}F_s(n). \label{eq:binary-lift}
 \end{equation}
 
-For a single-leaf clone, let $T_v$ be $E_n$ with a cherry replacing
-leaf position $v$, and let $d_v$ count the successful subsets that
-contain $v$. Each successful subset avoiding $v$ has one lift avoiding
-both twins. Each containing $v$ has two lifts, distinguished by which
-twin it uses. In the latter case the new unary vertex is suppressed.
-Projection distinguishes subsets with different originals. Summing over
-all leaf positions counts each original successful subset in $d_v$
-exactly $s$ times. By $P(s)$ for the cloned hosts,
-\[
- (n+s)F_s(n)=\sum_v (F_s(n)+d_v)
-       \le\sum_v c_s(T_v)\le nF_s(n+1).
-\]
-Thus $n\Delta F_s(n)\ge sF_s(n)$ for $n\ge1$. Defining
-$G_s(n)=F_s(n+1)/F_s(n)$ for $n\ge s$, this and
-\eqref{eq:binary-delete} give
-\begin{equation}\label{eq:binary-growth}
- 1+\frac{s}{n}\le G_s(n)\le\frac{n+1}{n+1-s}.
+\lead{Cloning one leaf.} The complementary bound is
+\begin{equation}
+ n\Delta F_s(n)\ge s F_s(n) \qquad(n\ge1,\ 1\le s\le H). \label{eq:binary-clone}
 \end{equation}
+For each leaf position $v$ of $E_n$, let $T_v$ be the tree obtained by replacing that leaf by a cherry. Let $d_v$ count the successful $s$-subsets containing $v$. A subset avoiding $v$ has one lift avoiding both twins. A subset containing $v$ has two lifts, one for each choice of twin. Restriction suppresses the new unary vertex in the latter case, preserving the old shape. Projection recovers the old subset, and the two single-twin choices occupy distinct leaf positions. We therefore count at least $F_s(n)+d_v$ copies in $T_v$. Additional copies using both twins may occur.
 
-\subsection{Transfer to half the target width}
-
-For $1\le j<H$ and $n\ge j+1$ define the nonnegative gap
+Each old successful subset contributes to $d_v$ at exactly $s$ positions. Since $T_v$ has $n+1$ leaves, $P(s)$ at that size gives
 \[
- Q(n,j)=\max\left\{0,\ n\left(1-\frac{G_j(n)}{G_{j+1}(n)}\right)\right\}
-       =\frac{n\max\{0,\mathcal D_{j,j+1}(n,n+1)\}}{F_j(n)F_{j+1}(n+1)}.
+ (n+s)F_s(n)=\sum_{v\in L(E_n)}\big(F_s(n)+d_v\big)
+ \le\sum_{v\in L(E_n)}c_s(T_v)\le n F_s(n+1).
 \]
-Applying the upper bound in \eqref{eq:binary-growth} at $j$ and the
-lower bound at $j+1$ gives
-\[
- Q(n,j)\ge \frac{n(n+1-j^2)}{(n+1)^2-j^2}\ge\frac12
-       \qquad(n\ge2j^2).
-\]
-The final inequality reduces to $n(n-2j^2)+j^2-1\ge0$.
-This covers column $j=1$ on its full ratio domain. For $2\le j\le7$ the
-finite certificate below gives $Q(n,j)\ge1/2$ on every remaining row
-with $n\ge j+1$.
+This is \eqref{eq:binary-clone}. The sum has one term for each position even if several cloned hosts are isomorphic. For $s=1$ equality holds, and $n<s$ gives a zero right side in \eqref{eq:binary-clone}. Only extremality for the smaller target $s$ at size $n+1$ was used. The indexed lower bound holds for arbitrary hosts and patterns by induction on the host using the counting recurrence. Applying the upper bound to $E_n$ and $E_s$ gives the displayed lower growth bound.
 
-Now let $8\le j<H$ and $n=2m+e\ge2j-2$, where $e\in\{0,1\}$, and
-put $p=\lfloor j/2\rfloor$. Then $m\ge\max(p+1,2p-2)$. For $l=j,j+1$,
-let $W_l(n)=F_l(m)+F_l(m+e)$ and $C_l(n)=F_l(n)-W_l(n)$.
-These are the counts within one child and across the root, respectively.
-Put $g_l=C_l(n+1)/C_l(n)$. All crossing denominators are positive
-because $m\ge p+1$. For $R=G_p(m)$ and $S=G_{p+1}(m)$,
-\eqref{eq:binary-join} gives the crossing growth factors
+For later comparison, \eqref{eq:binary-delete} and \eqref{eq:binary-clone} give the following bounds on the same growth factor.
 \[
- \begin{array}{c|ccc}
+ 1+\frac{s}{n}\ \le\ G_s(n)\ \le\ \frac{n+1}{n+1-s}
+ \qquad(n\ge s).
+\]
+
+\subsection{A half-size transfer for adjacent columns}\label{app:binary-4}
+For $1\le j<H$ and $n\ge j+1$ introduce the signed normalized gap
+\[
+ Q(n,j)=n\left(1-\frac{G_j(n)}{G_{j+1}(n)}\right)
+ =\frac{n\D_{j,j+1}(n,n+1)}{F_j(n)F_{j+1}(n+1)}.
+\]
+Equations \eqref{eq:binary-delete} and \eqref{eq:binary-clone}, applied to $j$ and $j+1$, imply
+\[
+ Q(n,j)\ \ge\ \frac{n(n+1-j^2)}{(n+1)^2-j^2}\ \ge\ \tfrac12
+ \qquad(n\ge2j^2).
+\]
+The second inequality is equivalent to $n(n-2j^2)+j^2-1\ge0$. At $j=1$, the identities $F_1(n)=n$ and $F_2(n)=\binom n2$ give $Q(n,1)=1$. For $2\le j\le\min(7,H-1)$, the finite comparisons in Appendix~\ref{app:binary-6} establish the half-gap on all remaining supported rows.
+
+Let $8\le j<H$, $n=2m+e\ge2j-2$ with $e\in\{0,1\}$, and $p=\fl{j/2}$. Then $m\ge j-1\ge\max(p+1,2p-2)$. For each column $l=j,j+1$, let $W_l(n)=F_l(m)+F_l(m+e)$ be the within-child count and $C_l(n)=F_l(n)-W_l(n)$ the crossing count. Put $g_l=C_l(n+1)/C_l(n)$. Their denominators are positive here. Writing $R=G_p(m)$ and $S=G_{p+1}(m)$, recurrence \eqref{eq:binary-join} gives the crossing ratios
+\[
+\begin{array}{c|ccc}
  l&2p&2p+1&2p+2\\ \hline
  e=0 &R &(R+S)/2&S\\
  e=1 &R &2RS/(R+S)&S .
- \end{array}
+\end{array}
 \]
-If $R\le S$, then $Q(m,p)=m(1-R/S)$. The two consecutive
-gaps $1-u/v$ in either row are
-$(S-R)/(2S)$ and $(S-R)/(S+R)$, in an order determined by $e$.
-Each is at least $(1-R/S)/2$. It follows that
-\begin{equation}\label{eq:binary-cross}
- n(1-g_j/g_{j+1})\ge\frac{n}{2m}Q(m,p)\ge Q(m,p).
+An even column has one root orientation and an odd column has two. If $R\le S$, the two relative gaps $1-u/v$ are $(S-R)/(2S)$ and $(S-R)/(S+R)$ in some order. Each is at least $(1-R/S)/2$. Consequently
+\begin{equation}
+ n(1-g_j/g_{j+1})\ge \frac{n}{2m}\,Q(m,p)\ge Q(m,p). \label{eq:binary-cross}
+\end{equation}
+Appendix~\ref{app:binary-5} supplies $Q(m,p)>0$ before this comparison is used.
+
+We must restore the within-child counts. Exactly,
+\[
+ G_l(n)-g_l=\big[\Delta F_l(m)-(g_l-1)W_l(n)\big]/F_l(n).
+\]
+From \eqref{eq:binary-lift}, $W_l(n)/F_l(n)\le3\cdot2^{-l}$ (the even case costs only $2\cdot2^{-l}$). Equations \eqref{eq:binary-delete} and \eqref{eq:binary-lift} and $n/(m+1)\le2$ give $n\Delta F_j(m)/F_j(n)\le8j2^{-j}$. For $z=\ce{(j+1)/2}\le(j+2)/2$, the table and \eqref{eq:binary-delete} give $g_{j+1}-1\le z/(m+1-z)$. Using $m+1\ge j$ yields
+\[
+ n(g_{j+1}-1)\le 2j(j+2)/(j-2)\le4j.
+\]
+Thus $n(g_{j+1}-1)W_{j+1}(n)/F_{j+1}(n)\le6j2^{-j}$.
+
+Abbreviate $G_l(n)$ by $G_l$. The quantity $G_j/G_{j+1}-g_j/g_{j+1}$ equals
+\[
+ \frac{(G_j-g_j)+(g_j/g_{j+1})(g_{j+1}-G_{j+1})}{G_{j+1}}.
+\]
+Here $g_j/g_{j+1}\le1$, $g_j\ge1$ and $G_{j+1}\ge1$. Bound each signed summand above by its positive part before dropping these coefficients. The two preceding bounds and \eqref{eq:binary-cross} give the transfer
+\begin{equation}
+ Q(n,j)\ge Q(\fl{n/2},\fl{j/2})-14j2^{-j}. \label{eq:binary-transfer}
 \end{equation}
 
-To return to the whole counts, use $F_l=C_l+W_l$ and
-$W_l(n+1)-W_l(n)=\Delta F_l(m)$ for either parity. Since
-$g_l\ge1$ and $\Delta F_l(m)\ge0$, these identities give the two
-one-sided bounds
+\subsection{Propagation and the near-diagonal strip}\label{app:binary-5}
+\lead{Large hosts.} In the range $n\ge2j-2$, $j\ge8$, halving both indices preserves the domain $m\ge\max(p+1,2p-2)$. Iteration reaches a base column $p\le7$. Read the chain in reverse. Subsequent indices $r\ge8$ at least double. Write $\ell(r)=14r2^{-r}$. This function decreases for integer $r\ge2$, and $\ell(2r)/\ell(r)=2^{1-r}\le1/128$ for $r\ge8$. The total loss along any chain is at most
 \[
- G_j(n)-g_j\le\frac{\Delta F_j(m)}{F_j(n)},\qquad
- g_{j+1}-G_{j+1}(n)\le\frac{(g_{j+1}-1)W_{j+1}(n)}{F_{j+1}(n)}.
+ \frac{\ell(8)}{1-1/128}=\frac{56}{127}.
 \]
-By \eqref{eq:binary-lift},
-$W_{j+1}(n)/F_{j+1}(n)\le3\cdot2^{-(j+1)}$.
-By \eqref{eq:binary-delete} and \eqref{eq:binary-lift},
+Starting from $1/2$, each prefix retains a gap at least $15/254>0$. More explicitly, induct on $j$ with lower bound $1/2$ minus the losses on its own chain. The predecessor bound implies $R\le S$ before \eqref{eq:binary-cross} and \eqref{eq:binary-transfer} are applied to the current column.
+
+\lead{All supported rows.} Induct on $j$ to show $\D_{j,j+1}(n,n+1)>0$ whenever $n\ge j$. At $n=j$ the determinant is one. The base columns and large hosts are settled. It remains to check $j+1\le n<2j-2$. Every root child at both $n$ and $n+1$ then has fewer than $j$ leaves. For both target sizes, all four entries of the minor count only crossing copies.
+
+Write $L(t,j)=\D_{j,j+1}(t-1,t)$ and $p=\fl{j/2}$. The crossing recurrence gives
 \[
- \frac{n\Delta F_j(m)}{F_j(n)}
- \le\frac{nj}{m+1}2^{2-e-j}\le8j2^{-j}.
+ L(n+1,j)=F_{\ce{j/2}}\!\left(\fl{(n+1)/2}\right)^2
+                  L\!\left(\ce{(n+1)/2},p\right).
 \]
-For $z=\lceil(j+1)/2\rceil\le(j+2)/2$, the mean formulas and
-\eqref{eq:binary-growth} bound $g_{j+1}-1$ by $z/(m+1-z)$.
-Since $m+1\ge j$ and $n\le2(m+1)$, this gives
+To verify all four parities, set $U=F_p(b)$, $V=F_{p+1}(b)$, $u=F_p(b+1)$, $v=F_{p+1}(b+1)$. For host rows $2b,2b+1,2b+2$ and target columns $2p,2p+1,2p+2$, the crossing contributions are
 \[
- n(g_{j+1}-1)\le \frac{2j(j+2)}{j-2}\le4j,
- \qquad
- \frac{n(g_{j+1}-1)W_{j+1}(n)}{F_{j+1}(n)}\le6j2^{-j}.
+ \begin{pmatrix}U^2&2UV&V^2\\ Uu&Uv+Vu&Vv\\u^2&2uv&v^2\end{pmatrix}.
 \]
-Abbreviate $G_l(n)$ by $G_l$. To compare quotients, multiply the
-bound on $g_{j+1}-G_{j+1}$ by $g_j/g_{j+1}\in[0,1]$ and add
-the bound on $G_j-g_j$. Dividing by $G_{j+1}\ge1$ gives
+Its adjacent minors are $Uv-Vu$ times $U^2,V^2,u^2,v^2$, respectively, in row-major order. The square in the displayed identity is positive since $n\ge j+1$. The lower row of the child minor is $\ce{(n+1)/2}-1\ge p$, including the possible child diagonal. Induction on the smaller column proves strict positivity. For $n<j$ the minor vanishes by the support condition.
+
+Adjacent minors suffice. If $u<h$ then $F_h(u)=0$. If $u\ge h$, the relevant entries are positive. Consecutive row and column comparisons make each ratio $F_{j+1}/F_j$ nondecreasing with host size. Multiplying those ratios for $i\le j<h$ proves the general minor inequality. For $i=h$ or $u=v$ the determinant vanishes.
+
+Every minor required in Appendix~\ref{app:binary-2} therefore has the correct sign, using only $P(s)$ for $s\le H$. The switch proves $P(k)$, contradicting the choice of $k$. This proves the theorem. \hfill$\square$
+
+\lead{The sign convention in Lean.}
+Put $A=F_j(n)F_{j+1}(n+1)$ and $B=F_{j+1}(n)F_j(n+1)$. The formal arithmetic compares fractions by cross multiplication in the natural numbers. Its gap is
 \[
- \frac{G_j}{G_{j+1}}-\frac{g_j}{g_{j+1}}
- \le \frac{14j}{n2^j}.
+ \widehat Q(n,j)=\frac{n\,\max(A-B,0)}{\max(A,1)},
 \]
-Taking the nonnegative gap and using \eqref{eq:binary-cross} gives
-\begin{equation}\label{eq:binary-transfer}
- Q(n,j)\ge Q(\lfloor n/2\rfloor,\lfloor j/2\rfloor)-14j2^{-j}.
-\end{equation}
+where $A-B$ in this display is an integer difference. On supported rows $A>0$, and $\widehat Q=\max(Q,0)$ whenever the growth ratios defining $Q$ exist. The formal transfer bounds this clipped quantity. A positive predecessor forces its signed determinant positive, permitting the crossing step. The induction produces a positive bound at the current row, so clipping cannot hide a zero or negative signed determinant there. The implementation retains the reserve $15/254+\ell(j)/127$ in each large column.
 
-\subsection{Positivity on every supported row}
-
-Halving $(n,j)$ in the transfer range preserves
-$\lfloor n/2\rfloor\ge\max(\lfloor j/2\rfloor+1,2\lfloor j/2\rfloor-2)$
-and eventually reaches a base column at most seven. In reverse along
-this chain, successive nonbase columns at least double. Write
-$\ell(r)=14r2^{-r}$. This decreases for integers $r\ge2$, and
-$\ell(2r)/\ell(r)=2^{1-r}\le1/128$ for $r\ge8$. The total loss on
-any such chain is at most $\ell(8)/(1-1/128)=56/127$.
-Starting from $1/2$, every prefix retains at least
-$1/2-56/127=15/254>0$. Formally, induct on $j$ with lower bound $1/2$
-minus the loss along its own chain. The positive predecessor gives
-$R\le S$ before \eqref{eq:binary-cross} and
-\eqref{eq:binary-transfer} are used for the current column.
-
-We now use a second induction on $1\le j<H$, for
-$\mathcal D_{j,j+1}(n,n+1)>0$ on $n\ge j$. At $n=j$ the minor is
-one by the support values. The positive gap proves this assertion in
-the base columns and the transfer range. If $j+1\le n<2j-2$, every child of both
-$E_n$ and $E_{n+1}$ has fewer than $j$ leaves. All four entries of
-the minor are crossing counts. Put
-$L(t,j)=\mathcal D_{j,j+1}(t-1,t)$ and $p=\lfloor j/2\rfloor$.
-For host rows $2b,2b+1,2b+2$ and target columns $2p,2p+1,2p+2$ the
-crossing table is
+\subsection{The finite certificate and its connection to leaf subsets}\label{app:binary-6}
+The finite obligation involves $2\le j\le7$ and $j\le n<2j^2$. Using the products $A,B$ from Appendix~\ref{app:binary-5}, the assertion checked in every case is
 \[
- \begin{pmatrix} U^2&2UV&V^2\\ Uu&Uv+Vu&Vv\\u^2&2uv&v^2\end{pmatrix},
- \qquad
- (U,V,u,v)=(F_p(b),F_{p+1}(b),F_p(b+1),F_{p+1}(b+1)).
+ A>0,\qquad 2nB+A\le2nA.
 \]
-The four adjacent minors are $Uv-Vu$ times $U^2,V^2,u^2,v^2$ in
-row-major order. In particular,
-\[
- L(n+1,j)=F_{\lceil j/2\rceil}\bigl(\lfloor(n+1)/2\rfloor\bigr)^2
-          L\bigl(\lceil(n+1)/2\rceil,p\bigr).
-\]
-The square is positive since $n\ge j+1$, and the lower row of the
-child minor is $\lceil(n+1)/2\rceil-1\ge p$, including its possible
-diagonal. Induction gives positivity. For $n<j$ the minor vanishes.
+This is the cross-multiplied half-gap, valid also on the diagonal $n=j$, where the comparison via $G_{j+1}(n)$ is undefined. At that row $B=0$ and $A=1$.
 
-If $u<h$, the arbitrary minor $\mathcal D_{i,h}(u,v)$ is nonnegative
-because $F_h(u)=0$. If $u\ge h$, every denominator is positive.
-The adjacent minors make each $F_{j+1}(u)/F_j(u)$ nondecreasing in the
-host index $u$, for $i\le j<h$. Multiplying the comparisons gives the
-same order for $F_h/F_i$ and hence
-$\mathcal D_{i,h}(u,v)\ge0$. Equal columns or rows give zero.
-This supplies every minor required by the switch from the already
-available $P(s)$ for $s\le H$. The switch establishes $P(k)$, which
-excludes the least failing width.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\hline
+Target column $j$ & 2&3&4&5&6&7\\
+\hline
+Finite comparisons & 6&15&28&45&66&91\\
+A minimizing lower host $n$ &7&4&30&48&8&8\\
+\hline
+\end{tabular}
+\end{center}
+The table covers 251 comparisons. Its smallest normalized value $n(A-B)/A$ is $2/3$, attained, for example, at $(j,n)=(3,4)$ and $(7,8)$. The induction requires only the certified half-gap.
 
-\subsection{Finite certificate}
+\lead{Checking the witness.} Each row of the finite table is an array of natural numbers. The bounds are $0\le n\le98$ and $0\le s\le8$, with $s$ the target. Check every one of the $99\cdot9$ entries against \eqref{eq:binary-join} on its balanced host. The boundary rules set row~0 and column~0 to zero, column~1 to $n$, and the remaining entries of row~1 to zero. All recurrence arguments on nontrivial rows use smaller hosts. Check also the displayed inequality and positive denominator for every required pair. Both finite statements are closed decidable propositions, checked by kernel reduction.
 
-For $2\le j\le7$ and $j\le n<2j^2$, put
-$A=F_j(n)F_{j+1}(n+1)$ and $B=F_{j+1}(n)F_j(n+1)$.
-The checked predicate is
-\begin{equation}\label{eq:binary-cert}
- A>0,\qquad 2nB+A\le2nA .
-\end{equation}
-It is the half-gap by integer cross multiplication and includes the
-diagonal $n=j$, where $A=1$ and $B=0$. The numbers of required pairs are
-$6,15,28,45,66,91$ for $j=2,3,4,5,6,7$, a total of 251 comparisons.
+The stored table must also equal the table in the theorem. The semantic counts satisfy the same recurrence. Strong induction on the host size identifies any solution with the witness on its rectangle. Hence the finite comparison proves the half-gap for the actual counts. One may reproduce the underlying arithmetic by filling the rectangle row by row with \eqref{eq:binary-join} and testing the two displayed conditions. Appendices~\ref{app:binary-4}--\ref{app:binary-5} supply the unbounded part of the proof.
 
-The finite calculation uses the rectangle $0\le s\le8$,
-$0\le n\le98$. To reproduce the mathematical predicate, fill the
-rectangle in increasing $n$, setting $f_s(0)=f_0(n)=0$,
-$f_1(n)=n$, and $f_s(1)=0$ for $s\ge2$. For $s,n\ge2$, use
-$a=\lfloor n/2\rfloor$, $b=n-a$, $p=\lfloor s/2\rfloor$,
-$q=s-p$, and compute
-\[
- f_s(n)=f_s(a)+f_s(b)+f_p(a)f_q(b)
-  +\begin{cases}0 & p=q,\\f_q(a)f_p(b)&p<q.\end{cases}
-\]
-Loop over $j=2,\ldots,7$ and $n=j,\ldots,2j^2-1$, form $A$ and $B$
-with $f$ in place of $F$, and test both conditions in
-\eqref{eq:binary-cert}. All operations are in exact integers.
+\lead{What the formal count measures.} A tree is a leaf or an ordered pair of trees. Forgetting the child order yields every rooted unordered full binary shape. Shape equivalence accepts either matching of the two children independently at each fork. Host leaves have distinct positions tagged by the root child they occupy. A mask selects each position once or omits it. At a fork, restriction drops an empty side, retains the sole occupied side, or joins two occupied restrictions. These rules root the result at the least common ancestor and contract unary paths.
 
-
-The recurrence for the finite table is the recurrence for actual
-copies in \eqref{eq:binary-join}. Strong induction on the host size
-identifies the table with the copy counts throughout the rectangle,
-since every nontrivial step uses strictly smaller hosts.
+The formal count counts each successful selection once. It equals the length of a duplicate-free list of precisely the masks of the required size and shape. It is invariant under every change of child ordering in the host or pattern. The even-tree construction has the prescribed number of leaves and is unique up to shape equivalence among recursively balanced trees.
 
 \section{Initial target widths}\label{app:seeds}
 
@@ -1321,7 +1174,7 @@ allowed \(x\) on all rows of the interval. Otherwise bisect
 the \(s\)-interval at its midpoint unless it is a singleton.
 On a singleton row \(s=a\), test \(B\) downwards from
 \(T(p,a)\) to \(a+2\) and take the first passing mass endpoint,
-if there is one. It covers all \(x\le B\) in the row.
+if one exists. It covers all \(x\le B\) in the row.
 Every remaining endpoint passes the direct test for each
 \(0\le b<3\), and a row with no passing mass endpoint is
 checked directly throughout. This covers all the endpoint
@@ -2025,7 +1878,7 @@ The far argument works with
 \]
 because both moving widths are exactly \(p\). Assume the reverse
 strict inequality, and write \(a=(d-1)p\), so
-\(ax<a(s+p)+x\). If \(x<dp\) there is no contained loss and
+\(ax<a(s+p)+x\). If \(x<dp\) the contained loss vanishes and
 scalar log-concavity gives the exchange. We can thus assume
 \(x\ge dp\).
 
@@ -2263,7 +2116,7 @@ If \(u\ge Gj\) for \(G>1\) and \(N\le e u\), then
 \[
  N D_j(u)\le e\frac{G^2+Gj}{G^2-1}.
 \]
-The exact power bound used here is
+The exact power bound is
 \begin{equation}\label{eq:tail-power}
  (1+z)^N\le\left(\frac M{M-A}\right)^M
  \qquad(z\ge0,\ Nz\le A<M,\ M\text{ a positive integer}).
@@ -2443,7 +2296,7 @@ determinants at each \(0\le s<C_d(j)\).
 
 For \(j=2\), \(d\ge6\), write
 \[
- f(n)=\binom n2,qquad
+ f(n)=\binom n2,\qquad
  g(n)=\binom n3-\max(n-d,0)(n-2)\quad(0\le n\le2d).
 \]
 Each doubled slot accounts for \(n-2\) forbidden triples
@@ -2656,7 +2509,7 @@ size. For the second, if \(s=p\), every initially positive
 assignment uses the light factor at \(s\). If \(s>p\), the
 light forward rate at \(s\) is the smaller of the two rates.
 Both rates at \(x-1\) are defined, and the heavy forward rate
-there is the larger. The checked inequality therefore gives
+at that point is the larger. The checked inequality therefore gives
 every initially positive assignment a fractional increase of
 at least \(1/q_0\). The argument in Section~\ref{sec:growth}
 then gives domination or exchange. The fourth alternative
@@ -2695,31 +2548,195 @@ cost. Thus the signed test is accompanied by a proof of
 domination or exchange for every residue and every choice of
 the unchanged capacities.
 
-\section{Correspondence with Lean}\label{app:mapping}
+\section{Finite inequalities used in the proof}\label{app:finite-inputs}
 
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}lll@{}}
-\hline
-Statement & Lean declaration & Module path \\
-\hline
-Theorem~\ref{thm} & \file{Dary.finite_even_tree_extremality} &
- \file{formal/Dary.lean} \\
-Lemma~\ref{lem:support} (monotonicity) & \file{Dary.Carry.evenCount_mono} &
- \file{formal/Dary/CarryIncrement.lean} \\
-Lemma~\ref{lem:support} (support) & \file{Dary.Carry.evenCount_positive_iff} &
- \file{formal/Dary/CarrySupport.lean} \\
-Lemma~\ref{lem:support} (count identity) & \file{Dary.Root.copies_even_eq_evenCount} &
- \file{formal/Dary/RootProfile.lean} \\
-\hline
-\end{tabular}
-\end{center}
+All counts used in the checks are the integer recurrence of
+Section~\ref{sec:root} (with the binary convention in Appendix~\ref{app:binary}). Ratio comparisons and the cubic
+lower bound for a positive power use exact rational arithmetic.
+Denominators are cleared by multiplication by positive integers,
+and the resulting numerical comparisons are checked by kernel reduction. The finite inputs to the proof are as follows.
+
+\begin{itemize}
+\item \textbf{Binary witnesses.} Appendix~\ref{app:binary} gives the
+finite step and gap checks and the induction that extends them to all
+widths and host sizes.
+
+\item \textbf{Adjacent-width determinant.}
+Write \(D_j(n)=F_j(n)F_{j+1}(n+1)-F_{j+1}(n)F_j(n+1)\).
+For \(3\le d\le10\), \(d\le j\le20\) and
+\(\max(j+1,d(j-1))\le n<j^2\) the finite checks require \(D_j(n)\ge0\)
+if \(n<dj-1\), and otherwise
+\(2^j nD_j(n)\ge F_j(n)F_{j+1}(n)\).
+The analytic reduction in Appendix~\ref{app:adjacent-determinant}
+explains why the finite range suffices.
+
+\item \textbf{Dense pair comparison.} Let
+\(C_d(j)=\lceil w_d(j+1)/2\rceil\) with \(w_d\) as in
+Section~\ref{sec:local}. For \(d=3,\ 1\le j\le10\),
+\(d=4,\ 1\le j\le6\), and \(d=5,\ 1\le j\le3\),
+all three coefficients of the exchange polynomial are checked
+at \(0\le s\le x-2,\ x\le C_d(j)\). For \(d=4,5\) the
+bounded rows also check
+\(F_{j+1}(u)F_j(u+1)\le F_{j+1}(u+1)F_j(u)\) for
+\(0\le u<C_d(j)\). The pure crossing lift in
+Appendix~\ref{app:dense-pair} handles the larger rows.
+
+\item \textbf{Third target block.} For \(4\le d\le60\),
+\(2\le s\le29\) and \(\max(d+1,s+2)\le x\le2s+3\),
+the two moving factor differences for the columns \(F_2,F_3\)
+have all three coefficients nonnegative.
+For each \(1\le b\le d\), these coefficients multiplied by
+\(\bigl(F_2(s)+zF_3(s)\bigr)^{d-2}\) give a degree-\(b\)
+coefficient at least \(U_{2d+b}(x-1)-U_{2d+b}(s)\).
+This is the pointwise statement of \eqref{eq:seed-third-test},
+including the full-heavy residue \(b=d\). The interval payment
+test at the largest endpoint \(h\) checks only
+\(1\le b\le\min(d,h-2d)\). For the other residues the contained
+counts vanish. Monotonicity extends the checked interval payment
+to all endpoints and all unchanged capacities. The terminal
+point for \(d=60\) is \(s=29,\ x=61\).
+
+\item \textbf{Unscaled roots.} For \(4\le d\le11\),
+\(3\le p<d\lceil24/d\rceil\), \(p\le s<24p\), and
+\(s+2\le x\le T_d(p,s)\), the two finite disjunctions in
+Appendix~\ref{app:low} are checked. They cover every residue
+and every intermediate root capacity by coefficient and
+ratio bounds.
+
+\item \textbf{Scaled roots.} For \(3\le d\le11\),
+let \(J_0=\lceil24/d\rceil\). The terminal predicates in
+Appendix~\ref{app:normalized-tests} are checked for
+\(J_0\le J<dJ_0\), \(J\le S<S_{\rm stop}\), where
+\(S_{\rm stop}=13(J+1)+1\) at \(d=3\) and \(24(J+1)\)
+otherwise, and
+\[
+ S\le X\le
+ \left\lfloor
+ \frac{(d-1)(dJ+1)(S+J+2)-1}{(d-1)dJ-1}
+ \right\rfloor .
+\]
+The scale induction maps every remaining root in this
+range of arities to these tests, at arbitrary depth.
+No upper bound on the original host or target size is used.
+
+\item \textbf{Order for unscaled and scaled certificates.}
+These certificates use finite verification of monotonicity,
+scalar log-concavity, and adjacent-width determinant
+inequalities for a clipped profile. For \(3\le d\le11\),
+the tested adjacent columns are \(p,p+1\) with
+\(p_{\min}\le p<d\lceil24/d\rceil\), where \(p_{\min}=8\) at
+\(d=3\) and \(3\) otherwise. Let \(L\) be the maximum of
+\(p+2\), \(S_{\rm stop}+1\) (using \(J=p\)), \(24p+1\),
+the scaled upper endpoint at \(S=S_{\rm stop}\) plus 2,
+and \(T_d(p,24p)+2\). In the checks at \(0\le u\le L\)
+write \(f(u)=F_p(\min(u,L))\),
+\(g(u)=F_{p+1}(\min(u,L))\). The tests are
+\(f(u)\le f(u+1)\), \(g(u)\le g(u+1)\),
+\(g(u)f(u+1)\le g(u+1)f(u)\),
+\(f(u)f(u+2)\le f(u+1)^2\) for \(u\ge p\),
+and \(g(u)g(u+2)\le g(u+1)^2\) for \(u>p\),
+with positivity at the respective lower support bounds.
+Beyond \(L\) the two profiles are constant. Every argument
+in a pointwise terminal or unscaled test is at most \(L\).
+
+\item \textbf{Ternary checks.} The seed and unscaled ternary
+tests are specified in Appendix~\ref{app:seeds}. The finite
+bands are \(2\le s\le255,\ s+2\le x\le2s+3\) for target
+widths 7 through 9, and \(p\le s<256\) for \(p=3,4\) or
+\(p\le s<64p\) for \(5\le p<24\), in each case with
+\(s+2\le x\le T(p,s)\) from \eqref{eq:seed-ternary-endpoints}.
+The corresponding analytic bounds
+cover the larger minima.
+\end{itemize}
+
+The proof generators can combine tests by rectangular
+bounds before importing the resulting proofs. For example,
+a third-block rectangle uses a common nonnegative lower
+bound on each coefficient of \(\Delta_{s,x}\). The endpoint
+\(x\) of largest capacity bounds the contained loss for the
+whole interval by monotonicity of \(U_k\). The polynomial
+lower bound at the smallest intermediate capacity therefore
+applies to the whole rectangle. The finite order checks
+also justify propagation of growth and payment tests from
+corners by monotonicity of counts and their specified ratios.
+Thus the checks can use shared inequalities while proving
+the pointwise statements above.
+
 
 \urlstyle{rm}
-\begin{thebibliography}{3}
-\bibitem{dw} A.~A.~V.~Dossou-Olory and S.~Wagner, Further results on the inducibility of \(d\)-ary trees, \emph{Australasian Journal of Combinatorics} \textbf{81} (2021), 1--24. \url{https://ajc.maths.uq.edu.au/pdf/81/ajc_v81_p001.pdf}
-\bibitem{csw} CSW research project, \emph{Finite extremality of even binary trees}, reproducibility statement and Lean 4 verification, pinned in the research record. \url{https://github.com/D-Sound2000/csw-even-trees}
-\bibitem{mxym} mxym, \emph{Prove finite even-tree extremality for all binary host and pattern sizes}, GitHub pull request 181, November 19, 2026.
-\url{https://github.com/mxym/math/pull/181}
+\begin{thebibliography}{16}
+\bibitem{bp} D.~Brosch and D.~Puges, Getting to the root of the problem:
+sums of squares for limits of trees, \emph{Math. Program.} \textbf{218}
+(2026), 505--561. \url{https://doi.org/10.1007/s10107-025-02305-1}
+
+\bibitem{decks} A.~Clifton, \'E.~Czabarka, A.~Dossou-Olory, K.~Liu,
+S.~Loeb, U.~Okur, L.~A.~Sz\'ekely and K.~Wicke, Decks of rooted binary
+trees, \emph{European J. Combin.} \textbf{124} (2025), article 104076.
+\url{https://doi.org/10.1016/j.ejc.2024.104076}
+
+\bibitem{quartet} T.~M.~Coronado, A.~Mir, F.~Rossell\'o and G.~Valiente,
+A balance index for phylogenetic trees based on rooted quartets,
+\emph{J. Math. Biol.} \textbf{79} (2019), 1105--1148.
+\url{https://doi.org/10.1007/s00285-019-01377-w}
+
+\bibitem{dary} \'E.~Czabarka, A.~A.~V.~Dossou-Olory, L.~A.~Sz\'ekely and
+S.~Wagner, Inducibility of \(d\)-ary trees, \emph{Discrete Math.}
+\textbf{343}(2) (2020), article 111671.
+\url{https://doi.org/10.1016/j.disc.2019.111671};
+\href{https://arxiv.org/abs/1802.03817}{arXiv:1802.03817}.
+
+\bibitem{csw} \'E.~Czabarka, L.~A.~Sz\'ekely and S.~Wagner,
+Inducibility in binary trees and crossings in random tanglegrams,
+\emph{SIAM J. Discrete Math.} \textbf{31}(3) (2017), 1732--1750.
+\url{https://doi.org/10.1137/16M1060741};
+\href{https://arxiv.org/abs/1601.07149}{arXiv:1601.07149}.
+
+\bibitem{lean} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and
+programming language, \emph{Automated Deduction---CADE 28}, Lecture
+Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+\url{https://doi.org/10.1007/978-3-030-79876-5_37}
+
+\bibitem{thesis} A.~A.~V.~Dossou-Olory, \emph{On the inducibility of
+rooted trees}, Ph.D. thesis, Stellenbosch University, 2018.
+\url{https://scholar.sun.ac.za/handle/10019.1/104847}
+
+\bibitem{dw} A.~A.~V.~Dossou-Olory and S.~Wagner, Further results on the
+inducibility of \(d\)-ary trees, \emph{Australas. J. Combin.}
+\textbf{81}(1) (2021), 1--24.
+\url{https://ajc.maths.uq.edu.au/pdf/81/ajc_v81_p001.pdf}
+
+\bibitem{small} A.~A.~V.~Dossou-Olory and S.~Wagner, On the inducibility
+of small trees, \emph{Discrete Math. Theor. Comput. Sci.} \textbf{21}(4)
+(2019). \url{https://doi.org/10.23638/DMTCS-21-4-13}
+
+\bibitem{fischer} M.~Fischer, T.~N.~Hamann and K.~Wicke, Metaconcepts of
+rooted tree balance, \emph{Bull. Math. Biol.} \textbf{87} (2025),
+article 134. \url{https://doi.org/10.1007/s11538-025-01509-y}
+
+\bibitem{fz} S.~Fomin and A.~Zelevinsky, Total positivity: tests and
+parametrizations, 1999. \href{https://arxiv.org/abs/math/9912128}{arXiv:math/9912128}.
+
+\bibitem{exchange} B.~Hollering and S.~Sullivant, Exchangeable and
+sampling-consistent distributions on rooted binary trees,
+\emph{J. Appl. Probab.} \textbf{59}(1) (2022), 60--80.
+\url{https://doi.org/10.1017/jpr.2021.28}
+
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library,
+\emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs
+(CPP 2020)}, ACM, 2020, 367--381.
+\url{https://doi.org/10.1145/3372885.3373824}
+
+\bibitem{mxym} mxym, \emph{Prove finite even-tree extremality for all
+binary host and pattern sizes}, GitHub pull request 181, November 19,
+2026. \url{https://github.com/mxym/math/pull/181}
+
+\bibitem{repo} D.~Soundarapandian (D-Sound2000), \emph{csw-even-trees},
+source repository. \url{https://github.com/D-Sound2000/csw-even-trees}
+
+\bibitem{archive} D-Sound2000, \emph{D-Sound2000/csw-even-trees:
+Status: d-ary even-tree conjecture (Dossou-Olory--Wagner)},
+version \texttt{v1.1.0-dary-preprint}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24706748}
 \end{thebibliography}
+
 \end{document}
